@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --color-bg: #f8f7f4;
+  --color-surface: #fff;
+  --color-text: #18181b;
+  --color-muted: #62626a;
+  --color-accent: #2454db;
+  --color-accent-hover: #173eae;
+  --color-accent-wash: #edf1ff;
+  --color-border: #deded8;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-control: 7px;
+  --radius-card: 14px;
+  --content-width: 1200px;
+  --gutter: clamp(22px, 5vw, 80px);
+}
