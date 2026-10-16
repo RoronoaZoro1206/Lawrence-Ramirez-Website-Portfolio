@@ -1,15 +1,27 @@
 :root {
   color-scheme: light;
-  --color-bg: #f8f7f4;
-  --color-surface: #fff;
-  --color-text: #18181b;
-  --color-muted: #62626a;
-  --color-accent: #2454db;
-  --color-accent-hover: #173eae;
-  --color-accent-wash: #edf1ff;
-  --color-border: #deded8;
-  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-glass: rgba(255, 255, 255, 0.88);
+  --color-text: #0f172a;
+  --color-muted: #526075;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-wash: #eff6ff;
+  --color-accent-subtle: rgba(29, 78, 216, 0.12);
+  --color-border: #e2e8f0;
+  --color-border-subtle: #edf2f7;
+  --color-badge-bg: #f1f5f9;
+  --color-badge-text: #334155;
+  --color-glow: rgba(29, 78, 216, 0.15);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover:
+    0 16px 32px -4px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -20,8 +32,53 @@
   --space-16: 64px;
   --space-24: 96px;
   --space-32: 128px;
-  --radius-control: 7px;
-  --radius-card: 14px;
+  --radius-control: 8px;
+  --radius-card: 16px;
   --content-width: 1200px;
-  --gutter: clamp(22px, 5vw, 80px);
+  --gutter: clamp(20px, 5vw, 80px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #090d16;
+  --color-surface: #111827;
+  --color-surface-hover: #1a2234;
+  --color-surface-glass: rgba(17, 24, 39, 0.88);
+  --color-text: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #60a5fa;
+  --color-accent-wash: rgba(59, 130, 246, 0.15);
+  --color-accent-subtle: rgba(59, 130, 246, 0.25);
+  --color-border: #1e293b;
+  --color-border-subtle: #172033;
+  --color-badge-bg: #1e293b;
+  --color-badge-text: #e2e8f0;
+  --color-glow: rgba(59, 130, 246, 0.25);
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 16px 36px -4px rgba(0, 0, 0, 0.7), 0 4px 16px -2px rgba(59, 130, 246, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-bg: #090d16;
+    --color-surface: #111827;
+    --color-surface-hover: #1a2234;
+    --color-surface-glass: rgba(17, 24, 39, 0.88);
+    --color-text: #f8fafc;
+    --color-muted: #94a3b8;
+    --color-accent: #3b82f6;
+    --color-accent-hover: #60a5fa;
+    --color-accent-wash: rgba(59, 130, 246, 0.15);
+    --color-accent-subtle: rgba(59, 130, 246, 0.25);
+    --color-border: #1e293b;
+    --color-border-subtle: #172033;
+    --color-badge-bg: #1e293b;
+    --color-badge-text: #e2e8f0;
+    --color-glow: rgba(59, 130, 246, 0.25);
+    --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover:
+      0 16px 36px -4px rgba(0, 0, 0, 0.7), 0 4px 16px -2px rgba(59, 130, 246, 0.3);
+  }
 }

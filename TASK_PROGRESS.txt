@@ -1,37 +1,35 @@
-CURRENT RESUME HERE (2026-10-17) - SERVER RESOLUTION, LAWRENCE RAMIREZ CONTENT & FULL AI AGENT SYSTEM
+CURRENT RESUME HERE (2026-10-17) - 6 REPOSITORIES, PORTRAIT SHOWCASE & DUAL LIGHT/DARK MODE
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
-- Resolved `localhost:3000` Blank White Screen Error:
-  * Root Cause: Process was launched using `npx serve` on project root, serving uncompiled `index.html` referencing `/src/main.tsx` without Vite TypeScript/JSX transpilation.
-  * Configured `vite.config.ts` to host on port 3000 (`host: '0.0.0.0', port: 3000`).
-  * Created Windows & Unix startup scripts:
-    - `dev.bat` / `dev.sh`: Automated process cleanup on ports 3000/5173, dependencies check, starts Vite dev server, and opens browser to `http://localhost:3000`.
-    - `start.bat` / `start.sh`: Builds production bundle (`npm run build`) and serves preview on `http://localhost:3000`.
-  * Added `"start": "vite --open"` to `package.json`.
-  * Terminated hanging root static server process.
-- Populated Lawrence Ramirez Portfolio Content (`src/data/portfolio.ts` & `index.html`):
-  * Profile: Lawrence Ramirez (Full-Stack Software Engineer & AI Systems Developer).
-  * Project 1 (Featured): BananaVision — AI Ripeness & Defect Detection System (YOLOv8, Python, FastAPI, React 19, TimescaleDB, WebSockets, PostgreSQL).
-  * Project 2: Cebu City Government Portal Replica (Civic tech web application with WCAG 2.1 AA compliance).
-  * Project 3: Light Editorial Developer Portfolio (Autonomous tri-tool AI engineering knowledge system with Playwright and axe-core accessibility auditing).
-  * Skills: Languages (TypeScript, Python, SQL, JavaScript, HTML5, CSS3), Frameworks & Libraries (React 19, FastAPI, Vite, Node.js, Playwright, Axe-Core), Systems & Infrastructure (Git, PostgreSQL, TimescaleDB, Docker, Linux, Graphify).
-  * Social Links: Validated GitHub, BananaVision, and Cebu City Gov project links.
-  * Email: Verified `lawrence.ramirez.dev@gmail.com`.
-  * Updated `index.html` with personalized metadata, title, and SEO descriptions.
-- Synchronized `AGENTS.md` with BananaVision:
-  * Full alignment with BananaVision's structure: Selective Superpowers workflow, model selections (Astra Medium / Gemini 3.8 Flash High), AI knowledge lifecycle, Graphify codebase intelligence, Obsidian documentation vault, ICM persistent memory, token efficiency, configuration protection, and source-of-truth precedence.
-- Verification & Quality Suite Passing:
-  * Unit & Security Tests: `npm test` (2/2 passed).
+- Expanded to All 6 Lawrence Ramirez Repositories (`src/data/portfolio.ts`):
+  1. BananaVision — AI Ripeness & Defect Detection System (YOLOv8, Python, FastAPI, React 19, TimescaleDB, WebSockets, PostgreSQL).
+  2. Cebu City Government Portal Replica (Civic tech web application, accessible services, WCAG 2.1 AA).
+  3. Biometric Fingerprint Attendance & Verification System (Hardware SDK, C#, .NET, SQL Server, Bcrypt, Audit Logging).
+  4. SupremeShare — SSG Equipment Borrowing Tracker System (ASP.NET, C#, Inventory workflows, accountability audit trails).
+  5. NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker (PHP, MySQL, Composer, SMTP Email, Education grants).
+  6. Light Editorial Developer Portfolio (React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, ICM).
+- Integrated Authentic Profile Headshot (`public/lawrence-profile.jpg`):
+  * Hero Section: High-resolution portrait framed with ambient glowing halo, pulsating status pill ("Available for opportunities"), technology pill ("Full-Stack & Edge AI"), and key stat card ("6+ Engineered Systems").
+  * About Section: Signature avatar thumbnail alongside location metadata ("Cebu, Philippines • Software Engineer").
+- Implemented Dual Light & Dark Mode System:
+  * `src/lib/theme.ts`: Custom `useTheme()` hook with system preference detection (`prefers-color-scheme`), manual toggle, HTML attribute synchronization (`data-theme`), and `localStorage` persistence.
+  * Inline head initializer script in `index.html` preventing theme flash (FOUC) on initial load.
+  * Header Theme Toggle: Accessible `<button>` in `Header.tsx` outside `<nav>` displaying Sun / Moon icon with smooth rotational transition.
+  * Rich Design Tokens in `src/styles/tokens.css` & `src/styles/global.css`:
+    - Light Mode: Slate-white canvas (`#f8fafc`), clean surface elevations, royal cobalt accents (`#1d4ed8`), WCAG AA compliant muted text.
+    - Dark Mode: Deep space obsidian canvas (`#090d16`), dark slate cards (`#111827`), luminous blue accents (`#3b82f6`), dark mockups, ambient halo.
+    - Responsive at all breakpoints: 320px, 375px, 768px, 1024px, 1440px with zero horizontal overflow.
+- Full Verification Suite Passing:
+  * Unit Tests: `npm test` (2/2 passed).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
-  * Production Build: `npm run build` (`tsc -b && vite build`, static output in `dist/`).
-  * Browser & Accessibility: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
-  * Code Formatting: `npm run format` (Prettier verified).
-- AI Knowledge System:
-  * Obsidian Knowledge Base (`docs/knowledge/`): 6 interconnected markdown notes with bidirectional links.
-  * ICM Memory Database (`.icm/memories.db`): 6 stored decisions, error resolutions, and portfolio context.
-  * Graphify Codebase Graph (`graphify-out/`): 200 nodes, 261 edges, 16 communities updated (ignored in `.gitignore` matching BananaVision).
+  * Production Build: `npm run build` (144ms, clean static bundle in `dist/`).
+  * Formatting: Prettier check passed across all TypeScript, TSX, CSS, and HTML files.
+  * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
+- AI Knowledge System Synchronized:
+  * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Design System.md`, `Components and Layout.md`, and `Development Decisions.md`.
+  * ICM Memory Database (`.icm/memories.db`): Stored decision memory under `decisions-portfolio`.
+  * Graphify Codebase Graph (`graphify-out/`): Updated to 205 nodes, 274 edges, 17 communities (gitignored).
 
 PENDING / NEXT STEPS
-- When ready to publish live, deploy the `dist/` directory to your preferred static hosting platform (e.g. GitHub Pages, Vercel, Cloudflare Pages).
-- Custom domain configuration and SSL certificate setup.
+- When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.

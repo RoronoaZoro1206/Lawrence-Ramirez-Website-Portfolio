@@ -16,8 +16,18 @@ export function About() {
         <p>{profile.about}</p>
         <p>{profile.approach}</p>
         <div className="about-signature">
-          <Icon name="asterisk" />
-          <span>{profile.name}</span>
+          <img
+            src="/lawrence-profile.jpg"
+            alt="Lawrence Ramirez"
+            className="about-avatar"
+            width="48"
+            height="48"
+            loading="lazy"
+          />
+          <div className="about-sig-info">
+            <span className="sig-name">{profile.name}</span>
+            <span className="sig-role">Cebu, Philippines • Software Engineer</span>
+          </div>
         </div>
       </div>
       <div className="skills-panel">
@@ -25,7 +35,7 @@ export function About() {
           <h3>The toolkit</h3>
           <Icon name="code" />
         </div>
-        <p className="skills-intro">The languages and tools behind the work.</p>
+        <p className="skills-intro">The languages, frameworks, and tools behind the work.</p>
         {skillGroups.map((group) => (
           <div className="skill-group" key={group.label}>
             <h4>{group.label}</h4>
@@ -37,8 +47,8 @@ export function About() {
           </div>
         ))}
         <p className="skills-note">
-          Continuously exploring modern frameworks, distributed architectures, and machine learning
-          systems.
+          Continuously exploring modern frameworks, distributed edge architectures, time-series
+          telemetry, and machine learning systems.
         </p>
       </div>
     </section>

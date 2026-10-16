@@ -29,6 +29,10 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Decision:** Align Vite development and preview configurations to port 3000 (`host: '0.0.0.0', port: 3000`), provide `dev.bat` / `dev.sh` and `start.bat` / `start.sh` startup scripts, and configure `"start": "vite --open"`.
 - **Rationale:** Running standard static file servers (`npx serve`) directly against uncompiled project roots fails to transpile `.tsx` files, resulting in blank browser screens. Dedicated scripts automate process cleanup on port 3000 and ensure either Vite development compilation or static production bundle serving (`dist/`) occurs reliably.
 
-## 2026-10-17: Developer Profile & Project Showcase
-- **Decision:** Populate `src/data/portfolio.ts` with Lawrence Ramirez's verified full-stack and AI projects: BananaVision (edge computer vision & YOLOv8), Cebu City Government Portal Replica (accessible civic web app), and Light Editorial Portfolio.
-- **Rationale:** Replaces initial generic placeholders with real engineering achievements, validated GitHub repository links, and comprehensive technical skill groupings.
+## 2026-10-17: Comprehensive 6-Repository Portfolio Showcase
+- **Decision:** Expand `src/data/portfolio.ts` to include all 6 software repositories authored by Lawrence Ramirez: BananaVision, Cebu City Government Replica Website, Biometric Fingerprint Scanner Attendance, SupremeShare (SSG Equipment Borrowing Tracker), NCIP Region VII Indigenous Peoples Tracker, and the Developer Portfolio itself.
+- **Rationale:** Presents the full breadth of the developer's technical capabilities spanning computer vision, biometrics hardware SDKs, civic tech accessibility, student governance inventory workflows, and modern web systems.
+
+## 2026-10-17: Portrait Showcase & Dual Light/Dark Mode System
+- **Decision:** Integrate Lawrence Ramirez's official portrait headshot into `Hero.tsx` (with an ambient animated gradient halo, pulsating status pill, tech pill, and stat badge) and `About.tsx` (signature avatar). Implement a full dual-mode theme system (`src/lib/theme.ts`) with a header theme toggle button, system preference detection (`prefers-color-scheme`), `localStorage` persistence, and synchronized CSS custom properties across light and dark modes.
+- **Rationale:** Elevates personal branding, creates an engaging first impression, and satisfies the user requirement for a modern, professional developer portfolio accessible in both high-contrast light and dark themes.

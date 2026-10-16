@@ -1,32 +1,45 @@
 import { profile } from '../data/portfolio';
+import { safeWebUrl } from '../lib/links';
 import { Icon } from './Icon';
 
 function HeroArtwork() {
   return (
-    <div className="hero-art" aria-hidden="true">
-      <div className="art-grid" />
-      <span className="art-coordinate coordinate-top">FIG. 01 — EXPLORATIONS</span>
-      <div className="orbit orbit-one" />
-      <div className="orbit orbit-two" />
-      <div className="blue-sculpture">
-        <div className="sculpture-cutout" />
+    <div className="hero-portrait-container" aria-label="Portrait of Lawrence Ramirez">
+      <div className="portrait-glow-halo" aria-hidden="true" />
+      <div className="hero-portrait-card">
+        <div className="portrait-image-wrapper">
+          <img
+            src="/lawrence-profile.jpg"
+            alt="Lawrence Ramirez — Full-Stack & AI Systems Software Engineer"
+            className="portrait-image"
+            width="460"
+            height="460"
+            loading="eager"
+          />
+        </div>
+        <div className="portrait-badge badge-status">
+          <span className="status-pulse" aria-hidden="true" />
+          <span>Available for opportunities</span>
+        </div>
+        <div className="portrait-badge badge-tech" aria-hidden="true">
+          <Icon name="code" />
+          <span>Full-Stack & Edge AI</span>
+        </div>
+        <div className="portrait-stat-card" aria-hidden="true">
+          <span className="stat-number">6+</span>
+          <div className="stat-text">
+            <strong>Engineered Systems</strong>
+            <span>Production & Research</span>
+          </div>
+        </div>
       </div>
-      <div className="art-code">
-        <Icon name="code" />
-      </div>
-      <span className="art-dot dot-one" />
-      <span className="art-dot dot-two" />
-      <div className="art-caption">
-        <span>IDEA</span>
-        <span className="caption-line" />
-        <span>EXPRESSION</span>
-      </div>
-      <span className="art-cross">+</span>
     </div>
   );
 }
 
 export function Hero() {
+  const githubUrl = safeWebUrl(profile.socialLinks[0]?.url);
+
   return (
     <section className="hero container" aria-labelledby="hero-heading">
       <div className="hero-copy">
@@ -52,13 +65,25 @@ export function Hero() {
           <a className="text-link" href="#about">
             A little about me <Icon name="arrow-up-right" />
           </a>
+          {githubUrl && (
+            <a
+              className="text-link hero-github-link"
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Lawrence Ramirez on GitHub"
+            >
+              <Icon name="github" />
+              <span>GitHub</span>
+            </a>
+          )}
         </div>
       </div>
       <HeroArtwork />
       <div className="hero-bottom">
-        <span>THOUGHTFUL IDEAS. INTENTIONAL EXECUTION.</span>
+        <span>THOUGHTFUL ARCHITECTURE • INTENTIONAL EXECUTION • 6 REPOSITORIES</span>
         <a href="#work">
-          SCROLL TO EXPLORE <Icon name="arrow-down" />
+          SEE ALL WORK <Icon name="arrow-down" />
         </a>
       </div>
     </section>
