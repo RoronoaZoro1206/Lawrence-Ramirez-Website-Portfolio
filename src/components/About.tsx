@@ -36,7 +36,10 @@ export function About() {
             </ul>
           </div>
         ))}
-        <p className="skills-note">[Add the technologies you actually use.]</p>
+        <p className="skills-note">
+          Continuously exploring modern frameworks, distributed architectures, and machine learning
+          systems.
+        </p>
       </div>
     </section>
   );

@@ -7,3 +7,12 @@ dist/
 *.tsbuildinfo
 artifacts/
 test-results/
+
+# ICM project-local memory
+.icm/
+
+# Obsidian local preferences
+docs/knowledge/.obsidian/
+
+# Graphify generated outputs (if kept locally)
+graphify-out/

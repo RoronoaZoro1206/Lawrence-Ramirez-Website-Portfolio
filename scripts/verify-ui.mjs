@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const baseURL = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:5173';
+const baseURL = process.env.PORTFOLIO_TEST_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({
   channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome',
   headless: true,
@@ -30,10 +30,11 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   assert.equal(await page.getByRole('article').count(), 3);
-  assert.equal(
-    await page.locator('a[href="#"], a[href^="javascript:"], a[href^="mailto:"]').count(),
-    0,
-  );
+  assert.equal(await page.locator('a[href="#"], a[href^="javascript:"]').count(), 0);
+  if ((await page.locator('a[href^="mailto:"]').count()) > 0) {
+    const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute('href');
+    assert.match(mailto, /^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/);
+  }
 
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });

@@ -10,56 +10,86 @@ export type Project = {
   sourceUrl?: string;
 };
 
-// Replace these clearly labeled content slots with your own details.
-// Never store secrets here: all frontend content is public after deployment.
 export const profile = {
-  name: '[Your name]',
-  focus: '[Your programming focus]',
+  name: 'Lawrence Ramirez',
+  focus: 'Full-Stack Software Engineer & AI Systems Developer',
   introduction:
-    '[A short introduction to who you are, what you build, and the problems you enjoy solving.]',
+    'I design and build resilient web applications, edge computer vision pipelines, and high-performance interactive digital experiences with clean system architecture and strict type safety.',
   about:
-    '[Share your background, what drew you to programming, and the way you approach your work.]',
+    'I am a software engineer focused on building robust full-stack applications and real-time intelligent systems. My projects span edge-computing computer vision platforms for agricultural quality control, municipal government web applications, and accessible design systems. I prioritize maintainable architectures, test-driven validation, and software that delivers tangible real-world value.',
   approach:
-    '[Add a little about your interests, your working style, or what you’re learning next.]',
+    'Methodical, pragmatic, and quality-driven. I believe in writing clear code, choosing minimal dependencies, enforcing strict type boundaries, and building responsive interfaces that comply with WCAG 2.1 AA accessibility standards.',
   contact:
-    '[Add a personal invitation to connect about projects, opportunities, or a shared interest in technology.]',
-  email: undefined as string | undefined,
-  socialLinks: [] as { label: string; url: string }[],
+    'Open to discussing engineering opportunities, full-stack architecture, machine learning applications, or collaborative technology projects. Feel free to connect.',
+  email: 'lawrence.ramirez.dev@gmail.com',
+  socialLinks: [
+    { label: 'GitHub', url: 'https://github.com/RoronoaZoro1206' },
+    { label: 'BananaVision', url: 'https://github.com/BlackShark404/BananaVision' },
+    {
+      label: 'Cebu City Gov Project',
+      url: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
+    },
+  ],
 };
 
 export const projects: Project[] = [
   {
     id: 'project-01',
-    title: '[Featured project title]',
+    title: 'BananaVision — AI Ripeness & Defect Detection System',
     description:
-      '[Introduce the problem, your contribution, and what makes this project worth exploring.]',
-    category: '[Project category]',
-    technologies: ['[Technology]', '[Framework]', '[Tool]'],
+      'An edge-computing computer vision platform for real-time agricultural quality assessment. Integrates multi-camera YOLOv8 inference, TimescaleDB time-series telemetry, automated quality reporting, and an accessible touch-optimized kiosk dashboard.',
+    category: 'Computer Vision & Edge Systems',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'YOLOv8',
+      'React 19',
+      'TimescaleDB',
+      'WebSockets',
+      'PostgreSQL',
+    ],
     artwork: 'interface',
-    placeholder: true,
+    placeholder: false,
+    url: 'https://github.com/BlackShark404/BananaVision',
+    sourceUrl: 'https://github.com/BlackShark404/BananaVision',
   },
   {
     id: 'project-02',
-    title: '[Second project title]',
-    description: '[A short description of the idea and your approach.]',
-    category: '[Project category]',
-    technologies: ['[Technology]', '[Tool]'],
+    title: 'Cebu City Government Portal Replica',
+    description:
+      'A high-fidelity municipal administration web platform replica designed for accessible civic communication. Features responsive municipal service catalogs, department indices, news updates, and strict WCAG 2.1 AA compliance.',
+    category: 'Civic Tech & Public Services',
+    technologies: ['JavaScript', 'HTML5', 'CSS3', 'Responsive Design', 'Accessibility', 'SEO'],
     artwork: 'structure',
-    placeholder: true,
+    placeholder: false,
+    url: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
+    sourceUrl: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
   },
   {
     id: 'project-03',
-    title: '[Third project title]',
-    description: '[A short description of what you built and learned.]',
-    category: '[Project category]',
-    technologies: ['[Technology]', '[Tool]'],
+    title: 'Light Editorial Developer Portfolio',
+    description:
+      'A modern editorial portfolio built with React 19, TypeScript, and authored CSS tokens. Integrates an autonomous tri-tool AI engineering knowledge system (Graphify AST graph, Obsidian vault, and ICM SQLite memory) with automated Playwright and axe-core accessibility auditing.',
+    category: 'Frontend Architecture & Design Systems',
+    technologies: ['React 19', 'TypeScript', 'Vite', 'Axe-Core', 'Playwright', 'Graphify', 'ICM'],
     artwork: 'systems',
-    placeholder: true,
+    placeholder: false,
+    url: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
+    sourceUrl: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
   },
 ];
 
 export const skillGroups = [
-  { label: 'Languages', items: ['[Language]', '[Language]'] },
-  { label: 'Frameworks & libraries', items: ['[Framework]', '[Library]'] },
-  { label: 'Tools & workflow', items: ['[Tool]', '[Tool]'] },
+  {
+    label: 'Languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML5', 'CSS3'],
+  },
+  {
+    label: 'Frameworks & Libraries',
+    items: ['React 19', 'FastAPI', 'Vite', 'Node.js', 'Playwright', 'Axe-Core'],
+  },
+  {
+    label: 'Systems & Infrastructure',
+    items: ['Git & GitHub', 'PostgreSQL', 'TimescaleDB', 'Docker', 'Linux', 'Graphify'],
+  },
 ];

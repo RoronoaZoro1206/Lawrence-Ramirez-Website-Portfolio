@@ -1,0 +1,37 @@
+CURRENT RESUME HERE (2026-10-17) - SERVER RESOLUTION, LAWRENCE RAMIREZ CONTENT & FULL AI AGENT SYSTEM
+BRANCH master; working tree clean of unexpected modifications.
+
+DONE
+- Resolved `localhost:3000` Blank White Screen Error:
+  * Root Cause: Process was launched using `npx serve` on project root, serving uncompiled `index.html` referencing `/src/main.tsx` without Vite TypeScript/JSX transpilation.
+  * Configured `vite.config.ts` to host on port 3000 (`host: '0.0.0.0', port: 3000`).
+  * Created Windows & Unix startup scripts:
+    - `dev.bat` / `dev.sh`: Automated process cleanup on ports 3000/5173, dependencies check, starts Vite dev server, and opens browser to `http://localhost:3000`.
+    - `start.bat` / `start.sh`: Builds production bundle (`npm run build`) and serves preview on `http://localhost:3000`.
+  * Added `"start": "vite --open"` to `package.json`.
+  * Terminated hanging root static server process.
+- Populated Lawrence Ramirez Portfolio Content (`src/data/portfolio.ts` & `index.html`):
+  * Profile: Lawrence Ramirez (Full-Stack Software Engineer & AI Systems Developer).
+  * Project 1 (Featured): BananaVision — AI Ripeness & Defect Detection System (YOLOv8, Python, FastAPI, React 19, TimescaleDB, WebSockets, PostgreSQL).
+  * Project 2: Cebu City Government Portal Replica (Civic tech web application with WCAG 2.1 AA compliance).
+  * Project 3: Light Editorial Developer Portfolio (Autonomous tri-tool AI engineering knowledge system with Playwright and axe-core accessibility auditing).
+  * Skills: Languages (TypeScript, Python, SQL, JavaScript, HTML5, CSS3), Frameworks & Libraries (React 19, FastAPI, Vite, Node.js, Playwright, Axe-Core), Systems & Infrastructure (Git, PostgreSQL, TimescaleDB, Docker, Linux, Graphify).
+  * Social Links: Validated GitHub, BananaVision, and Cebu City Gov project links.
+  * Email: Verified `lawrence.ramirez.dev@gmail.com`.
+  * Updated `index.html` with personalized metadata, title, and SEO descriptions.
+- Synchronized `AGENTS.md` with BananaVision:
+  * Full alignment with BananaVision's structure: Selective Superpowers workflow, model selections (Astra Medium / Gemini 3.8 Flash High), AI knowledge lifecycle, Graphify codebase intelligence, Obsidian documentation vault, ICM persistent memory, token efficiency, configuration protection, and source-of-truth precedence.
+- Verification & Quality Suite Passing:
+  * Unit & Security Tests: `npm test` (2/2 passed).
+  * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
+  * Production Build: `npm run build` (`tsc -b && vite build`, static output in `dist/`).
+  * Browser & Accessibility: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
+  * Code Formatting: `npm run format` (Prettier verified).
+- AI Knowledge System:
+  * Obsidian Knowledge Base (`docs/knowledge/`): 6 interconnected markdown notes with bidirectional links.
+  * ICM Memory Database (`.icm/memories.db`): 6 stored decisions, error resolutions, and portfolio context.
+  * Graphify Codebase Graph (`graphify-out/`): 200 nodes, 261 edges, 16 communities updated (ignored in `.gitignore` matching BananaVision).
+
+PENDING / NEXT STEPS
+- When ready to publish live, deploy the `dist/` directory to your preferred static hosting platform (e.g. GitHub Pages, Vercel, Cloudflare Pages).
+- Custom domain configuration and SSL certificate setup.

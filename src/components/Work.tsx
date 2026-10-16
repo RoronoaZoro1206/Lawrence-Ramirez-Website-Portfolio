@@ -9,7 +9,7 @@ export function Work() {
         number="01"
         label="SELECTED WORK"
         title="Ideas, made tangible."
-        description="A space for the projects, experiments, and details that tell your story."
+        description="Selected software projects, computer vision systems, and full-stack applications."
       />
       <div className="projects-grid">
         {projects.map((project, index) => (
@@ -17,8 +17,8 @@ export function Work() {
         ))}
       </div>
       <p className="content-note">
-        <span className="note-dot" /> Project previews are illustrative. Replace the labeled
-        placeholders with your own work.
+        <span className="note-dot" /> Selected projects and open-source contributions. Explore
+        source repositories for full commit histories and architecture details.
       </p>
     </section>
   );
