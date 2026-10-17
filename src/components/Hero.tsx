@@ -9,7 +9,7 @@ function HeroArtwork() {
       <div className="hero-portrait-card">
         <div className="portrait-image-wrapper">
           <img
-            src="/lawrence-profile.jpg"
+            src="/lawrence-profile.png"
             alt="Lawrence Ramirez — Full-Stack & AI Systems Software Engineer"
             className="portrait-image"
             width="460"

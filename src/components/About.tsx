@@ -17,7 +17,7 @@ export function About() {
         <p>{profile.approach}</p>
         <div className="about-signature">
           <img
-            src="/lawrence-profile.jpg"
+            src="/lawrence-profile.png"
             alt="Lawrence Ramirez"
             className="about-avatar"
             width="48"

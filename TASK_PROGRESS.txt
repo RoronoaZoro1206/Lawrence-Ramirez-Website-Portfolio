@@ -9,7 +9,7 @@ DONE
   4. SupremeShare — SSG Equipment Borrowing Tracker System (ASP.NET, C#, Inventory workflows, accountability audit trails).
   5. NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker (PHP, MySQL, Composer, SMTP Email, Education grants).
   6. Light Editorial Developer Portfolio (React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, ICM).
-- Integrated Authentic Profile Headshot (`public/lawrence-profile.jpg`):
+- Integrated Authentic Profile Headshot (`public/lawrence-profile.png`):
   * Hero Section: High-resolution portrait framed with ambient glowing halo, pulsating status pill ("Available for opportunities"), technology pill ("Full-Stack & Edge AI"), and key stat card ("6+ Engineered Systems").
   * About Section: Signature avatar thumbnail alongside location metadata ("Cebu, Philippines • Software Engineer").
 - Implemented Dual Light & Dark Mode System:
