@@ -39,9 +39,32 @@ The portfolio balances modern editorial sophistication with high-performance dig
 - **About Section Avatar:** Circular avatar thumbnail accompanying developer identity and Cebu, Philippines location.
 - **Project Card Mockups:** Pure CSS/SVG compositions (`interface`, `structure`, `systems`) dynamically adapting their palettes across light and dark modes.
 
-## 5. Accessibility & Motion Standards
+## 5. Icon System (`lucide-react`)
+- **Visual Consistency:** Standardized on `lucide-react` (v1.58.0), an industry-standard icon library with a uniform 24x24 viewBox, 1.75 stroke width, and geometric line consistency.
+- **Tree-Shaking & Performance:** Directly imports individual icon symbols (`Code2`, `ArrowUpRight`, `ArrowDown`, `ArrowUp`, `Sparkles`, `SunMedium`, `Moon`, `Terminal`, `Layers`, `Database`, `MapPin`, `CheckCircle2`, `FolderGit2`, `Eye`, `Landmark`, `Fingerprint`, `Briefcase`) ensuring dead code elimination and zero unneeded bundle overhead.
+- **Domain Identity:** Each engineered system has a unique domain icon:
+  - *BananaVision:* `Eye` (real-time computer vision and defect inference)
+  - *Cebu City Government Replica:* `Landmark` (civic infrastructure and public administration)
+  - *Biometric Fingerprint Scanner:* `Fingerprint` (hardware SDK and biometric cryptography)
+  - *SupremeShare SSG Tracker:* `Briefcase` (student governance asset inventory)
+  - *NCIP Region VII Tracker:* `Database` (indigenous peoples information registry)
+  - *Developer Portfolio:* `Code2` (frontend architecture and design tokens)
+- **Accessibility:** All icons render with `aria-hidden="true"` and inherit parent text color via `currentColor`.
+- **Brand Marks:** Maintained dedicated SVG vector path for GitHub within `Icon.tsx`.
 
+## 6. Modern Motion & Micro-interactions (`motion/react`)
+- **Declarative Spring Physics:** Powered by `motion/react` (v14.3.0), implementing subtle, GPU-accelerated spring curves and easing (`easeOut`).
+- **Scroll-Based Reveals:** Sections and project cards utilize `whileInView` with `viewport: { once: true, amount: 0.1 }` to naturally reveal content as the user scrolls down the page.
+- **Interactive Micro-interactions:**
+  - Header Theme Toggle: Rotational spring transition and scale feedback on tap.
+  - Action Buttons: Smooth `-2px` vertical lift on hover, `0.98` scale feedback on click.
+  - Skill Pills: Subtle scale (`1.06`) and `-2px` lift for interactive engagement.
+  - Portrait Showcase: Ambient breathing halo and `-6px` elevation on hover.
+- **Strict Reduced Motion (`prefers-reduced-motion`):** Every animated component queries `useReducedMotion()`. When active, translation offsets are bypassed and opacity remains static (1), preventing any nausea or disorientation.
+
+## 7. Accessibility & Verification Standards
 - **Focus Rings:** Distinct 3px solid outline with 5px offset on all keyboard-focused interactive controls.
-- **Color Contrast:** All body text meets or exceeds WCAG AA 4.5:1 ratio against backgrounds in both light and dark modes.
+- **Color Contrast:** All body text meets or exceeds WCAG AA 4.5:1 ratio against backgrounds in both light and dark modes. Tested with Axe-core with automated delay allowing transitions to settle before contrast calculation.
 - **Reduced Motion:** Under `@media (prefers-reduced-motion: reduce)`, smooth scrolling switches to `auto`, and animations/transitions are disabled.
 - **Zero Horizontal Overflow:** Tested across 5 viewports (320px, 375px, 768px, 1024px, 1440px) and 200% CSS zoom reflow.
+

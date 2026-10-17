@@ -1,10 +1,27 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { profile, skillGroups } from '../data/portfolio';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+
+function getGroupIcon(label: string): IconName {
+  const lower = label.toLowerCase();
+  if (lower.includes('language')) return 'terminal';
+  if (lower.includes('framework')) return 'layers';
+  if (lower.includes('system') || lower.includes('infrastructure')) return 'database';
+  return 'code';
+}
 
 export function About() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="about" className="about-section section container" aria-labelledby="about-title">
-      <div className="about-copy">
+      <motion.div
+        className="about-copy"
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.55 }}
+      >
         <p className="eyebrow">
           <span className="section-number">02</span> / THE PERSON BEHIND THE CODE
         </p>
@@ -16,41 +33,64 @@ export function About() {
         <p>{profile.about}</p>
         <p>{profile.approach}</p>
         <div className="about-signature">
-          <img
-            src="/lawrence-profile.png"
-            alt="Lawrence Ramirez"
-            className="about-avatar"
-            width="48"
-            height="48"
-            loading="lazy"
-          />
+          <div className="about-avatar-frame">
+            <img
+              src="/lawrence-profile.png"
+              alt="Lawrence Ramirez"
+              className="about-avatar"
+              width="50"
+              height="50"
+              loading="lazy"
+            />
+            <span className="avatar-online-dot" aria-hidden="true" />
+          </div>
           <div className="about-sig-info">
             <span className="sig-name">{profile.name}</span>
-            <span className="sig-role">Cebu, Philippines • Software Engineer</span>
+            <span className="sig-role">
+              <Icon name="location" size={13} /> Cebu, Philippines • Full-Stack Engineer
+            </span>
           </div>
         </div>
-      </div>
-      <div className="skills-panel">
+      </motion.div>
+      <motion.div
+        className="skills-panel"
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 28 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.1 }}
+      >
         <div className="skills-heading">
           <h3>The toolkit</h3>
-          <Icon name="code" />
+          <Icon name="code" size={22} />
         </div>
         <p className="skills-intro">The languages, frameworks, and tools behind the work.</p>
-        {skillGroups.map((group) => (
-          <div className="skill-group" key={group.label}>
-            <h4>{group.label}</h4>
-            <ul className="tags skill-tags">
-              {group.items.map((item, i) => (
-                <li key={`${item}-${i}`}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        {skillGroups.map((group) => {
+          const groupIcon = getGroupIcon(group.label);
+          return (
+            <div className="skill-group" key={group.label}>
+              <div className="skill-group-header">
+                <Icon name={groupIcon} size={15} />
+                <h4>{group.label}</h4>
+              </div>
+              <ul className="tags skill-tags">
+                {group.items.map((item, i) => (
+                  <motion.li
+                    key={`${item}-${i}`}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.06, y: -2 }}
+                    transition={{ duration: 0.15 }}
+                  >
+                    {item}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
         <p className="skills-note">
-          Continuously exploring modern frameworks, distributed edge architectures, time-series
-          telemetry, and machine learning systems.
+          <Icon name="check" size={13} /> Continuously exploring modern frameworks, distributed edge
+          architectures, time-series telemetry, and machine learning systems.
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

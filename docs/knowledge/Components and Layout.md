@@ -22,32 +22,36 @@ App
 
 ### `Hero.tsx`
 - Displays the editorial headline `Code. Craft. Curiosity.`, developer focus (`Full-Stack Software Engineer & AI Systems Developer`), and narrative introduction.
-- Interactive action buttons: `Explore my work`, `A little about me`, and `GitHub profile`.
-- Renders `HeroArtwork` featuring the authentic portrait of Lawrence Ramirez with an ambient animated halo, floating status pill (`Available for opportunities` with a pulsating green indicator), tech pill (`Full-Stack & Edge AI`), and stat card (`6+ Engineered Systems`).
+- Interactive action buttons: `Explore my work`, `A little about me`, and `GitHub profile` with spring hover and tap micro-interactions via `motion/react`.
+- Staggered container animations with `useReducedMotion()` check ensuring zero disorienting motion for users requesting reduced motion.
+- Renders `HeroArtwork` featuring the authentic portrait of Lawrence Ramirez with an ambient animated halo, floating status pill (`Available for opportunities` with a pulsating green indicator), tech pill (`Full-Stack & Edge AI` with Lucide `Code2` icon), and stat card (`6+ Engineered Systems`).
 
 ### `Work.tsx` & `ProjectCard.tsx`
-- Renders all 6 Lawrence Ramirez software repositories:
-  1. `BananaVision — AI Ripeness & Defect Detection System` (Computer Vision & Edge Systems, YOLOv8, TimescaleDB, FastAPI, React 19)
-  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services, Accessibility, Responsive Design)
-  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, .NET, SQL Server)
-  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, ASP.NET, C#)
-  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, MySQL)
-  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite)
-- Each card displays category, title with external link, description, technology tags, and source repository link.
+- Renders all 6 Lawrence Ramirez software repositories with declarative `whileInView` scroll entrance reveals and lift transitions:
+  1. `BananaVision — AI Ripeness & Defect Detection System` (Computer Vision & Edge Systems, YOLOv8, TimescaleDB, FastAPI, React 19) — mapped to Lucide `Eye` icon.
+  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services, Accessibility, Responsive Design) — mapped to Lucide `Landmark` icon.
+  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, .NET, SQL Server) — mapped to Lucide `Fingerprint` icon.
+  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, ASP.NET, C#) — mapped to Lucide `Briefcase` icon.
+  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, MySQL) — mapped to Lucide `Database` icon.
+  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite) — mapped to Lucide `Code2` icon.
+- Each card displays category with its specific Lucide icon, title with external link, description, technology tags, and source repository link with folder git icon.
 
 ### `About.tsx`
-- Two-column responsive desktop layout (stacks on mobile).
-- Left column: Detailed developer narrative, engineering philosophy, and personal signature avatar with location (`Cebu, Philippines`).
-- Right column: Categorized skills groups (Languages, Frameworks & Libraries, Systems & Infrastructure) with interactive tag pills.
+- Two-column responsive desktop layout (stacks on mobile) with scroll-based fade-in reveals.
+- Left column: Detailed developer narrative, engineering philosophy, and personal signature avatar with location (`Cebu, Philippines` with Lucide `MapPin` icon).
+- Right column: Categorized skills groups (Languages, Frameworks & Libraries, Systems & Infrastructure) with dedicated Lucide category icons (`Terminal`, `Layers`, `Database`) and interactive tag pills that scale smoothly on hover.
+- Continuous learning footnote highlighted with a Lucide `CheckCircle2` icon.
 
 ### `Contact.tsx`
 - Direct contact avenues with email link (`lawrence.ramirez.dev@gmail.com`) and all repository links.
+- Social links enriched with contextual icons: GitHub (`github` SVG mark), BananaVision (`Eye`), Cebu City (`Landmark`), Fingerprint Scanner (`Fingerprint`), SSG Tracker (`Briefcase`), NCIP Tracker (`Database`).
 - Strictly validated with `emailHref` and `safeWebUrl`.
 
 ### `Footer.tsx`
-- Personal copyright notice and an accessible "Back to top" link pointing to `#home`.
+- Personal copyright notice and an accessible "Back to top" link pointing to `#home` with a Lucide `ArrowUp` icon.
 
 ### Theme & Utilities (`src/lib/theme.ts`, `src/lib/links.ts`, `Icon.tsx`)
 - `theme.ts`: Custom hook `useTheme()` providing automatic system color scheme detection, manual toggle, attribute sync (`data-theme`), and `localStorage` persistence.
 - `links.ts`: URL and email sanitizer enforcing absolute HTTPS destinations and RFC-compliant mailto syntax.
-- `Icon.tsx`: Multi-icon SVG utility supporting `sun`, `moon`, `github`, `code`, `asterisk`, `arrow-up`, `arrow-down`, and `arrow-up-right`.
+- `Icon.tsx`: Modern icon registry integrating industry-standard `lucide-react` icons (`Code2`, `ArrowUpRight`, `ArrowDown`, `ArrowUp`, `Sparkles`, `SunMedium`, `Moon`, `Terminal`, `Layers`, `Database`, `Cpu`, `ExternalLink`, `MapPin`, `CheckCircle2`, `FolderGit2`, `Eye`, `Landmark`, `Fingerprint`, `Briefcase`) and dedicated SVG vector mark for GitHub. All icons feature uniform 24x24 viewBoxes, accessible `aria-hidden="true"`, and crisp 1.75 stroke weights.
+

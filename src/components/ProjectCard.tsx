@@ -1,6 +1,7 @@
+import { motion, useReducedMotion } from 'motion/react';
 import type { Project } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 
 function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
   if (kind === 'interface')
@@ -45,7 +46,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
           </div>
         </div>
         <div className="floating-code">
-          <Icon name="code" />
+          <Icon name="code" size={13} />
           <span>FORM MEETS FUNCTION</span>
         </div>
       </div>
@@ -72,20 +73,47 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
       <div className="system-node node-two" />
       <div className="system-node node-three" />
       <div className="system-center">
-        <Icon name="asterisk" />
+        <Icon name="asterisk" size={16} />
       </div>
       <span className="art-small-label">CONNECTING THE DOTS</span>
     </div>
   );
 }
 
+function getProjectIcon(id: string): IconName {
+  switch (id) {
+    case 'project-01':
+      return 'eye';
+    case 'project-02':
+      return 'landmark';
+    case 'project-03':
+      return 'fingerprint';
+    case 'project-04':
+      return 'briefcase';
+    case 'project-05':
+      return 'database';
+    case 'project-06':
+      return 'code';
+    default:
+      return 'sparkles';
+  }
+}
+
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const destination = safeWebUrl(project.url);
   const source = safeWebUrl(project.sourceUrl);
+  const shouldReduceMotion = useReducedMotion();
+  const categoryIcon = getProjectIcon(project.id);
+
   return (
-    <article
+    <motion.article
       className={`project-card ${index === 0 ? 'project-featured' : ''}`}
       aria-labelledby={`${project.id}-title`}
+      initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.25) }}
+      whileHover={shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22 } }}
     >
       <div className={`project-media media-${project.artwork}`}>
         <ProjectArtwork kind={project.artwork} />
@@ -95,12 +123,17 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </span>
       </div>
       <div className="project-info">
-        <p className="project-category">{project.category}</p>
+        <div className="project-category-header">
+          <span className="project-category-icon">
+            <Icon name={categoryIcon} size={14} />
+          </span>
+          <p className="project-category">{project.category}</p>
+        </div>
         <h3 id={`${project.id}-title`}>
           {destination ? (
             <a href={destination} target="_blank" rel="noopener noreferrer">
               {project.title}
-              <Icon name="arrow-up-right" />
+              <Icon name="arrow-up-right" size={18} />
             </a>
           ) : (
             project.title
@@ -109,7 +142,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <p className="project-description">{project.description}</p>
         <ul className="tags" aria-label="Project technologies">
           {project.technologies.map((tag, i) => (
-            <li key={`${tag}-${i}`}>{tag}</li>
+            <motion.li
+              key={`${tag}-${i}`}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
+              transition={{ duration: 0.15 }}
+            >
+              {tag}
+            </motion.li>
           ))}
         </ul>
         {source && (
@@ -118,11 +157,14 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             href={source}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`View source code for ${project.title}`}
           >
-            View source <Icon name="arrow-up-right" />
+            <Icon name="github" size={15} />
+            <span>View repository</span>
+            <Icon name="arrow-up-right" size={14} />
           </a>
         )}
       </div>
-    </article>
+    </motion.article>
   );
 }

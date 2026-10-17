@@ -1,30 +1,67 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/portfolio';
 import { emailHref, safeWebUrl } from '../lib/links';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+
+function getLinkIcon(label: string): IconName {
+  const lower = label.toLowerCase();
+  if (lower.includes('github')) return 'github';
+  if (lower.includes('banana')) return 'eye';
+  if (lower.includes('cebu')) return 'landmark';
+  if (lower.includes('fingerprint')) return 'fingerprint';
+  if (lower.includes('ssg') || lower.includes('equipment')) return 'briefcase';
+  if (lower.includes('ncip')) return 'database';
+  return 'arrow-up-right';
+}
 
 export function Contact() {
   const email = emailHref(profile.email);
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="contact" className="contact-section container" aria-labelledby="contact-title">
-      <div className="contact-topline">
+      <motion.div
+        className="contact-topline"
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.5 }}
+      >
         <p className="eyebrow">
           <span className="section-number">03</span> / WHAT’S NEXT?
         </p>
-        <Icon name="asterisk" />
-      </div>
-      <h2 id="contact-title">
+        <Icon name="asterisk" size={28} />
+      </motion.div>
+      <motion.h2
+        id="contact-title"
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.08 }}
+      >
         Good things start
         <br />
         with a <span>conversation.</span>
-      </h2>
-      <div className="contact-bottom">
+      </motion.h2>
+      <motion.div
+        className="contact-bottom"
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.15 }}
+      >
         <p>{profile.contact}</p>
         <div className="contact-details">
           {email ? (
-            <a className="contact-email" href={email}>
+            <motion.a
+              className="contact-email"
+              href={email}
+              whileHover={shouldReduceMotion ? undefined : { x: 4 }}
+              transition={{ duration: 0.18 }}
+            >
               {profile.email}
-              <Icon name="arrow-up-right" />
-            </a>
+              <Icon name="arrow-up-right" size={20} />
+            </motion.a>
           ) : (
             <p className="contact-email email-placeholder">
               [Your email address]<span className="detail-label">CONTACT DETAILS COMING SOON</span>
@@ -33,16 +70,25 @@ export function Contact() {
           <div className="social-links">
             {profile.socialLinks.map((link) => {
               const href = safeWebUrl(link.url);
+              const linkIcon = getLinkIcon(link.label);
               return href ? (
-                <a key={link.label} href={href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                  <Icon name="arrow-up-right" />
-                </a>
+                <motion.a
+                  key={link.label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={shouldReduceMotion ? undefined : { x: 3, y: -1 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  <Icon name={linkIcon} size={15} />
+                  <span>{link.label}</span>
+                  <Icon name="arrow-up-right" size={13} />
+                </motion.a>
               ) : null;
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

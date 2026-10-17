@@ -49,6 +49,7 @@ try {
     report.widths.push({ width, ...geometry });
     if ([375, 1440].includes(width)) {
       await page.screenshot({ path: `artifacts/portfolio-${width}.png`, fullPage: true });
+      await page.waitForTimeout(600);
       const accessibility = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
         .analyze();

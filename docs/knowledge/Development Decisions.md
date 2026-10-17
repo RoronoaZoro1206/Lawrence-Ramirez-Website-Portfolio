@@ -36,3 +36,10 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 ## 2026-10-17: Portrait Showcase & Dual Light/Dark Mode System
 - **Decision:** Integrate Lawrence Ramirez's official portrait headshot into `Hero.tsx` (with an ambient animated gradient halo, pulsating status pill, tech pill, and stat badge) and `About.tsx` (signature avatar). Implement a full dual-mode theme system (`src/lib/theme.ts`) with a header theme toggle button, system preference detection (`prefers-color-scheme`), `localStorage` persistence, and synchronized CSS custom properties across light and dark modes.
 - **Rationale:** Elevates personal branding, creates an engaging first impression, and satisfies the user requirement for a modern, professional developer portfolio accessible in both high-contrast light and dark themes.
+
+## 2026-10-17: Professional Icon Library (Lucide React) & Motion Animations
+- **Decision:** Integrate `lucide-react` for system and domain icons and `motion/react` for GPU-accelerated spring animations, hover micro-interactions, and declarative `whileInView` scroll reveals.
+- **Rationale:**
+  - **Icons:** Standardizing on Lucide ensures uniform stroke weight (1.75), clean 24x24 geometry, and complete tree-shaking (only used icons are bundled). Domain-specific icons (`Eye`, `Landmark`, `Fingerprint`, `Briefcase`, `Database`, `Code2`) create an immediate visual identity for each project.
+  - **Animations:** Motion provides declarative physics without manual CSS keyframe spaghetti. Every interaction includes explicit `useReducedMotion()` fallbacks, ensuring complete compliance with accessibility guidelines. In automated Axe tests, settling delays prevent transient semi-opaque frames from creating contrast false positives.
+

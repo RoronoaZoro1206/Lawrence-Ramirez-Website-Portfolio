@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-10-17) - 6 REPOSITORIES, PORTRAIT SHOWCASE & DUAL LIGHT/DARK MODE
+CURRENT RESUME HERE (2026-10-17) - PROFESSIONAL LUCIDE ICONS, MODERN MOTION ANIMATIONS & DISTINCTIVE UI/UX
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
@@ -16,20 +16,32 @@ DONE
   * `src/lib/theme.ts`: Custom `useTheme()` hook with system preference detection (`prefers-color-scheme`), manual toggle, HTML attribute synchronization (`data-theme`), and `localStorage` persistence.
   * Inline head initializer script in `index.html` preventing theme flash (FOUC) on initial load.
   * Header Theme Toggle: Accessible `<button>` in `Header.tsx` outside `<nav>` displaying Sun / Moon icon with smooth rotational transition.
-  * Rich Design Tokens in `src/styles/tokens.css` & `src/styles/global.css`:
-    - Light Mode: Slate-white canvas (`#f8fafc`), clean surface elevations, royal cobalt accents (`#1d4ed8`), WCAG AA compliant muted text.
-    - Dark Mode: Deep space obsidian canvas (`#090d16`), dark slate cards (`#111827`), luminous blue accents (`#3b82f6`), dark mockups, ambient halo.
-    - Responsive at all breakpoints: 320px, 375px, 768px, 1024px, 1440px with zero horizontal overflow.
+- Integrated Professional Icon Library (`lucide-react` v1.58.0):
+  * Unified, accessible vector icons with uniform 24x24 geometry, 1.75 stroke weight, and tree-shakeable imports.
+  * Domain-specific project mappings in `src/components/ProjectCard.tsx`:
+    - BananaVision: `Eye` (real-time computer vision & defect detection)
+    - Cebu City Gov: `Landmark` (civic infrastructure & public services)
+    - Attendance Scanner: `Fingerprint` (hardware biometric verification)
+    - SupremeShare: `Briefcase` (resource management & inventory workflows)
+    - NCIP Region VII: `Database` (scholarship and beneficiary informatics)
+    - Developer Portfolio: `Code2` (frontend architecture & design systems)
+  * System & UI icons: `FolderGit2` (repositories), `MapPin` (location), `CheckCircle2` (status/learning), `Terminal` / `Layers` / `Database` (toolkit groups), `ArrowUpRight`, `ArrowDown`, `ArrowUp`.
+  * Preserved clean official SVG vector mark for GitHub.
+- Modern Declarative Animations & Micro-interactions (`motion/react` v14.3.0):
+  * Smooth GPU-accelerated spring animations for buttons (`whileHover`, `whileTap`) and theme toggle rotation.
+  * Scroll-based reveals (`whileInView`, `viewport: { once: true, amount: 0.1 }`) across project cards, section headers, and toolkit panels.
+  * Strict `prefers-reduced-motion` compliance via `useReducedMotion()`, bypassing translations and keeping opacity static to prevent disorientation.
+  * Settling delay in automated Playwright accessibility audit preventing mid-animation color contrast false positives.
 - Full Verification Suite Passing:
-  * Unit Tests: `npm test` (2/2 passed).
+  * Unit Tests: `npm test` (2/2 passed, link & email RFC validation).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
-  * Production Build: `npm run build` (144ms, clean static bundle in `dist/`).
-  * Formatting: Prettier check passed across all TypeScript, TSX, CSS, and HTML files.
+  * Production Build: `npm run build` (384kB JS, 24kB CSS, clean static bundle in `dist/`).
+  * Formatting: `npm run format:check` (Prettier passed across all TypeScript, TSX, CSS, scripts, and HTML files).
   * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
 - AI Knowledge System Synchronized:
   * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Design System.md`, `Components and Layout.md`, and `Development Decisions.md`.
   * ICM Memory Database (`.icm/memories.db`): Stored decision memory under `decisions-portfolio`.
-  * Graphify Codebase Graph (`graphify-out/`): Updated to 205 nodes, 274 edges, 17 communities (gitignored).
+  * Graphify Codebase Graph (`graphify-out/`): Updated to 217 nodes, 304 edges, 18 communities (gitignored).
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.
