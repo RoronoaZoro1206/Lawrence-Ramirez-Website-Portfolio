@@ -179,7 +179,16 @@ export const projects: Project[] = [
     description:
       'A responsive light editorial portfolio built with React 19, TypeScript, and authored CSS design tokens. Engineered with an autonomous tri-tool AI engineering knowledge system (Graphify AST graph, Obsidian vault, and ICM SQLite memory) with automated Playwright and axe-core accessibility auditing.',
     category: 'Frontend Architecture & Design Systems',
-    technologies: ['React 19', 'TypeScript', 'Vite', 'Axe-Core', 'Playwright', 'Graphify', 'ICM'],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Axe-Core',
+      'Playwright',
+      'Graphify',
+      'Obsidian',
+      'ICM',
+    ],
     highlights: [
       'Pure authored CSS design tokens with zero external font CDN tracking',
       'Autonomous tri-tool AI engineering system (Graphify, Obsidian, ICM)',
@@ -211,16 +220,27 @@ export const skillGroups = [
     ],
   },
   {
-    label: 'Systems & Infrastructure',
+    label: 'AI, Biometrics & Hardware',
     items: [
-      'Git & GitHub',
+      'YOLO26',
+      'Scikit-Learn',
+      'ZKTeco SDK',
+      'Arduino (DHT22)',
+      'WebSockets',
+      'IoT Telemetry',
+    ],
+  },
+  {
+    label: 'Databases & Systems',
+    items: [
       'PostgreSQL',
       'TimescaleDB',
       'SQLite',
-      'Docker',
+      'Git & GitHub',
       'Linux',
-      'YOLO26',
       'Graphify',
+      'Obsidian',
+      'ICM',
     ],
   },
 ];

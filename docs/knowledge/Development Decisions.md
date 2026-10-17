@@ -55,4 +55,14 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   1. Verification across all 5 workspace repositories confirmed that Lawrence Ramirez utilizes PostgreSQL as the primary relational database engine across all production platforms.
   2. Disabling `once: true` ensures that as users scroll down or scroll back up repeatedly throughout the application, entrance animations smoothly re-trigger rather than remaining static after the first scroll pass, creating an organic, dynamic editorial feel while maintaining full reduced motion (`prefers-reduced-motion`) compliance.
 
+## 2026-10-17: Empirical Keyword Verification & Skillset Realignment
+- **Decision:**
+  1. Audited all 5 backend workspaces (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Equipment-Borrowing-Tracker-System-for-SSG`, `Fingerprint-Scanner-Attendance`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`) against `src/data/portfolio.ts` and `index.html`.
+  2. Removed `Docker` from `skillGroups`: Empirical scanning verified 0 Dockerfiles or container manifests across all 6 repositories.
+  3. Realigned `skillGroups` into 4 authentic, verified competency clusters: `Languages`, `Frameworks & Libraries`, `AI, Biometrics & Hardware` (YOLO26, Scikit-Learn, ZKTeco SDK, Arduino DHT22, WebSockets, IoT Telemetry), and `Databases & Systems` (PostgreSQL, TimescaleDB, SQLite, Git & GitHub, Linux, Graphify, Obsidian, ICM). Also synchronized Project 6 technologies to reflect the full autonomous tri-tool AI engineering knowledge stack (Graphify, Obsidian, ICM).
+  4. Added verified SEO `<meta name="keywords" ...>` tag to `index.html`.
+  5. Remediated `heading-order` accessibility requirement in `About.tsx` (using `<h3>` for principle cards under `<h2>`), maintaining 0 axe-core violations across 5 viewports.
+- **Rationale:**
+  Grounds the developer skillset in actual source-code evidence rather than unverified industry buzzwords, properly categorizes distinctive hardware and AI accomplishments (biometrics SDK, computer vision, IoT telemetry, machine learning), and ensures strict WCAG 2.1 AA accessibility compliance.
+
 

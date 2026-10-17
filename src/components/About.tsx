@@ -6,7 +6,10 @@ function getGroupIcon(label: string): IconName {
   const lower = label.toLowerCase();
   if (lower.includes('language')) return 'terminal';
   if (lower.includes('framework')) return 'layers';
-  if (lower.includes('system') || lower.includes('infrastructure')) return 'database';
+  if (lower.includes('ai') || lower.includes('biometric') || lower.includes('hardware'))
+    return 'cpu';
+  if (lower.includes('database') || lower.includes('system') || lower.includes('infrastructure'))
+    return 'database';
   return 'code';
 }
 
@@ -37,21 +40,21 @@ export function About() {
           <div className="principle-card">
             <div className="principle-header">
               <Icon name="layers" size={15} />
-              <h4>Resilient Architecture</h4>
+              <h3>Resilient Architecture</h3>
             </div>
             <p>Clean system boundaries, high concurrency tolerance, and strict type safety.</p>
           </div>
           <div className="principle-card">
             <div className="principle-header">
               <Icon name="shield" size={15} />
-              <h4>Security-First Mindset</h4>
+              <h3>Security-First Mindset</h3>
             </div>
             <p>OWASP top 10 defense, timing-safe BCrypt hashing, and parameterized queries.</p>
           </div>
           <div className="principle-card">
             <div className="principle-header">
               <Icon name="sparkles" size={15} />
-              <h4>Accessible & Performant</h4>
+              <h3>Accessible & Performant</h3>
             </div>
             <p>Strict WCAG 2.1 AA compliance, local system fonts, and zero-CDN tracking.</p>
           </div>

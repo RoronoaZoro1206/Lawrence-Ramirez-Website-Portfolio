@@ -33,13 +33,13 @@ App
   3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, ASP.NET Core, .NET 9, ZKTeco SDK, PostgreSQL, EF Core) — mapped to Lucide `Fingerprint` icon.
   4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, C#, ASP.NET Core, .NET 8, PostgreSQL, EF Core, SignalR) — mapped to Lucide `Briefcase` icon.
   5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, PostgreSQL, Chart.js, Composer, PHPMailer, PhpSpreadsheet) — mapped to Lucide `Database` icon.
-  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, ICM) — mapped to Lucide `Code2` icon.
+  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, Obsidian, ICM) — mapped to Lucide `Code2` icon.
 - Each card displays category with its specific Lucide icon, title with external link, description, technology tags, and source repository link with folder git icon.
 
 ### `About.tsx`
 - Two-column responsive desktop layout (stacks on mobile) with scroll-based fade-in reveals.
 - Left column: Detailed developer narrative, engineering philosophy, and personal signature avatar with location (`Cebu, Philippines` with Lucide `MapPin` icon).
-- Right column: Categorized skills groups (Languages, Frameworks & Libraries, Systems & Infrastructure) with dedicated Lucide category icons (`Terminal`, `Layers`, `Database`) and interactive tag pills that scale smoothly on hover.
+- Right column: Categorized skills groups (Languages, Frameworks & Libraries, AI, Biometrics & Hardware, Databases & Systems) with dedicated Lucide category icons (`Terminal`, `Layers`, `Cpu`, `Database`) and interactive tag pills that scale smoothly on hover.
 - Continuous learning footnote highlighted with a Lucide `CheckCircle2` icon.
 
 ### `Contact.tsx`

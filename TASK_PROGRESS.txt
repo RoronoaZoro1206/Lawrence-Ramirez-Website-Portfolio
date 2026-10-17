@@ -1,40 +1,46 @@
-CURRENT RESUME HERE (2026-10-17) - POSTGRESQL SYNCHRONIZATION & BIDIRECTIONAL REPEATED SCROLL ANIMATIONS
+CURRENT RESUME HERE (2026-10-17) - EMPIRICAL KEYWORD AUDIT & SKILLSET REALIGNMENT COMPLETE
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
-- PostgreSQL Backend Verification Across All Selected Work Repositories:
-  * Inspected underlying source code and database configurations across all 5 backend workspaces:
-    1. BananaVision (`c:\Users\Roronoa Zoro\Documents\GitHub\BananaVision`): Verified PostgreSQL engine (`DATABASE_URL=postgresql+asyncpg://...`) paired with TimescaleDB hypertables for time-series sensor telemetry.
-    2. Cebu City Government Portal (`c:\Users\Roronoa Zoro\Documents\GitHub\Cebu-City-Government-Replica-Website`): Verified PostgreSQL driver configuration in `includes/db.php` (`pdo_pgsql`, port 5432, db `Integrative_Programming`, user `postgres`), with automatic portable SQLite fallback. Removed stale MySQL mentions from portfolio data and tags.
-    3. Biometric Fingerprint Attendance (`c:\Users\Roronoa Zoro\Documents\GitHub\Fingerprint-Scanner-Attendance`): Verified enterprise PostgreSQL database connection in `WebApplication1/Data/DatabaseHelper.cs` via `Npgsql` (port 5432).
-    4. SupremeShare SSG Equipment Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\Equipment-Borrowing-Tracker-System-for-SSG`): Verified PostgreSQL database configuration in `Program.cs` and `DatabaseHelper.cs` via `Npgsql` (port 5433, db `supremeshare_db`).
-    5. NCIP Region VII Indigenous Peoples Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\NCIP-REGION7-Indigenous-People-Information-and-Tracker`): Verified PostgreSQL driver in `admin/config/database.php` (`$pdo = new PDO("pgsql:host=$host;dbname=Ncip_Project", ...)`). Updated portfolio description and technology tags from legacy MySQL to PostgreSQL.
-  * Updated `src/data/portfolio.ts` and `skillGroups['Systems & Infrastructure']` to accurately showcase PostgreSQL as Lawrence Ramirez's primary relational database engine.
-- Bidirectional Repeated Scroll Animations (`motion/react`):
-  * Reconfigured all `whileInView` animation viewports across `Hero.tsx`, `Work.tsx`, `ProjectCard.tsx`, `About.tsx`, and `Contact.tsx` to `viewport={{ once: false, amount: 0.12 - 0.15 }}`.
-  * Replaced one-shot `animate="visible"` in `Hero.tsx` with responsive `whileInView` and staggered child variants, ensuring the developer introduction, portrait card, code pill, and action buttons re-animate smoothly when scrolling back to the top (`#home`).
-  * Optimized project card entrance delays with pair-based indexing (`Math.min((index % 2) * 0.08, 0.16)`), ensuring snappy, non-laggy card elevation in 2-column grids regardless of scroll direction.
-  * Maintained full `prefers-reduced-motion` accessibility checks (`useReducedMotion()`) across all animated components.
-  * Verified 3 full-pass automated scrolls (down to contact, up to hero, middle to work) with Playwright, confirming that elements consistently reach `opacity: 1` upon re-entry.
-- Rigorous Empirical Keyword Audit Across All 6 Selected Work Repositories:
-  * Rechecked every technology tag, framework identifier, and architecture claim against actual repository package manifests and source implementations:
-    1. BananaVision: Python 3.12, FastAPI 0.136, YOLO26 (`ultralytics` 8.4 + `yolo26n.pt`), Scikit-Learn 1.8 (`joblib` RFR model), React 19.2 (`frontend/package.json`), PostgreSQL (`asyncpg` 0.31), TimescaleDB hypertables, WebSockets 16.0, Arduino (DHT22 via `pyserial` 3.5).
-    2. Cebu City Government Portal: PHP, PostgreSQL (`pdo_pgsql`), SQLite fallback, JavaScript, CSS3, WCAG 2.1 AA A11y toggles, Citizen Portal, Codex Security (CSRF, XSS escaping, rate limiting).
-    3. Biometric Fingerprint Attendance: C#, ASP.NET Core (.NET 9 in `net9.0`), ZKTeco SDK (`libzkfpcsharp.dll`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR.
-    4. SupremeShare SSG Equipment Tracker: C#, ASP.NET Core (.NET 8 in `net8.0`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR, EPPlus 8.3.
-    5. NCIP Region VII Tracker: PHP, PostgreSQL (`pdo_pgsql`), Chart.js 4.4 (`package.json`), Composer, PHPMailer 6.10, PhpSpreadsheet 4.2, SMTP Email authentication, JavaScript.
-    6. Developer Portfolio: React 19.2, TypeScript 5.9, Vite 8.0, Axe-Core 4.11, Playwright 1.58, Graphify AST, ICM SQLite memory.
-  * Added verified `Chart.js` dependency to NCIP Region VII project.
+- Comprehensive Empirical Keyword & Toolkit Audit Across All 6 Repositories:
+  * Inspected underlying source code, package manifests, and dependency definitions across all 5 external workspaces:
+    1. BananaVision (`c:\Users\Roronoa Zoro\Documents\GitHub\BananaVision`):
+       - Verified: Python 3.12, FastAPI 0.136, YOLO26 (`ultralytics` 8.4 + `yolo26n.pt`), Scikit-Learn 1.8 (`joblib` RFR spoilage prediction model), React 19.2 (`frontend/package.json`), PostgreSQL (`asyncpg` 0.31), TimescaleDB hypertables, WebSockets 16.0, Arduino & DHT22 (`pyserial` 3.5), Linux production startup scripts (`start.sh`, `dev.sh`, `seed.sh`), thermal receipt printing.
+       - Docker Check: 0 Dockerfiles or container definitions found in codebase (only a theoretical question in docs).
+    2. Cebu City Government Portal (`c:\Users\Roronoa Zoro\Documents\GitHub\Cebu-City-Government-Replica-Website`):
+       - Verified: Native PHP 8+, PostgreSQL (`pdo_pgsql`, port 5432) with portable zero-config SQLite fallback (`cebu_city.sqlite`), vanilla JavaScript, CSS3 variables, WCAG 2.1 AA accessibility toggles, Citizen Portal, Codex Security (BCrypt cost 12, CSRF protection, input sanitation).
+       - Docker Check: 0 Dockerfiles or container manifests.
+    3. Biometric Fingerprint Attendance (`c:\Users\Roronoa Zoro\Documents\GitHub\Fingerprint-Scanner-Attendance`):
+       - Verified: C#, ASP.NET Core (.NET 9 in `net9.0`), ZKTeco Biometric SDK (`libzkfpcsharp.dll` with auto-detection), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR hubs (`AttendanceHub`, `ScannerHub`), TypeScript 5.6.
+       - Docker Check: 0 Dockerfiles (only a code comment mentioning Docker/Kubernetes health probes).
+    4. SupremeShare SSG Equipment Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\Equipment-Borrowing-Tracker-System-for-SSG`):
+       - Verified: C#, ASP.NET Core (.NET 8 in `net8.0`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR (`NotificationHub`), EPPlus 8.3 Excel reporting.
+       - Docker Check: 0 Dockerfiles.
+    5. NCIP Region VII Indigenous Peoples Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\NCIP-REGION7-Indigenous-People-Information-and-Tracker`):
+       - Verified: PHP, PostgreSQL (`pdo_pgsql`), Chart.js 4.4 (`package.json`), Composer, PHPMailer 6.10, PhpSpreadsheet 4.2, SMTP email authentication, JavaScript.
+       - Docker Check: 0 Dockerfiles.
+    6. Developer Portfolio (`c:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`):
+       - Verified: React 19.2, TypeScript 5.9, Vite 8.0, Axe-Core 4.11, Playwright 1.58, Graphify AST, Obsidian vault, ICM SQLite memory.
+- Skillset Realignment in `src/data/portfolio.ts` & `About.tsx`:
+  * Removed unverified `Docker` keyword (0 occurrences across all repositories).
+  * Realigned `skillGroups` into 4 authentic, verified competency clusters:
+    1. Languages: TypeScript, JavaScript, Python, C#, PHP, SQL, HTML5, CSS3.
+    2. Frameworks & Libraries: React 19, FastAPI, ASP.NET Core, Entity Framework Core, Vite, SignalR, Node.js, Playwright, Axe-Core.
+    3. AI, Biometrics & Hardware: YOLO26, Scikit-Learn, ZKTeco SDK, Arduino (DHT22), WebSockets, IoT Telemetry.
+    4. Databases & Systems: PostgreSQL, TimescaleDB, SQLite, Git & GitHub, Linux, Graphify, Obsidian, ICM.
+  * Added verified SEO `<meta name="keywords" ...>` tag to `index.html`.
+  * Updated `getGroupIcon` in `About.tsx` with dedicated Lucide category icons (`terminal`, `layers`, `cpu`, `database`).
+  * Remediated `heading-order` accessibility requirement in `About.tsx` (using `<h3>` for principle cards under `<h2>`), maintaining 0 axe-core violations across all viewports.
 - Full Verification Suite Passing:
   * Unit Tests: `npm test` (2/2 passed, link & email RFC validation).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
-  * Production Build: `npm run build` (401kB JS, 31kB CSS, clean static bundle in `dist/`).
+  * Production Build: `npm run build` (clean static bundle in `dist/`).
   * Formatting: `npm run format:check` (Prettier passed across all files).
   * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
 - AI Knowledge System Synchronized:
   * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Components and Layout.md` and `Development Decisions.md`.
-  * ICM Memory Database (`.icm/memories.db`): Synced with verified decision memory (`01M54NH4C1RKXDR49EACHMD942`).
-  * Graphify Codebase Graph (`graphify-out/`): Re-extracted AST graph (227 nodes, 322 edges, 18 communities).
+  * ICM Memory Database (`.icm/memories.db`): Synced with verified decision memory (`01M54RCC7KKP2RW1FB9N7QGXP1`).
+  * Graphify Codebase Graph (`graphify-out/`): Rebuilt AST graph (231 nodes, 333 edges, 17 communities).
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.
