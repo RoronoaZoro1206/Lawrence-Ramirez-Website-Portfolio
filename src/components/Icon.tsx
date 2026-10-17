@@ -22,6 +22,8 @@ import {
   Sparkles,
   SunMedium,
   Terminal,
+  Search,
+  X,
 } from 'lucide-react';
 
 export type IconName =
@@ -47,7 +49,9 @@ export type IconName =
   | 'fingerprint'
   | 'briefcase'
   | 'shield'
-  | 'sparkles';
+  | 'sparkles'
+  | 'search'
+  | 'x';
 
 // Official GitHub vector mark
 function GithubIcon(props: SVGProps<SVGSVGElement>) {
@@ -150,6 +154,10 @@ export function Icon({
       return <ShieldCheck {...commonProps} />;
     case 'sparkles':
       return <Sparkles {...commonProps} />;
+    case 'search':
+      return <Search {...commonProps} />;
+    case 'x':
+      return <X {...commonProps} />;
     default:
       return <Sparkles {...commonProps} />;
   }
@@ -175,8 +183,10 @@ export {
   Layers,
   MapPin,
   Moon,
+  Search,
   ShieldCheck,
   Sparkles,
   SunMedium,
   Terminal,
+  X,
 };

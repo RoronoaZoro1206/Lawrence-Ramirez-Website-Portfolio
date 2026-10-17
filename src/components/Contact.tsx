@@ -86,7 +86,7 @@ export function Contact() {
       >
         <p>{profile.contact}</p>
         <div className="contact-details">
-          {email ? (
+          {email && (
             <div className="contact-email-row">
               <motion.a
                 className="contact-email"
@@ -111,11 +111,19 @@ export function Contact() {
                 <span className="copy-btn-text">{copied ? 'Copied!' : 'Copy'}</span>
               </motion.button>
             </div>
-          ) : (
-            <p className="contact-email email-placeholder">
-              [Your email address]<span className="detail-label">CONTACT DETAILS COMING SOON</span>
-            </p>
           )}
+
+          <div className="contact-availability-card">
+            <div className="availability-status">
+              <span className="status-pulse" aria-hidden="true" />
+              <span>Available for engineering engagements</span>
+            </div>
+            <p className="availability-desc">
+              Open to full-stack engineering, edge AI computer vision, and distributed backend
+              architecture. Direct inquiry response within 24 hours.
+            </p>
+          </div>
+
           <div className="social-links">
             {profile.socialLinks.map((link) => {
               const href = safeWebUrl(link.url);

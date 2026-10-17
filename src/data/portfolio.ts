@@ -4,8 +4,9 @@ export type Project = {
   description: string;
   category: string;
   technologies: string[];
+  highlights: string[];
   artwork: 'interface' | 'structure' | 'systems';
-  placeholder: boolean;
+  placeholder?: boolean;
   url?: string;
   sourceUrl?: string;
 };
@@ -62,8 +63,12 @@ export const projects: Project[] = [
       'WebSockets',
       'Arduino',
     ],
+    highlights: [
+      'Real-time YOLO26 defect detection with dual confidence thresholds',
+      'IoT environmental telemetry streamed to PostgreSQL TimescaleDB',
+      'High-speed automated ESC/POS thermal receipt printing',
+    ],
     artwork: 'interface',
-    placeholder: false,
     url: 'https://github.com/BlackShark404/BananaVision',
     sourceUrl: 'https://github.com/BlackShark404/BananaVision',
   },
@@ -83,8 +88,12 @@ export const projects: Project[] = [
       'Citizen Portal',
       'Codex Security',
     ],
+    highlights: [
+      'Turnkey authenticated Citizen Portal with appointment scheduling',
+      'Hardened against OWASP CSRF/XSS with BCrypt (cost 12) authentication',
+      'Multi-engine database architecture with seamless SQLite fallback',
+    ],
     artwork: 'structure',
-    placeholder: false,
     url: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
   },
@@ -104,8 +113,12 @@ export const projects: Project[] = [
       'BCrypt',
       'SignalR',
     ],
+    highlights: [
+      'Native ZKTeco C# wrapper integration with hot-plug auto-detection',
+      'SignalR real-time scanning feedback and attendance notifications',
+      'Cryptographic duplicate fingerprint prevention and audit unification',
+    ],
     artwork: 'systems',
-    placeholder: false,
     url: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
   },
@@ -125,8 +138,12 @@ export const projects: Project[] = [
       'SignalR',
       'EPPlus',
     ],
+    highlights: [
+      'Multi-tier RBAC workflows tailored for campus operations',
+      'Real-time overdue warnings and damage penalty calculations',
+      'Automated EPPlus Excel spreadsheet reports and audit logging',
+    ],
     artwork: 'structure',
-    placeholder: false,
     url: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
   },
@@ -146,8 +163,12 @@ export const projects: Project[] = [
       'SMTP Email',
       'JavaScript',
     ],
+    highlights: [
+      'PostgreSQL relational schema modeling scholarship pipeline records',
+      'Automated SMTP applicant status notifications via PHPMailer',
+      'Interactive Chart.js demographic and disbursement visual analytics',
+    ],
     artwork: 'interface',
-    placeholder: false,
     url: 'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
     sourceUrl:
       'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
@@ -159,8 +180,12 @@ export const projects: Project[] = [
       'A responsive light editorial portfolio built with React 19, TypeScript, and authored CSS design tokens. Engineered with an autonomous tri-tool AI engineering knowledge system (Graphify AST graph, Obsidian vault, and ICM SQLite memory) with automated Playwright and axe-core accessibility auditing.',
     category: 'Frontend Architecture & Design Systems',
     technologies: ['React 19', 'TypeScript', 'Vite', 'Axe-Core', 'Playwright', 'Graphify', 'ICM'],
+    highlights: [
+      'Pure authored CSS design tokens with zero external font CDN tracking',
+      'Autonomous tri-tool AI engineering system (Graphify, Obsidian, ICM)',
+      '100% WCAG 2.1 AA compliance with automated Playwright audits',
+    ],
     artwork: 'systems',
-    placeholder: false,
     url: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
   },

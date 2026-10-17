@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/portfolio';
 import { useTheme } from '../lib/theme';
@@ -6,6 +7,38 @@ import { Icon } from './Icon';
 export function Header() {
   const { theme, toggleTheme } = useTheme();
   const shouldReduceMotion = useReducedMotion();
+  const [activeSection, setActiveSection] = useState<'home' | 'work' | 'about' | 'contact'>('home');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY || document.documentElement.scrollTop;
+      const contactEl = document.getElementById('contact');
+      const aboutEl = document.getElementById('about');
+      const workEl = document.getElementById('work');
+
+      const windowHeight = window.innerHeight;
+      const fullHeight = document.documentElement.scrollHeight;
+
+      if (scrollY + windowHeight >= fullHeight - 120) {
+        setActiveSection('contact');
+        return;
+      }
+
+      if (contactEl && scrollY >= contactEl.offsetTop - 260) {
+        setActiveSection('contact');
+      } else if (aboutEl && scrollY >= aboutEl.offsetTop - 260) {
+        setActiveSection('about');
+      } else if (workEl && scrollY >= workEl.offsetTop - 260) {
+        setActiveSection('work');
+      } else {
+        setActiveSection('home');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <header className="site-header container">
@@ -18,9 +51,16 @@ export function Header() {
       </a>
       <div className="header-nav-group">
         <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a className="nav-contact" href="#contact">
+          <a href="#work" className={activeSection === 'work' ? 'is-active' : ''}>
+            Work
+          </a>
+          <a href="#about" className={activeSection === 'about' ? 'is-active' : ''}>
+            About
+          </a>
+          <a
+            className={`nav-contact ${activeSection === 'contact' ? 'is-active' : ''}`}
+            href="#contact"
+          >
             Let’s talk <Icon name="arrow-up-right" />
           </a>
         </nav>

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Project } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
@@ -47,7 +48,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
         </div>
         <div className="floating-code">
           <Icon name="code" size={13} />
-          <span>FORM MEETS FUNCTION</span>
+          <span>EDGE ARCHITECTURE</span>
         </div>
       </div>
     );
@@ -62,7 +63,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
           <span />
           <span />
         </div>
-        <span className="art-small-label">LAYERS OF POSSIBILITY</span>
+        <span className="art-small-label">ENGINEERED RESILIENCE</span>
       </div>
     );
   return (
@@ -75,7 +76,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
       <div className="system-center">
         <Icon name="asterisk" size={16} />
       </div>
-      <span className="art-small-label">CONNECTING THE DOTS</span>
+      <span className="art-small-label">DISTRIBUTED TELEMETRY</span>
     </div>
   );
 }
@@ -99,17 +100,42 @@ function getProjectIcon(id: string): IconName {
   }
 }
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({
+  project,
+  index,
+  onTagClick,
+  activeTag,
+}: {
+  project: Project;
+  index: number;
+  onTagClick?: (tag: string) => void;
+  activeTag?: string;
+}) {
   const destination = safeWebUrl(project.url);
   const source = safeWebUrl(project.sourceUrl);
   const shouldReduceMotion = useReducedMotion();
   const categoryIcon = getProjectIcon(project.id);
+  const [copiedRepo, setCopiedRepo] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
     e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
+  const handleCopyRepo = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (!source) return;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(source);
+        setCopiedRepo(true);
+        setTimeout(() => setCopiedRepo(false), 2000);
+      }
+    } catch {
+      // fallback
+    }
   };
 
   return (
@@ -128,7 +154,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     >
       <div className={`project-media media-${project.artwork}`}>
         <ProjectArtwork kind={project.artwork} />
-        {project.placeholder && <span className="placeholder-badge">Placeholder project</span>}
         <span className="project-index" aria-hidden="true">
           0{index + 1}
         </span>
@@ -151,29 +176,72 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
         </h3>
         <p className="project-description">{project.description}</p>
+
+        {project.highlights && project.highlights.length > 0 && (
+          <div className="project-highlights">
+            <span className="highlights-label">Architecture Highlights</span>
+            <ul className="highlights-list">
+              {project.highlights.map((item, hIdx) => (
+                <li key={hIdx}>
+                  <Icon name="check" size={13} className="highlight-icon" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <ul className="tags" aria-label="Project technologies">
-          {project.technologies.map((tag, i) => (
-            <motion.li
-              key={`${tag}-${i}`}
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
-              transition={{ duration: 0.15 }}
-            >
-              {tag}
-            </motion.li>
-          ))}
+          {project.technologies.map((tag, i) => {
+            const isTagActive = activeTag?.toLowerCase() === tag.toLowerCase();
+            return (
+              <motion.li
+                key={`${tag}-${i}`}
+                className={isTagActive ? 'tag-active' : ''}
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
+                transition={{ duration: 0.15 }}
+              >
+                {onTagClick ? (
+                  <button
+                    type="button"
+                    className="tag-btn"
+                    onClick={() => onTagClick(tag)}
+                    title={`Filter projects by ${tag}`}
+                  >
+                    {tag}
+                  </button>
+                ) : (
+                  tag
+                )}
+              </motion.li>
+            );
+          })}
         </ul>
+
         {source && (
-          <a
-            className="text-link source-link"
-            href={source}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View source code for ${project.title}`}
-          >
-            <Icon name="github" size={15} />
-            <span>View repository</span>
-            <Icon name="arrow-up-right" size={14} />
-          </a>
+          <div className="project-actions-row">
+            <a
+              className="text-link source-link"
+              href={source}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View source code for ${project.title}`}
+            >
+              <Icon name="github" size={15} />
+              <span>View repository</span>
+              <Icon name="arrow-up-right" size={14} />
+            </a>
+            <button
+              type="button"
+              className={`copy-repo-btn ${copiedRepo ? 'is-copied' : ''}`}
+              onClick={handleCopyRepo}
+              aria-label={`Copy repository URL for ${project.title}`}
+              title={copiedRepo ? 'Repository link copied!' : 'Copy repository URL'}
+            >
+              <Icon name={copiedRepo ? 'check' : 'copy'} size={13} />
+              <span>{copiedRepo ? 'Copied' : 'Copy link'}</span>
+            </button>
+          </div>
         )}
       </div>
     </motion.article>
