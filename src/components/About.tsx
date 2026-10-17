@@ -6,14 +6,16 @@ function getGroupIcon(label: string): IconName {
   const lower = label.toLowerCase();
   if (lower.includes('language')) return 'terminal';
   if (lower.includes('framework')) return 'layers';
-  if (lower.includes('ai') || lower.includes('biometric') || lower.includes('hardware'))
-    return 'cpu';
-  if (lower.includes('database') || lower.includes('system') || lower.includes('infrastructure'))
-    return 'database';
+  if (lower.includes('database')) return 'database';
+  if (lower.includes('methodolog') || lower.includes('concept')) return 'sparkles';
   return 'code';
 }
 
-export function About() {
+export function About({
+  onSkillClick,
+}: {
+  onSkillClick?: (skill: string) => void;
+} = {}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -107,7 +109,19 @@ export function About() {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.06, y: -2 }}
                     transition={{ duration: 0.15 }}
                   >
-                    {item}
+                    {onSkillClick ? (
+                      <button
+                        type="button"
+                        className="skill-tag-btn"
+                        onClick={() => onSkillClick(item)}
+                        title={`Filter work projects by ${item}`}
+                        aria-label={`View projects built with ${item}`}
+                      >
+                        {item}
+                      </button>
+                    ) : (
+                      item
+                    )}
                   </motion.li>
                 ))}
               </ul>

@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { projects } from '../data/portfolio';
-import { Icon } from './Icon';
+import { getPillar, type PillarCategory } from '../lib/pillars';
+import { Icon, type IconName } from './Icon';
 import { ProjectCard } from './ProjectCard';
 import { SectionHeading } from './SectionHeading';
 
 type FilterCategory = 'all' | 'ai' | 'biometrics' | 'civic' | 'frontend';
+type PillarFilter = 'all' | PillarCategory;
 
 interface CategoryOption {
   id: FilterCategory;
@@ -13,11 +15,19 @@ interface CategoryOption {
 }
 
 const CATEGORY_OPTIONS: CategoryOption[] = [
-  { id: 'all', label: 'All Projects' },
+  { id: 'all', label: 'All Domains' },
   { id: 'ai', label: 'Edge AI & Vision' },
   { id: 'biometrics', label: 'Biometrics & Systems' },
   { id: 'civic', label: 'Civic Tech & Public Sector' },
   { id: 'frontend', label: 'Frontend Architecture' },
+];
+
+const PILLAR_OPTIONS: { id: PillarFilter; label: string; icon: IconName }[] = [
+  { id: 'all', label: 'All Pillars', icon: 'sparkles' },
+  { id: 'language', label: 'Languages', icon: 'terminal' },
+  { id: 'framework', label: 'Frameworks & Libraries', icon: 'layers' },
+  { id: 'database', label: 'Databases', icon: 'database' },
+  { id: 'concept', label: 'Methodologies & Concepts', icon: 'sparkles' },
 ];
 
 function matchesCategory(category: FilterCategory, projectCategory: string): boolean {
@@ -32,15 +42,33 @@ function matchesCategory(category: FilterCategory, projectCategory: string): boo
   return true;
 }
 
-export function Work() {
+function matchesPillar(pillar: PillarFilter, technologies: string[]): boolean {
+  if (pillar === 'all') return true;
+  return technologies.some((t) => getPillar(t).category === pillar);
+}
+
+export function Work({
+  searchQuery: externalQuery,
+  onSearchQueryChange,
+}: {
+  searchQuery?: string;
+  onSearchQueryChange?: (q: string) => void;
+} = {}) {
   const shouldReduceMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('all');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedPillar, setSelectedPillar] = useState<PillarFilter>('all');
+  const [internalQuery, setInternalQuery] = useState('');
+
+  const searchQuery = externalQuery !== undefined ? externalQuery : internalQuery;
+  const setSearchQuery = onSearchQueryChange || setInternalQuery;
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
       const matchCat = matchesCategory(selectedCategory, project.category);
       if (!matchCat) return false;
+
+      const matchPil = matchesPillar(selectedPillar, project.technologies);
+      if (!matchPil) return false;
 
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
@@ -52,7 +80,7 @@ export function Work() {
 
       return inTitle || inDesc || inCategory || inTech || inHighlights;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [selectedCategory, selectedPillar, searchQuery]);
 
   const handleTagClick = (tag: string) => {
     if (searchQuery.toLowerCase() === tag.toLowerCase()) {
@@ -60,13 +88,17 @@ export function Work() {
     } else {
       setSearchQuery(tag);
       setSelectedCategory('all');
+      setSelectedPillar('all');
     }
   };
 
   const handleClearFilters = () => {
     setSelectedCategory('all');
+    setSelectedPillar('all');
     setSearchQuery('');
   };
+
+  const activePillarInfo = searchQuery ? getPillar(searchQuery) : null;
 
   return (
     <section id="work" className="work-section section container" aria-label="Selected work">
@@ -85,24 +117,56 @@ export function Work() {
       </motion.div>
 
       <div className="work-controls">
-        <div className="category-filter-bar" role="tablist" aria-label="Filter projects by domain">
-          {CATEGORY_OPTIONS.map((cat) => {
-            const isSelected = selectedCategory === cat.id;
-            const count = projects.filter((p) => matchesCategory(cat.id, p.category)).length;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className={`category-tab ${isSelected ? 'is-active' : ''}`}
-                onClick={() => setSelectedCategory(cat.id)}
-              >
-                <span>{cat.label}</span>
-                <span className="category-count">{count}</span>
-              </button>
-            );
-          })}
+        <div className="filter-bars-group">
+          <div
+            className="category-filter-bar"
+            role="tablist"
+            aria-label="Filter projects by domain"
+          >
+            {CATEGORY_OPTIONS.map((cat) => {
+              const isSelected = selectedCategory === cat.id;
+              const count = projects.filter((p) => matchesCategory(cat.id, p.category)).length;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`category-tab ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => setSelectedCategory(cat.id)}
+                >
+                  <span>{cat.label}</span>
+                  <span className="category-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className="pillar-filter-bar"
+            role="tablist"
+            aria-label="Filter projects by engineering pillar"
+          >
+            {PILLAR_OPTIONS.map((pil) => {
+              const isSelected = selectedPillar === pil.id;
+              const count = projects.filter((p) => matchesPillar(pil.id, p.technologies)).length;
+              return (
+                <button
+                  key={pil.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`pillar-tab ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => setSelectedPillar(pil.id)}
+                  title={`Filter projects by ${pil.label}`}
+                >
+                  <Icon name={pil.icon} size={12} />
+                  <span>{pil.label}</span>
+                  <span className="category-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="search-filter-wrapper">
@@ -128,7 +192,7 @@ export function Work() {
               </button>
             )}
           </div>
-          {(selectedCategory !== 'all' || searchQuery) && (
+          {(selectedCategory !== 'all' || selectedPillar !== 'all' || searchQuery) && (
             <button
               type="button"
               className="filter-reset-btn"
@@ -144,12 +208,21 @@ export function Work() {
 
       {searchQuery && (
         <div className="active-filter-banner" aria-live="polite">
-          <span>
-            Filtering by keyword: <strong>"{searchQuery}"</strong> ({filteredProjects.length}{' '}
-            {filteredProjects.length === 1 ? 'match' : 'matches'})
-          </span>
+          <div className="banner-info">
+            {activePillarInfo && (
+              <span className={`banner-pillar-chip chip-${activePillarInfo.category}`}>
+                <Icon name={activePillarInfo.icon} size={11} />
+                <span>{activePillarInfo.label}</span>
+              </span>
+            )}
+            <span className="banner-text">
+              Keyword filter: <strong>"{searchQuery}"</strong> ({filteredProjects.length}{' '}
+              {filteredProjects.length === 1 ? 'project match' : 'projects match'})
+            </span>
+          </div>
           <button type="button" onClick={() => setSearchQuery('')} className="banner-clear-btn">
-            Clear filter
+            <Icon name="x" size={13} />
+            <span>Clear filter</span>
           </button>
         </div>
       )}
@@ -186,7 +259,7 @@ export function Work() {
         transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.1 }}
       >
         <span className="note-dot" /> Selected projects and open-source contributions. Click any
-        technology badge to filter related repositories.
+        technology badge to filter related repositories across all four engineering pillars.
       </motion.p>
     </section>
   );

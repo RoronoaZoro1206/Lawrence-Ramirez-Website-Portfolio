@@ -28,18 +28,22 @@ App
 
 ### `Work.tsx` & `ProjectCard.tsx`
 - Renders all 6 Lawrence Ramirez software repositories with responsive `whileInView` scroll entrance reveals (`viewport={{ once: false, amount: 0.12 }}`) and lift transitions that smoothly re-trigger when scrolling down or scrolling up repeatedly:
-  1. `BananaVision — Banana Classification & Spoilage Prediction System` (Computer Vision & Edge Systems, YOLO26, Scikit-Learn, PostgreSQL / TimescaleDB hypertable, FastAPI, React 19, Arduino) — mapped to Lucide `Eye` icon.
-  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services, PHP, PostgreSQL with SQLite zero-config fallback, Citizen Portal, WCAG 2.1 AA) — mapped to Lucide `Landmark` icon.
-  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, ASP.NET Core, .NET 9, ZKTeco SDK, PostgreSQL, EF Core) — mapped to Lucide `Fingerprint` icon.
-  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, C#, ASP.NET Core, .NET 8, PostgreSQL, EF Core, SignalR) — mapped to Lucide `Briefcase` icon.
-  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, PostgreSQL, Chart.js, Composer, PHPMailer, PhpSpreadsheet) — mapped to Lucide `Database` icon.
-  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, Obsidian, ICM) — mapped to Lucide `Code2` icon.
-- Each card displays category with its specific Lucide icon, title with external link, description, technology tags, and source repository link with folder git icon.
+  1. `BananaVision — Banana Classification & Spoilage Prediction System` (Edge AI & Computer Vision: Python, TypeScript, FastAPI, React 19, YOLO26, Scikit-Learn, PostgreSQL, TimescaleDB, Computer Vision, IoT & Hardware Telemetry) — mapped to Lucide `Eye` icon.
+  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services: PHP, JavaScript, PHPMailer, PostgreSQL, SQLite, Civic Tech, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening) — mapped to Lucide `Landmark` icon.
+  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration: C#, TypeScript, ASP.NET Core, Entity Framework Core, ZKTeco SDK, SignalR, PostgreSQL, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC)) — mapped to Lucide `Fingerprint` icon.
+  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory: C#, JavaScript, ASP.NET Core, Entity Framework Core, SignalR, EPPlus, PostgreSQL, Inventory Tracking, Role-Based Access Control (RBAC)) — mapped to Lucide `Briefcase` icon.
+  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems: PHP, JavaScript, Chart.js, PHPMailer, PhpSpreadsheet, PostgreSQL, Government Informatics, Data Visualization) — mapped to Lucide `Database` icon.
+  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems: TypeScript, React 19, Vite, Playwright, Axe-Core, SQLite, Design Systems, Web Accessibility (WCAG 2.1 AA), Tri-Tool AI Knowledge System) — mapped to Lucide `Code2` icon.
+- Features dual-tier filtering:
+  - **Domain Filter Bar**: All Domains, Edge AI & Vision, Biometrics & Systems, Civic Tech & Public Sector, Frontend Architecture.
+  - **4-Pillar Filter Bar**: All Pillars, Languages (`terminal`), Frameworks & Libraries (`layers`), Databases (`database`), Methodologies & Concepts (`sparkles`).
+- Each project card renders a dedicated `Stack & Methodologies` section where every technology tag displays a dedicated pillar icon (`terminal`, `layers`, `database`, `sparkles`) and harmonious color badge tint (`tag-pillar-language`, `tag-pillar-framework`, `tag-pillar-database`, `tag-pillar-concept`), fully compliant with WCAG 2.1 AA contrast in both light and dark modes.
 
 ### `About.tsx`
 - Two-column responsive desktop layout (stacks on mobile) with scroll-based fade-in reveals.
 - Left column: Detailed developer narrative, engineering philosophy, and personal signature avatar with location (`Cebu, Philippines` with Lucide `MapPin` icon).
-- Right column: Categorized skills groups (Languages, Frameworks & Libraries, AI, Biometrics & Hardware, Databases & Systems) with dedicated Lucide category icons (`Terminal`, `Layers`, `Cpu`, `Database`) and interactive tag pills that scale smoothly on hover.
+- Right column: Strictly categorized 4-pillar skills groups (Programming Languages, Frameworks & Libraries, Databases, Methodologies & Concepts) with dedicated Lucide category icons (`Terminal`, `Layers`, `Database`, `Sparkles`).
+- Interactive toolkit tags: Clicking any skill tag automatically filters the projects in `Work.tsx` and smoothly scrolls to `#work`.
 - Continuous learning footnote highlighted with a Lucide `CheckCircle2` icon.
 
 ### `Contact.tsx`

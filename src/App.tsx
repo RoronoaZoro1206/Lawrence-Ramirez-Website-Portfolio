@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
@@ -8,6 +9,16 @@ import { BackToTop } from './components/BackToTop';
 import { ScrollProgress } from './components/ScrollProgress';
 
 export default function App() {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSelectSkill = (skill: string) => {
+    setSearchQuery(skill);
+    const workEl = document.getElementById('work');
+    if (workEl) {
+      workEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div id="home">
       <ScrollProgress />
@@ -17,8 +28,8 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Work />
-        <About />
+        <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
+        <About onSkillClick={handleSelectSkill} />
         <Contact />
       </main>
       <Footer />

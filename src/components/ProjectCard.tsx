@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { Project } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
+import { getPillar } from '../lib/pillars';
 import { Icon, type IconName } from './Icon';
 
 function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
@@ -191,32 +192,47 @@ export function ProjectCard({
           </div>
         )}
 
-        <ul className="tags" aria-label="Project technologies">
-          {project.technologies.map((tag, i) => {
-            const isTagActive = activeTag?.toLowerCase() === tag.toLowerCase();
-            return (
-              <motion.li
-                key={`${tag}-${i}`}
-                className={isTagActive ? 'tag-active' : ''}
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
-                transition={{ duration: 0.15 }}
-              >
-                {onTagClick ? (
-                  <button
-                    type="button"
-                    className="tag-btn"
-                    onClick={() => onTagClick(tag)}
-                    title={`Filter projects by ${tag}`}
-                  >
-                    {tag}
-                  </button>
-                ) : (
-                  tag
-                )}
-              </motion.li>
-            );
-          })}
-        </ul>
+        <div className="project-tags-section">
+          <span className="tags-label" id={`tags-label-${project.id}`}>
+            Stack & Methodologies
+          </span>
+          <ul className="tags" aria-labelledby={`tags-label-${project.id}`}>
+            {project.technologies.map((tag, i) => {
+              const pillar = getPillar(tag);
+              const isTagActive = activeTag?.toLowerCase() === tag.toLowerCase();
+              return (
+                <motion.li
+                  key={`${tag}-${i}`}
+                  className={`tag-item tag-pillar-${pillar.category} ${isTagActive ? 'tag-active' : ''}`}
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  {onTagClick ? (
+                    <button
+                      type="button"
+                      className="tag-btn"
+                      onClick={() => onTagClick(tag)}
+                      title={`Filter projects by ${tag} (${pillar.label})`}
+                      aria-label={`Filter by ${tag}, ${pillar.label}`}
+                    >
+                      <span className="tag-pillar-icon" aria-hidden="true">
+                        <Icon name={pillar.icon} size={11} />
+                      </span>
+                      <span className="tag-text">{tag}</span>
+                    </button>
+                  ) : (
+                    <span className="tag-btn">
+                      <span className="tag-pillar-icon" aria-hidden="true">
+                        <Icon name={pillar.icon} size={11} />
+                      </span>
+                      <span className="tag-text">{tag}</span>
+                    </span>
+                  )}
+                </motion.li>
+              );
+            })}
+          </ul>
+        </div>
 
         {source && (
           <div className="project-actions-row">

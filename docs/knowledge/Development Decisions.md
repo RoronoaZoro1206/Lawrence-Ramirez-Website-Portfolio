@@ -59,10 +59,11 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Decision:**
   1. Audited all 5 backend workspaces (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Equipment-Borrowing-Tracker-System-for-SSG`, `Fingerprint-Scanner-Attendance`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`) against `src/data/portfolio.ts` and `index.html`.
   2. Removed `Docker` from `skillGroups`: Empirical scanning verified 0 Dockerfiles or container manifests across all 6 repositories.
-  3. Realigned `skillGroups` into 4 authentic, verified competency clusters: `Languages`, `Frameworks & Libraries`, `AI, Biometrics & Hardware` (YOLO26, Scikit-Learn, ZKTeco SDK, Arduino DHT22, WebSockets, IoT Telemetry), and `Databases & Systems` (PostgreSQL, TimescaleDB, SQLite, Git & GitHub, Linux, Graphify, Obsidian, ICM). Also synchronized Project 6 technologies to reflect the full autonomous tri-tool AI engineering knowledge stack (Graphify, Obsidian, ICM).
+  3. Realigned `skillGroups` and project repository keywords strictly into the 4 standard engineering pillars: `Programming Languages`, `Frameworks & Libraries`, `Databases`, and `Methodologies & Concepts` (e.g. Computer Vision, IoT & Hardware Telemetry, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening, Inventory Tracking, Government Informatics, Data Visualization, Design Systems, Tri-Tool AI Knowledge System), referencing online senior portfolio best practices.
   4. Added verified SEO `<meta name="keywords" ...>` tag to `index.html`.
-  5. Remediated `heading-order` accessibility requirement in `About.tsx` (using `<h3>` for principle cards under `<h2>`), maintaining 0 axe-core violations across 5 viewports.
+  5. Implemented interactive 4-pillar badge visual indicators on all project cards (`ProjectCard.tsx`), dual-tier domain and pillar filter controls (`Work.tsx`), and connected the About toolkit skill buttons to smoothly filter Work projects (`App.tsx`).
 - **Rationale:**
-  Grounds the developer skillset in actual source-code evidence rather than unverified industry buzzwords, properly categorizes distinctive hardware and AI accomplishments (biometrics SDK, computer vision, IoT telemetry, machine learning), and ensures strict WCAG 2.1 AA accessibility compliance.
+  Grounds the developer skillset in actual source-code evidence rather than unverified industry buzzwords, properly categorizes distinctive hardware and AI accomplishments, and delivers a dynamic, accessible UI/UX where visitors and recruiters can intuitively explore projects across all four core pillars of software engineering.
+
 
 
