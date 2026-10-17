@@ -1,5 +1,7 @@
+import type { Variants } from 'motion/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile, skillGroups } from '../data/portfolio';
+import { FloatingGeometry } from './FloatingGeometry';
 import { Icon, type IconName } from './Icon';
 
 function getGroupIcon(label: string): IconName {
@@ -11,6 +13,83 @@ function getGroupIcon(label: string): IconName {
   return 'code';
 }
 
+const PRINCIPLES = [
+  {
+    icon: 'layers' as const,
+    title: 'Resilient Architecture',
+    desc: 'Clean system boundaries, high concurrency tolerance, and strict type safety.',
+  },
+  {
+    icon: 'shield' as const,
+    title: 'Security-First Mindset',
+    desc: 'OWASP top 10 defense, timing-safe BCrypt hashing, and parameterized queries.',
+  },
+  {
+    icon: 'sparkles' as const,
+    title: 'Accessible & Performant',
+    desc: 'Strict WCAG 2.1 AA compliance, local system fonts, and zero-CDN tracking.',
+  },
+];
+
+function PrinciplesGrid({ shouldReduceMotion }: { shouldReduceMotion: boolean | null }) {
+  const gridVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.12,
+        delayChildren: shouldReduceMotion ? 0 : 0.05,
+      },
+    },
+  };
+
+  const cardVariants: Variants = {
+    hidden: {
+      opacity: shouldReduceMotion ? 1 : 0,
+      y: shouldReduceMotion ? 0 : 28,
+      scale: shouldReduceMotion ? 1 : 0.96,
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
+  return (
+    <motion.div
+      className="principles-grid"
+      variants={gridVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
+    >
+      {PRINCIPLES.map((principle) => (
+        <motion.div
+          className="principle-card"
+          key={principle.title}
+          variants={cardVariants}
+          onMouseMove={(e) => {
+            if (shouldReduceMotion) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            e.currentTarget.style.setProperty('--card-x', `${e.clientX - rect.left}px`);
+            e.currentTarget.style.setProperty('--card-y', `${e.clientY - rect.top}px`);
+          }}
+          whileHover={
+            shouldReduceMotion ? undefined : { scale: 1.02, transition: { duration: 0.2 } }
+          }
+        >
+          <div className="principle-header">
+            <Icon name={principle.icon} size={15} />
+            <h3>{principle.title}</h3>
+          </div>
+          <p>{principle.desc}</p>
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+}
+
 export function About({
   onSkillClick,
 }: {
@@ -20,6 +99,7 @@ export function About({
 
   return (
     <section id="about" className="about-section section container" aria-labelledby="about-title">
+      <FloatingGeometry />
       <motion.div
         className="about-copy"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 24 }}
@@ -38,29 +118,7 @@ export function About({
         <p>{profile.about}</p>
         <p>{profile.approach}</p>
 
-        <div className="principles-grid">
-          <div className="principle-card">
-            <div className="principle-header">
-              <Icon name="layers" size={15} />
-              <h3>Resilient Architecture</h3>
-            </div>
-            <p>Clean system boundaries, high concurrency tolerance, and strict type safety.</p>
-          </div>
-          <div className="principle-card">
-            <div className="principle-header">
-              <Icon name="shield" size={15} />
-              <h3>Security-First Mindset</h3>
-            </div>
-            <p>OWASP top 10 defense, timing-safe BCrypt hashing, and parameterized queries.</p>
-          </div>
-          <div className="principle-card">
-            <div className="principle-header">
-              <Icon name="sparkles" size={15} />
-              <h3>Accessible & Performant</h3>
-            </div>
-            <p>Strict WCAG 2.1 AA compliance, local system fonts, and zero-CDN tracking.</p>
-          </div>
-        </div>
+        <PrinciplesGrid shouldReduceMotion={shouldReduceMotion} />
 
         <div className="about-signature">
           <div className="about-avatar-frame">
@@ -88,6 +146,13 @@ export function About({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.08 }}
+        onMouseMove={(e) => {
+          if (shouldReduceMotion) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          e.currentTarget.style.setProperty('--skills-x', `${e.clientX - rect.left}px`);
+          e.currentTarget.style.setProperty('--skills-y', `${e.clientY - rect.top}px`);
+        }}
+        whileHover={shouldReduceMotion ? undefined : { y: -3, transition: { duration: 0.25 } }}
       >
         <div className="skills-heading">
           <h3>The toolkit</h3>

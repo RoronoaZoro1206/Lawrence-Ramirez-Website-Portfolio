@@ -1,5 +1,10 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 
+/**
+ * Top viewport scroll progress indicator.
+ * Smooth spring-interpolated progress via motion/react.
+ * Suppressed under prefers-reduced-motion.
+ */
 export function ScrollProgress() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();

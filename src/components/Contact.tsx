@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/portfolio';
 import { emailHref, safeWebUrl } from '../lib/links';
 import { Icon, type IconName } from './Icon';
+import { Magnetic } from './Magnetic';
 
 function getLinkIcon(label: string): IconName {
   const lower = label.toLowerCase();
@@ -97,19 +98,21 @@ export function Contact() {
                 {profile.email}
                 <Icon name="arrow-up-right" size={20} />
               </motion.a>
-              <motion.button
-                type="button"
-                className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
-                onClick={handleCopyEmail}
-                aria-label={copied ? 'Email address copied to clipboard' : 'Copy email address'}
-                title={copied ? 'Copied to clipboard!' : 'Copy email address'}
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
-                transition={{ duration: 0.15 }}
-              >
-                <Icon name={copied ? 'check' : 'copy'} size={14} />
-                <span className="copy-btn-text">{copied ? 'Copied!' : 'Copy'}</span>
-              </motion.button>
+              <Magnetic strength={0.25}>
+                <motion.button
+                  type="button"
+                  className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
+                  onClick={handleCopyEmail}
+                  aria-label={copied ? 'Email address copied to clipboard' : 'Copy email address'}
+                  title={copied ? 'Copied to clipboard!' : 'Copy email address'}
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  <Icon name={copied ? 'check' : 'copy'} size={14} />
+                  <span className="copy-btn-text">{copied ? 'Copied!' : 'Copy'}</span>
+                </motion.button>
+              </Magnetic>
             </div>
           )}
 

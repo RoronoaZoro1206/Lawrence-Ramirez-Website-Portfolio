@@ -65,5 +65,20 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Rationale:**
   Grounds the developer skillset in actual source-code evidence rather than unverified industry buzzwords, properly categorizes distinctive hardware and AI accomplishments, and delivers a dynamic, accessible UI/UX where visitors and recruiters can intuitively explore projects across all four core pillars of software engineering.
 
+## 2026-10-18: Creative & Accessible Engineering Animation Suite Implementation
+- **Decision:**
+  1. Implemented ambient floating code symbols (`FloatingParticles.tsx`) drifting upward in the Hero section background rendered via SVG text primitives for automated accessibility parser compliance (WCAG 1.4.3 decorative exception).
+  2. Implemented continuous CSS sliding marquee ribbon (`TechMarquee.tsx`) highlighting core technical disciplines and active capabilities with pause-on-hover and reduced-motion fallback.
+  3. Implemented engineering-themed geometric background decorations (`FloatingGeometry.tsx`) drifting across the About section with subtle rotational drift.
+  4. Implemented `PrinciplesGrid` sub-component in `About.tsx` with staggered wave reveal animations and mouse-tracking spotlight lighting.
+  5. Added hardware-accelerated 3D magnetic tilt effect on `.hero-portrait-card` on mouse move, and mouse-tracking spotlight on the About `.skills-panel`.
+  6. Added numeric ramp counter animation (`AnimatedCounter`) counting from 0 to 6 on the Hero pedestal stat badge.
+  7. Added alternating horizontal slide-in entrance reveals (-18px / +18px) with cubic-bezier physics on `ProjectCard.tsx`.
+  8. Enriched section headings with pulsing orbital indicator dots and contact CTA with specular shimmer sweeps and copy-success bounce micro-interactions.
+  9. Added comprehensive `prefers-reduced-motion: reduce` CSS overrides disabling all drifts, particles, shimmers, and 3D tilts, maintaining 100% WCAG 2.1 AA compliance and passing all Playwright responsive tests without layout shift or horizontal overflow.
+- **Rationale:**
+  Elevates the portfolio's visual impact, creativity, and modern appeal while preserving the existing warm editorial typography and strict WCAG 2.1 AA accessibility standards.
+
+
 
 

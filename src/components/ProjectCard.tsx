@@ -10,6 +10,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
     return (
       <div className="interface-art" aria-hidden="true">
         <div className="mock-window">
+          <div className="art-scanline" aria-hidden="true" />
           <div className="mock-top">
             <span />
             <span />
@@ -47,7 +48,7 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
             </div>
           </div>
         </div>
-        <div className="floating-code">
+        <div className="floating-code float-bob">
           <Icon name="code" size={13} />
           <span>EDGE ARCHITECTURE</span>
         </div>
@@ -121,8 +122,21 @@ export function ProjectCard({
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (-(y - centerY) / rect.height) * 6;
+    const rotateY = ((x - centerX) / rect.width) * 6;
+    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+    e.currentTarget.style.setProperty('--card-rotate-x', `${rotateX.toFixed(2)}deg`);
+    e.currentTarget.style.setProperty('--card-rotate-y', `${rotateY.toFixed(2)}deg`);
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty('--card-rotate-x', '0deg');
+    e.currentTarget.style.setProperty('--card-rotate-y', '0deg');
   };
 
   const handleCopyRepo = async (e: React.MouseEvent) => {
@@ -144,11 +158,17 @@ export function ProjectCard({
       className={`project-card ${index === 0 ? 'project-featured' : ''}`}
       aria-labelledby={`${project.id}-title`}
       onMouseMove={handleMouseMove}
-      initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      onMouseLeave={handleMouseLeave}
+      initial={{
+        opacity: shouldReduceMotion ? 1 : 0,
+        x: shouldReduceMotion ? 0 : index % 2 === 0 ? -18 : 18,
+        y: shouldReduceMotion ? 0 : 20,
+      }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: false, amount: 0.12 }}
       transition={{
-        duration: 0.42,
+        duration: 0.48,
+        ease: [0.16, 1, 0.3, 1],
         delay: shouldReduceMotion ? 0 : Math.min((index % 2) * 0.08, 0.16),
       }}
       whileHover={shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22 } }}

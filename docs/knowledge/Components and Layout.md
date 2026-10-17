@@ -58,6 +58,16 @@ App
 - `BackToTop.tsx`: Dedicated floating button on the bottom-right (`position: fixed; bottom: 28px; right: 28px;`) featuring a dynamic SVG circular scroll progress ring (0–100%), smooth scrolling to `#home`, accessible `aria-label="Back to top"`, and keyboard `:focus-visible` accessibility.
 - `ScrollProgress.tsx`: Subtle 2.5px reading progress indicator anchored at the top of the viewport driven by `motion/react` spring physics, disabled under `prefers-reduced-motion`.
 
+### Animation & Creative Dynamics (`FloatingParticles.tsx`, `TechMarquee.tsx`, `FloatingGeometry.tsx`, `PrinciplesGrid`)
+- `FloatingParticles.tsx`: Ambient code symbol particles (`</>`, `{ }`, `=>`, `0x`, `::`, `&&`, `/**/`) drifting upward through the Hero background. Built with SVG primitives for WCAG decorative exemption and completely disabled under `prefers-reduced-motion`.
+- `TechMarquee.tsx`: Continuous sliding ribbon between Hero and Work sections displaying active technical capabilities with domain tags (`AI/ML`, `Telemetry`, `Security`, `Hardware`, `Backend`, `Frontend`, `Embedded`, `Standards`). Pauses smoothly on hover and falls back to a clean static grid under reduced motion.
+- `FloatingGeometry.tsx`: Engineering-themed geometric shapes (hexagons, brackets, circuit traces, diamonds, dashed rings) drifting across the About section background with subtle rotational physics.
+- `PrinciplesGrid` (`About.tsx`): Staggered cascade reveal of engineering tenets ("Resilient Architecture", "Security-First Mindset", "Accessible & Performant") with dynamic mouse-tracking spotlight lighting.
+- **Hero 3D Magnetic Tilt & Counter**: Hardware-accelerated 3D mouse tilt on `.hero-portrait-card` with coordinate tracking and spring easing; smooth numeric ramp animation (`AnimatedCounter`) counting from 0 to 6 on the pedestal stat badge.
+- **Alternating Project Slide-In**: Even and odd project cards in `ProjectCard.tsx` slide in smoothly from alternating horizontal offsets (-18px / +18px) with cubic-bezier easing.
+- **Hero Accent Word Shimmer**: Gradient shimmer sweep on the "Curiosity" heading word with gentle 360-degree rotation of the asterisk icon.
+- **Contact Pulse & Shimmer**: Radial pulse on engagement status and specular shine sweep across the contact email pill.
+
 ### Theme & Utilities (`src/lib/theme.ts`, `src/lib/links.ts`, `Icon.tsx`)
 - `theme.ts`: Custom hook `useTheme()` providing automatic system color scheme detection, manual toggle, attribute sync (`data-theme`), and `localStorage` persistence.
 - `links.ts`: URL and email sanitizer enforcing absolute HTTPS destinations and RFC-compliant mailto syntax.

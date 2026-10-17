@@ -135,7 +135,14 @@ export function Work({
                   className={`category-tab ${isSelected ? 'is-active' : ''}`}
                   onClick={() => setSelectedCategory(cat.id)}
                 >
-                  <span>{cat.label}</span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="categoryActiveIndicator"
+                      className="tab-motion-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+                    />
+                  )}
+                  <span className="tab-text">{cat.label}</span>
                   <span className="category-count">{count}</span>
                 </button>
               );
@@ -160,8 +167,15 @@ export function Work({
                   onClick={() => setSelectedPillar(pil.id)}
                   title={`Filter projects by ${pil.label}`}
                 >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="pillarActiveIndicator"
+                      className="tab-motion-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 30 }}
+                    />
+                  )}
                   <Icon name={pil.icon} size={12} />
-                  <span>{pil.label}</span>
+                  <span className="tab-text">{pil.label}</span>
                   <span className="category-count">{count}</span>
                 </button>
               );

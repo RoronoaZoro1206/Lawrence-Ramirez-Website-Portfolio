@@ -1,11 +1,65 @@
+import { useEffect, useState } from 'react';
 import type { Variants } from 'motion/react';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
+import { FloatingParticles } from './FloatingParticles';
 import { Icon } from './Icon';
+import { Magnetic } from './Magnetic';
+
+function AnimatedCounter({ target, suffix = '+' }: { target: number; suffix?: string }) {
+  const shouldReduceMotion = useReducedMotion();
+  const [count, setCount] = useState(shouldReduceMotion ? target : 0);
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setCount(target);
+      return;
+    }
+    let startTime: number;
+    let animId: number;
+    const duration = 1200;
+
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setCount(Math.round(ease * target));
+      if (progress < 1) {
+        animId = requestAnimationFrame(step);
+      }
+    };
+
+    animId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animId);
+  }, [target, shouldReduceMotion]);
+
+  return (
+    <span className="stat-number">
+      {count}
+      {suffix}
+    </span>
+  );
+}
 
 function HeroArtwork() {
   const shouldReduceMotion = useReducedMotion();
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    const rotateX = (-y / rect.height) * 8;
+    const rotateY = (x / rect.width) * 8;
+    e.currentTarget.style.setProperty('--card-tilt-x', `${rotateX.toFixed(2)}deg`);
+    e.currentTarget.style.setProperty('--card-tilt-y', `${rotateY.toFixed(2)}deg`);
+  };
+
+  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty('--card-tilt-x', '0deg');
+    e.currentTarget.style.setProperty('--card-tilt-y', '0deg');
+  };
 
   return (
     <motion.div
@@ -34,6 +88,8 @@ function HeroArtwork() {
 
       <motion.div
         className="hero-portrait-card"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
         whileHover={shouldReduceMotion ? undefined : { y: -6, transition: { duration: 0.25 } }}
       >
         {/* Sleek Developer Window Header */}
@@ -70,7 +126,7 @@ function HeroArtwork() {
 
         {/* Top Floating Badges */}
         <motion.div
-          className="portrait-badge badge-status"
+          className="portrait-badge badge-status float-bob"
           whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
           transition={{ duration: 0.18 }}
         >
@@ -79,7 +135,7 @@ function HeroArtwork() {
         </motion.div>
 
         <motion.div
-          className="portrait-badge badge-tech"
+          className="portrait-badge badge-tech float-bob-alt"
           aria-hidden="true"
           whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
           transition={{ duration: 0.18 }}
@@ -90,7 +146,7 @@ function HeroArtwork() {
 
         {/* Floating Mini Code Pill */}
         <motion.div
-          className="portrait-floating-code"
+          className="portrait-floating-code float-bob"
           aria-hidden="true"
           initial={shouldReduceMotion ? undefined : { opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -110,7 +166,7 @@ function HeroArtwork() {
         {/* Bottom Metric Pedestal */}
         <div className="portrait-stat-card" aria-hidden="true">
           <div className="stat-main">
-            <span className="stat-number">6+</span>
+            <AnimatedCounter target={6} />
             <div className="stat-text">
               <strong>Engineered Systems</strong>
               <span>Production & Research</span>
@@ -152,7 +208,8 @@ export function Hero() {
   };
 
   return (
-    <section className="hero container" aria-labelledby="hero-heading">
+    <section id="hero" className="hero container" aria-labelledby="hero-heading">
+      <FloatingParticles />
       <motion.div
         className="hero-copy"
         variants={containerVariants}
@@ -180,14 +237,16 @@ export function Hero() {
           {profile.introduction}
         </motion.p>
         <motion.div className="hero-actions" variants={itemVariants}>
-          <motion.a
-            className="button button-primary"
-            href="#work"
-            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-          >
-            Explore my work <Icon name="arrow-down" />
-          </motion.a>
+          <Magnetic strength={0.32}>
+            <motion.a
+              className="button button-primary"
+              href="#work"
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+            >
+              Explore my work <Icon name="arrow-down" />
+            </motion.a>
+          </Magnetic>
           <motion.a
             className="text-link"
             href="#about"

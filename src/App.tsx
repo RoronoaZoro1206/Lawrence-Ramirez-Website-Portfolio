@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { TechMarquee } from './components/TechMarquee';
 import { Work } from './components/Work';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { ScrollProgress } from './components/ScrollProgress';
+import { StorylineRail } from './components/StorylineRail';
 
 export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -28,12 +30,14 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <TechMarquee />
         <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
         <About onSkillClick={handleSelectSkill} />
         <Contact />
       </main>
       <Footer />
       <BackToTop />
+      <StorylineRail />
     </div>
   );
 }

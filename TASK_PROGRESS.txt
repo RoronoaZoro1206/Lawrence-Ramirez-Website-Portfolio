@@ -1,39 +1,29 @@
-CURRENT RESUME HERE (2026-10-17) - 4-PILLAR KEYWORD ARCHITECTURE & INTERACTIVE UI/UX COMPLETED
+CURRENT RESUME HERE (2026-10-18) - CREATIVE & ACCESSIBLE ENGINEERING ANIMATION SUITE COMPLETED
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
-- Comprehensive Empirical Keyword & Toolkit Audit Across All 6 Repositories:
-  * Inspected underlying source code, package manifests, and dependency definitions across all 5 external workspaces:
-    1. BananaVision (`c:\Users\Roronoa Zoro\Documents\GitHub\BananaVision`):
-       - Verified: Python 3.12, TypeScript (~5.9), FastAPI 0.136, YOLO26 (`ultralytics` 8.4 + `yolo26n.pt`), Scikit-Learn 1.8 (`joblib` RFR model), React 19.2 (`frontend/package.json`), PostgreSQL (`asyncpg` 0.31), TimescaleDB hypertables, WebSockets 16.0, Arduino & DHT22 (`pyserial` 3.5), Linux production startup scripts (`start.sh`, `dev.sh`, `seed.sh`), thermal receipt printing.
-       - Docker Check: 0 Dockerfiles or container definitions found in codebase.
-    2. Cebu City Government Portal (`c:\Users\Roronoa Zoro\Documents\GitHub\Cebu-City-Government-Replica-Website`):
-       - Verified: Native PHP 8+, JavaScript, PHPMailer (`includes/PHPMailer-master`), PostgreSQL (`pdo_pgsql`, port 5432) with portable zero-config SQLite fallback (`cebu_city.sqlite`), CSS3 variables, WCAG 2.1 AA accessibility toggles, Citizen Portal, Codex Security (BCrypt cost 12, CSRF protection, input sanitation).
-       - Docker Check: 0 Dockerfiles.
-    3. Biometric Fingerprint Attendance (`c:\Users\Roronoa Zoro\Documents\GitHub\Fingerprint-Scanner-Attendance`):
-       - Verified: C#, TypeScript (`tsconfig.json` in WebApplication1), ASP.NET Core (.NET 9 in `net9.0`), ZKTeco Biometric SDK (`libzkfpcsharp.dll` with auto-detection), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR hubs (`AttendanceHub`, `ScannerHub`).
-       - Docker Check: 0 Dockerfiles.
-    4. SupremeShare SSG Equipment Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\Equipment-Borrowing-Tracker-System-for-SSG`):
-       - Verified: C#, JavaScript, ASP.NET Core (.NET 8 in `net8.0`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR (`NotificationHub`), EPPlus 8.3 Excel reporting.
-       - Docker Check: 0 Dockerfiles.
-    5. NCIP Region VII Indigenous Peoples Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\NCIP-REGION7-Indigenous-People-Information-and-Tracker`):
-       - Verified: PHP, JavaScript, Chart.js 4.4 (`package.json`), Composer, PHPMailer 6.10, PhpSpreadsheet 4.2, PostgreSQL, SMTP email authentication.
-       - Docker Check: 0 Dockerfiles.
-    6. Developer Portfolio (`c:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`):
-       - Verified: React 19.2, TypeScript 5.9, Vite 8.0, Axe-Core 4.11, Playwright 1.58, Graphify AST, Obsidian vault, ICM SQLite memory.
-- 4-Pillar Keyword Architecture Implemented Across All 6 Repositories:
-  * Realigned every keyword in `src/data/portfolio.ts` strictly into the 4 standard engineering pillars:
-    1. Programming Languages: TypeScript, JavaScript, Python, C#, PHP, SQL, HTML5, CSS3.
-    2. Frameworks & Libraries: React 19, FastAPI, ASP.NET Core, Entity Framework Core, YOLO26, Scikit-Learn, ZKTeco SDK, SignalR, Chart.js, PHPMailer, PhpSpreadsheet, EPPlus, Playwright, Axe-Core, Vite.
-    3. Databases: PostgreSQL, TimescaleDB, SQLite.
-    4. Methodologies & Concepts: Computer Vision, IoT & Hardware Telemetry, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening, Inventory Tracking, Government Informatics, Data Visualization, Design Systems, Tri-Tool AI Knowledge System.
-- UI & UX Enhancements Implemented:
-  * Created `src/lib/pillars.ts` utility providing structured 4-pillar metadata, icons (`terminal`, `layers`, `database`, `sparkles`), and classification.
-  * Enhanced `ProjectCard.tsx` with dedicated `Stack & Methodologies` section; each tag displays its pillar icon and refined harmonious color badge tint (`tag-pillar-language`, `tag-pillar-framework`, `tag-pillar-database`, `tag-pillar-concept`), fully WCAG 2.1 AA compliant in both light and dark modes.
-  * Enhanced `Work.tsx` with dual-tier filtering: Domain filter tabs + 4-Pillar filter tabs (`All Pillars`, `Languages`, `Frameworks & Libraries`, `Databases`, `Methodologies & Concepts`) with live project counts.
-  * Enhanced `Work.tsx` active filter banner to display dedicated pillar chip and matched project count.
-  * Enhanced `About.tsx` toolkit: Clicking any skill badge automatically filters Work projects and smoothly scrolls to `#work`.
-  * Synchronized `<meta name="keywords" ...>` in `index.html`.
+- Creative & Engineering-Themed Animation Suite:
+  * Hero Section (`Hero.tsx`):
+    - Ambient upward drifting code symbol particles (`FloatingParticles.tsx`) using decorative SVG text primitives (WCAG 1.4.3 compliant, zero contrast interference).
+    - Hardware-accelerated 3D magnetic tilt effect on `.hero-portrait-card` responding to mouse coordinates with smooth cubic-bezier easing.
+    - Smooth numerical ramp counter (`AnimatedCounter`) transitioning the pedestal metric from 0 to 6 with `+` suffix.
+    - Gradient text shimmer on heading accent word (`Curiosity`) with continuous 360-degree rotation of the asterisk icon.
+    - Gentle drift animations on blueprint corner crosshairs (`+`).
+  * Continuous Capability Ribbon (`TechMarquee.tsx` & `App.tsx`):
+    - Sliding capability marquee showcasing 8 core disciplines with domain tags (`AI/ML`, `Telemetry`, `Security`, etc.).
+    - Automatic pause on user hover and seamless static grid reflow under reduced motion.
+  * Project Showcase (`ProjectCard.tsx` & `Work.tsx`):
+    - Staggered alternating slide-in entrance reveals (even cards from -18px, odd cards from +18px) with cubic-bezier spring physics.
+    - Layered hover spread on Structure artwork sheets, orbital floating on Systems nodes, and scanline sweep on Computer Vision interface.
+  * About Section (`About.tsx` & `FloatingGeometry.tsx`):
+    - Ambient engineering geometric background shapes (hexagons, brackets, circuit traces, diamonds, dashed rings) drifting across the section.
+    - Integrated `PrinciplesGrid` sub-component displaying core engineering tenets ("Resilient Architecture", "Security-First Mindset", "Accessible & Performant") with dynamic mouse-tracking radial spotlight lighting and staggered entrance reveals.
+    - Mouse-tracking spotlight lighting and hover lift on the `.skills-panel` toolkit container.
+  * Details & Micro-Interactions (`Contact.tsx`, `SectionHeading.tsx`, `global.css`):
+    - Pulsing orbital indicator dots on all `.section-number` badges.
+    - Specular shimmer sweep across `.contact-email` pill and celebratory bounce animation on `.copy-email-btn.is-copied`.
+  * Accessibility & Performance:
+    - 100% compliant with `prefers-reduced-motion: reduce`: all floating particles, geometric drifts, 3D tilts, and continuous animations are suppressed.
 - Verification Suite 100% Passing:
   * Unit Tests: `npm test` (2/2 passed, link & email RFC validation).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
@@ -42,8 +32,8 @@ DONE
   * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
 - AI Knowledge System Synchronized:
   * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Components and Layout.md` and `Development Decisions.md`.
-  * ICM Memory Database (`.icm/memories.db`): Stored verified memory record `01M54WSWBQ5FQ2PTFG777V2XW5`.
-  * Graphify Codebase Graph (`graphify-out/`): Rebuilt AST graph (240 nodes, 355 edges, 17 communities).
+  * ICM Memory Database (`.icm/memories.db`): Stored verified memory record `01M55E9WAF2ASAXDXFZG1781KA`.
+  * Graphify Codebase Graph (`graphify-out/`): Rebuilt AST graph (255 nodes, 389 edges, 17 communities).
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.
