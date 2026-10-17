@@ -79,6 +79,17 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Rationale:**
   Elevates the portfolio's visual impact, creativity, and modern appeal while preserving the existing warm editorial typography and strict WCAG 2.1 AA accessibility standards.
 
+## 2026-10-18: Multi-Plane 3D, Physics Simulations & Scroll-Triggered Storytelling Architecture
+- **Decision:**
+  1. **3D Elements & Dimensional Depth**: Implemented multi-plane 3D spatial perspective (`transform-style: preserve-3d; perspective: 1200px`) across all project cards with staggered `translateZ` planes (mock window at 24px, code badge at 36px, stacked sheets at 10px-36px, orbital telemetry at 42px) combined with interactive mouse-coordinate card tilt and dynamic specular light glare.
+  2. **Physics Simulations**: Built `Magnetic.tsx` using Framer Motion spring physics (`stiffness: 350, damping: 18, mass: 0.6`) that magnetically attracts interactive controls (Hero primary CTA and Contact copy button) towards the cursor and snaps back with elastic oscillation.
+  3. **Scroll-Triggered Storytelling**: Implemented `StorylineRail.tsx`, a fixed narrative HUD tracking the visitor's journey across 5 chronological engineering chapters (`01 Inception`, `02 Disciplines`, `03 Systems`, `04 Craft`, `05 Dispatch`) with dynamic active beacon highlighting and click-to-glide chapter navigation.
+  4. **Fluid Motion & Transitions**: Integrated Framer Motion shared `layoutId` pills (`categoryActiveIndicator`, `pillarActiveIndicator`) on domain and pillar filter buttons in `Work.tsx`, eliminating layout jumps and delivering physical spring-animated tab switching.
+  5. Fully suppressed under `prefers-reduced-motion: reduce` and responsive viewport gates (>1360px for the rail) with 0 horizontal overflow and 0 Axe WCAG 2.1 AA violations.
+- **Rationale:**
+  Directly addresses modern interactive digital experience paradigms (motion, 3D elements, physics simulations, and scroll-triggered storytelling) while anchoring every interaction specifically to Lawrence Ramirez's full-stack, edge AI, and biometric engineering narrative.
+
+
 
 
 

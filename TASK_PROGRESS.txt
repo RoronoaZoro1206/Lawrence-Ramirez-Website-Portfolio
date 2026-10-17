@@ -1,29 +1,40 @@
-CURRENT RESUME HERE (2026-10-18) - CREATIVE & ACCESSIBLE ENGINEERING ANIMATION SUITE COMPLETED
+CURRENT RESUME HERE (2026-10-18) - 4-DIMENSION INTERACTIVE DIGITAL EXPERIENCE COMPLETED
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
-- Creative & Engineering-Themed Animation Suite:
-  * Hero Section (`Hero.tsx`):
-    - Ambient upward drifting code symbol particles (`FloatingParticles.tsx`) using decorative SVG text primitives (WCAG 1.4.3 compliant, zero contrast interference).
-    - Hardware-accelerated 3D magnetic tilt effect on `.hero-portrait-card` responding to mouse coordinates with smooth cubic-bezier easing.
-    - Smooth numerical ramp counter (`AnimatedCounter`) transitioning the pedestal metric from 0 to 6 with `+` suffix.
-    - Gradient text shimmer on heading accent word (`Curiosity`) with continuous 360-degree rotation of the asterisk icon.
-    - Gentle drift animations on blueprint corner crosshairs (`+`).
-  * Continuous Capability Ribbon (`TechMarquee.tsx` & `App.tsx`):
-    - Sliding capability marquee showcasing 8 core disciplines with domain tags (`AI/ML`, `Telemetry`, `Security`, etc.).
-    - Automatic pause on user hover and seamless static grid reflow under reduced motion.
-  * Project Showcase (`ProjectCard.tsx` & `Work.tsx`):
-    - Staggered alternating slide-in entrance reveals (even cards from -18px, odd cards from +18px) with cubic-bezier spring physics.
-    - Layered hover spread on Structure artwork sheets, orbital floating on Systems nodes, and scanline sweep on Computer Vision interface.
-  * About Section (`About.tsx` & `FloatingGeometry.tsx`):
-    - Ambient engineering geometric background shapes (hexagons, brackets, circuit traces, diamonds, dashed rings) drifting across the section.
-    - Integrated `PrinciplesGrid` sub-component displaying core engineering tenets ("Resilient Architecture", "Security-First Mindset", "Accessible & Performant") with dynamic mouse-tracking radial spotlight lighting and staggered entrance reveals.
-    - Mouse-tracking spotlight lighting and hover lift on the `.skills-panel` toolkit container.
-  * Details & Micro-Interactions (`Contact.tsx`, `SectionHeading.tsx`, `global.css`):
-    - Pulsing orbital indicator dots on all `.section-number` badges.
-    - Specular shimmer sweep across `.contact-email` pill and celebratory bounce animation on `.copy-email-btn.is-copied`.
+- Interactive Digital Experience (Motion, 3D Elements, Physics Simulations, and Scroll-Triggered Storytelling):
+  * 3D Elements & Multi-Plane Spatial Depth:
+    - Multi-plane 3D spatial perspective (`transform-style: preserve-3d; perspective: 1200px`) on `ProjectCard.tsx` artworks:
+      * Interface Art (BananaVision / Edge AI): Staggered `translateZ(12px-36px)` across window, scanline, and floating code tag.
+      * Structure Art (Cebu City / SSG): 3D layered sheet spread along X, Y, and Z axes (`translateZ(10px-36px)`).
+      * Systems Art (Biometrics / NCIP): Gyroscopic orbital telemetry tilting in 3D space (`translateZ(32px-42px)`).
+    - Dynamic specular light glare reflection overlay tracking cursor coordinates (`--mouse-x`, `--mouse-y`) across project card surfaces.
+    - 3D magnetic tilt on `.hero-portrait-card` with coordinate tracking.
+  * Physics Simulations (`Magnetic.tsx`):
+    - Created reusable `Magnetic` component utilizing Framer Motion spring physics (`stiffness: 350, damping: 18, mass: 0.6`).
+    - Magnetically attracts interactive controls toward user cursor within proximity and snaps back elastically on departure.
+    - Wrapped Hero primary CTA ("Explore my work") and Contact copy button ("Copy email").
+  * Scroll-Triggered Storytelling (`StorylineRail.tsx`):
+    - Fixed narrative HUD tracking progression across 5 engineering chapters:
+      * `01 / INCEPTION`: Full-Stack & Edge AI Vision
+      * `02 / DISCIPLINES`: Active Engineering Capabilities (Continuous Marquee)
+      * `03 / SYSTEMS`: 6 Production & Research Repositories
+      * `04 / CRAFT`: Engineering Principles & 4-Pillar Toolkit
+      * `05 / DISPATCH`: Direct Inquiry & Transmission
+    - Dynamic glowing beacon indicator, live active chapter tracking, and click-to-glide chapter navigation.
+    - Automatically gated on desktop screens (>=1360px) to prevent mobile/tablet overflow.
+  * Fluid Motion & Layout Transitions (`Work.tsx`):
+    - Framer Motion `layoutId` pills (`categoryActiveIndicator`, `pillarActiveIndicator`) on domain and pillar filter buttons.
+    - Delivers physical spring-animated sliding tab transitions without CSS repaint jumps.
+  * Creative Animations Suite:
+    - Ambient floating code particles in Hero (`FloatingParticles.tsx`).
+    - Continuous capability sliding ribbon (`TechMarquee.tsx`).
+    - Floating geometric background shapes in About (`FloatingGeometry.tsx`).
+    - Staggered cascade reveal for engineering tenets (`PrinciplesGrid` in `About.tsx`).
+    - Hero numeric ramp counter (`AnimatedCounter` 0 to 6+) and accent word gradient shimmer with rotating asterisk.
+    - Orbital pulsing dots on `.section-number` badges and contact CTA shimmer sweep.
   * Accessibility & Performance:
-    - 100% compliant with `prefers-reduced-motion: reduce`: all floating particles, geometric drifts, 3D tilts, and continuous animations are suppressed.
+    - 100% compliant with `prefers-reduced-motion: reduce`: all floating particles, 3D tilts, magnetic physics, storyline rail, and continuous animations are suppressed.
 - Verification Suite 100% Passing:
   * Unit Tests: `npm test` (2/2 passed, link & email RFC validation).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
@@ -32,8 +43,8 @@ DONE
   * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
 - AI Knowledge System Synchronized:
   * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Components and Layout.md` and `Development Decisions.md`.
-  * ICM Memory Database (`.icm/memories.db`): Stored verified memory record `01M55E9WAF2ASAXDXFZG1781KA`.
-  * Graphify Codebase Graph (`graphify-out/`): Rebuilt AST graph (255 nodes, 389 edges, 17 communities).
+  * ICM Memory Database (`.icm/memories.db`): Stored verified memory records `01M55E9WAF2ASAXDXFZG1781KA` and `01M55F0QPJPNJQ3745BS3CJ6EJ`.
+  * Graphify Codebase Graph (`graphify-out/`): Rebuilt AST graph (264 nodes, 413 edges, 19 communities).
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.

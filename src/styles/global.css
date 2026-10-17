@@ -3677,6 +3677,263 @@ body,
   }
 }
 
+/* ==========================================================================
+   SCROLL-TRIGGERED STORYLINE HUD RAIL
+   ========================================================================== */
+.storyline-rail {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: none;
+  pointer-events: none;
+}
+
+@media (min-width: 1360px) {
+  .storyline-rail {
+    display: block;
+  }
+}
+
+.storyline-track {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 12px;
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card, 16px);
+  box-shadow: var(--shadow-card);
+  pointer-events: auto;
+}
+
+:root[data-theme='dark'] .storyline-track {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.storyline-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.storyline-indicator-beacon {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  animation: orbitDotPulse 2s ease-in-out infinite alternate;
+}
+
+.storyline-rail-title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--color-muted);
+}
+
+.storyline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.storyline-item {
+  position: relative;
+}
+
+.storyline-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  color: var(--color-muted);
+}
+
+.storyline-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.storyline-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.storyline-content {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.2s ease;
+}
+
+.storyline-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-muted);
+  line-height: 1;
+}
+
+.storyline-chapter-name {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.storyline-link:hover {
+  background: var(--color-surface-hover);
+}
+
+.storyline-link:hover .storyline-node-dot {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+.storyline-item.is-active .storyline-link {
+  background: var(--color-accent-wash);
+}
+
+.storyline-item.is-active .storyline-node-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  transform: scale(1.2);
+}
+
+.storyline-item.is-active .storyline-chapter-num {
+  color: var(--color-accent);
+}
+
+.storyline-item.is-active .storyline-chapter-name {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   LAYOUT-ID SPRING MOTION TAB PILLS
+   ========================================================================== */
+.category-tab,
+.pillar-tab {
+  position: relative;
+  overflow: visible;
+}
+
+.tab-motion-pill {
+  position: absolute;
+  inset: -1px;
+  background: var(--color-accent);
+  border-radius: var(--radius-control);
+  z-index: 0;
+  box-shadow: 0 4px 14px var(--color-glow);
+  pointer-events: none;
+}
+
+.category-tab .tab-text,
+.category-tab .category-count,
+.pillar-tab .tab-text,
+.pillar-tab .category-count,
+.pillar-tab .icon {
+  position: relative;
+  z-index: 1;
+}
+
+.category-tab.is-active,
+.pillar-tab.is-active {
+  background: transparent;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   PROJECT CARD 3D SPATIAL PERSPECTIVE & SPECULAR GLARE
+   ========================================================================== */
+.project-card {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--card-rotate-x, 0deg))
+    rotateY(var(--card-rotate-y, 0deg));
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    380px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
+    rgba(255, 255, 255, 0.08),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 5;
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+.project-card .project-media {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover .interface-art {
+    transform: translateZ(12px);
+  }
+  .project-card:hover .mock-window {
+    transform: translateZ(24px);
+  }
+  .project-card:hover .floating-code {
+    transform: translateZ(36px);
+  }
+  .project-card:hover .stacked-sheet.sheet-back {
+    transform: translate(-10px, -8px) rotate(-3deg) translateZ(10px);
+  }
+  .project-card:hover .stacked-sheet.sheet-middle {
+    transform: translate(8px, -4px) rotate(2deg) translateZ(22px);
+  }
+  .project-card:hover .stacked-sheet.sheet-front {
+    transform: translateY(-5px) translateZ(36px);
+  }
+  .project-card:hover .systems-art .system-center {
+    transform: translateZ(32px) scale(1.08);
+  }
+  .project-card:hover .system-node {
+    transform: translateZ(42px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -3697,6 +3954,12 @@ body,
   .geo-shape {
     display: none !important;
   }
+  .storyline-rail {
+    display: none !important;
+  }
+  .tab-motion-pill {
+    display: none !important;
+  }
   .skill-tags li {
     opacity: 1;
     transform: none;
@@ -3706,6 +3969,12 @@ body,
   }
   .hero-portrait-card {
     transform: none !important;
+  }
+  .project-card {
+    transform: none !important;
+  }
+  .project-card::after {
+    display: none !important;
   }
   .contact-section::before,
   .contact-section::after {
@@ -3733,5 +4002,9 @@ body,
   .stage-crosshair {
     animation: none !important;
     transform: none !important;
+  }
+  .category-tab.is-active,
+  .pillar-tab.is-active {
+    background: var(--color-accent) !important;
   }
 }
