@@ -19,8 +19,8 @@ export function About() {
         className="about-copy"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 24 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5 }}
       >
         <p className="eyebrow">
           <span className="section-number">02</span> / THE PERSON BEHIND THE CODE
@@ -56,8 +56,8 @@ export function About() {
         className="skills-panel"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.1 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.08 }}
       >
         <div className="skills-heading">
           <h3>The toolkit</h3>

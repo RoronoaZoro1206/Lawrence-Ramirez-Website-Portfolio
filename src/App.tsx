@@ -4,10 +4,13 @@ import { Work } from './components/Work';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { BackToTop } from './components/BackToTop';
+import { ScrollProgress } from './components/ScrollProgress';
 
 export default function App() {
   return (
     <div id="home">
+      <ScrollProgress />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -19,6 +22,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 }

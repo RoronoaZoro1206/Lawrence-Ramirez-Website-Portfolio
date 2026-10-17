@@ -47,3 +47,12 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Decision:** Align `.hero-portrait-stage` selector across tablet (`<= 1080px`) and mobile (`<= 440px`) breakpoints in `src/styles/global.css`. Relocate mobile floating badge `top` offset to 48px (beneath the developer window bar), scale code pill dimensions for narrow viewports, add `< 360px` query to prevent badge collision on ultra-narrow viewports, and harden `.window-live-pill` and `.stat-badge-sub` text contrast to `#065f46` (light mode, 6.88:1) and `#34d399` (dark mode, 9.4:1).
 - **Rationale:** Resolves an orphaned CSS selector mismatch where responsive constraints were silently skipped on mobile, prevents floating badges from obscuring the developer window header and overlapping each other on 320px screens, and ensures strict compliance with axe-core WCAG 2.1 AA audits across all viewports.
 
+## 2026-10-17: PostgreSQL Architecture Verification & Bidirectional Repeated Scroll Animations
+- **Decision:**
+  1. Synchronized all portfolio project data models (`src/data/portfolio.ts`) to accurately reflect PostgreSQL across all backend database systems: BananaVision (PostgreSQL with TimescaleDB hypertable extension), Cebu City Government Portal (PostgreSQL `pdo_pgsql` with portable SQLite zero-config fallback), Biometric Fingerprint Attendance (PostgreSQL with `Npgsql` & EF Core), SupremeShare SSG Equipment Borrowing Tracker (PostgreSQL with `Npgsql` & EF Core), and NCIP Region VII (PostgreSQL relational database via PDO). Removed legacy MySQL references from data models and skill sets.
+  2. Configured all `whileInView` animation viewports across `Hero.tsx`, `Work.tsx`, `ProjectCard.tsx`, `About.tsx`, and `Contact.tsx` to `viewport={{ once: false, amount: 0.12 - 0.15 }}` with responsive pair-staggered delays.
+- **Rationale:**
+  1. Verification across all 5 workspace repositories confirmed that Lawrence Ramirez utilizes PostgreSQL as the primary relational database engine across all production platforms.
+  2. Disabling `once: true` ensures that as users scroll down or scroll back up repeatedly throughout the application, entrance animations smoothly re-trigger rather than remaining static after the first scroll pass, creating an organic, dynamic editorial feel while maintaining full reduced motion (`prefers-reduced-motion`) compliance.
+
+

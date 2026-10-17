@@ -1,53 +1,42 @@
-CURRENT RESUME HERE (2026-10-17) - VISUAL AUDIT, RESPONSIVE PORTRAIT SELECTOR & WCAG AA CONTRAST REMEDIATION
+CURRENT RESUME HERE (2026-10-17) - POSTGRESQL SYNCHRONIZATION & BIDIRECTIONAL REPEATED SCROLL ANIMATIONS
 BRANCH master; working tree clean of unexpected modifications.
 
 DONE
-- Expanded to All 6 Lawrence Ramirez Repositories (`src/data/portfolio.ts`):
-  1. BananaVision — Banana Classification & Spoilage Prediction System (YOLO26, Scikit-Learn Random Forest Regression, Python, FastAPI, React 19, TimescaleDB, WebSockets, Arduino DHT22).
-  2. Cebu City Government Portal Replica (Turnkey civic tech web application, PHP, SQLite/MySQL, Citizen Portal, WCAG 2.1 AA).
-  3. Biometric Fingerprint Attendance & Verification System (Hardware ZKTeco SDK, C#, ASP.NET Core, .NET 9, PostgreSQL, EF Core, BCrypt, SignalR).
-  4. SupremeShare — SSG Equipment Borrowing Tracker System (C#, ASP.NET Core, .NET 8, PostgreSQL, EF Core, BCrypt, SignalR, EPPlus).
-  5. NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker (PHP, MySQL, Composer, PHPMailer, PhpSpreadsheet, SMTP Email).
-  6. Light Editorial Developer Portfolio (React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, ICM).
-- Integrated Authentic Profile Headshot (`public/lawrence-profile.png`):
-  * Hero Section: High-resolution portrait framed with ambient glowing halo, pulsating status pill ("Available for opportunities"), technology pill ("Full-Stack & Edge AI"), and key stat card ("6+ Engineered Systems").
-  * About Section: Signature avatar thumbnail alongside location metadata ("Cebu, Philippines • Software Engineer").
-- Implemented Dual Light & Dark Mode System:
-  * `src/lib/theme.ts`: Custom `useTheme()` hook with system preference detection (`prefers-color-scheme`), manual toggle, HTML attribute synchronization (`data-theme`), and `localStorage` persistence.
-  * Inline head initializer script in `index.html` preventing theme flash (FOUC) on initial load.
-  * Header Theme Toggle: Accessible `<button>` in `Header.tsx` outside `<nav>` displaying Sun / Moon icon with smooth rotational transition.
-- Integrated Professional Icon Library (`lucide-react` v1.58.0):
-  * Unified, accessible vector icons with uniform 24x24 geometry, 1.75 stroke weight, and tree-shakeable imports.
-  * Domain-specific project mappings in `src/components/ProjectCard.tsx`:
-    - BananaVision: `Eye` (real-time computer vision & defect detection)
-    - Cebu City Gov: `Landmark` (civic infrastructure & public services)
-    - Attendance Scanner: `Fingerprint` (hardware biometric verification)
-    - SupremeShare: `Briefcase` (resource management & inventory workflows)
-    - NCIP Region VII: `Database` (scholarship and beneficiary informatics)
-    - Developer Portfolio: `Code2` (frontend architecture & design systems)
-  * System & UI icons: `FolderGit2` (repositories), `MapPin` (location), `CheckCircle2` (status/learning), `Terminal` / `Layers` / `Database` (toolkit groups), `ArrowUpRight`, `ArrowDown`, `ArrowUp`.
-  * Preserved clean official SVG vector mark for GitHub.
-- Modern Declarative Animations & Micro-interactions (`motion/react` v14.3.0):
-  * Smooth GPU-accelerated spring animations for buttons (`whileHover`, `whileTap`) and theme toggle rotation.
-  * Scroll-based reveals (`whileInView`, `viewport: { once: true, amount: 0.1 }`) across project cards, section headers, and toolkit panels.
-  * Strict `prefers-reduced-motion` compliance via `useReducedMotion()`, bypassing translations and keeping opacity static to prevent disorientation.
-  * Settling delay in automated Playwright accessibility audit preventing mid-animation color contrast false positives.
-- Comprehensive Visual & Responsive Audit Remediations (`src/styles/global.css`):
-  * Aligned `.hero-portrait-stage` selector alongside `.hero-portrait-container` across tablet (`<= 1080px`) and mobile (`<= 440px`) media queries, resolving an orphaned selector bug that prevented responsive sizing.
-  * Adjusted mobile badge vertical positioning to `top: 48px` (beneath the developer window bar), ensuring window title and online status pill remain cleanly visible.
-  * Scaled `.portrait-floating-code` font size and positioning on viewports `<= 440px`.
-  * Added ultra-narrow viewport query (`<= 360px`) hiding redundant secondary badge to eliminate horizontal badge collision on 320px screens.
-  * Hardened color contrast for `.window-live-pill` and `.stat-badge-sub` in light mode to `#065f46` (6.88:1 contrast) and dark mode to `#34d399` (9.4:1 contrast), exceeding WCAG 2.1 AA 4.5:1 minimums.
+- PostgreSQL Backend Verification Across All Selected Work Repositories:
+  * Inspected underlying source code and database configurations across all 5 backend workspaces:
+    1. BananaVision (`c:\Users\Roronoa Zoro\Documents\GitHub\BananaVision`): Verified PostgreSQL engine (`DATABASE_URL=postgresql+asyncpg://...`) paired with TimescaleDB hypertables for time-series sensor telemetry.
+    2. Cebu City Government Portal (`c:\Users\Roronoa Zoro\Documents\GitHub\Cebu-City-Government-Replica-Website`): Verified PostgreSQL driver configuration in `includes/db.php` (`pdo_pgsql`, port 5432, db `Integrative_Programming`, user `postgres`), with automatic portable SQLite fallback. Removed stale MySQL mentions from portfolio data and tags.
+    3. Biometric Fingerprint Attendance (`c:\Users\Roronoa Zoro\Documents\GitHub\Fingerprint-Scanner-Attendance`): Verified enterprise PostgreSQL database connection in `WebApplication1/Data/DatabaseHelper.cs` via `Npgsql` (port 5432).
+    4. SupremeShare SSG Equipment Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\Equipment-Borrowing-Tracker-System-for-SSG`): Verified PostgreSQL database configuration in `Program.cs` and `DatabaseHelper.cs` via `Npgsql` (port 5433, db `supremeshare_db`).
+    5. NCIP Region VII Indigenous Peoples Tracker (`c:\Users\Roronoa Zoro\Documents\GitHub\NCIP-REGION7-Indigenous-People-Information-and-Tracker`): Verified PostgreSQL driver in `admin/config/database.php` (`$pdo = new PDO("pgsql:host=$host;dbname=Ncip_Project", ...)`). Updated portfolio description and technology tags from legacy MySQL to PostgreSQL.
+  * Updated `src/data/portfolio.ts` and `skillGroups['Systems & Infrastructure']` to accurately showcase PostgreSQL as Lawrence Ramirez's primary relational database engine.
+- Bidirectional Repeated Scroll Animations (`motion/react`):
+  * Reconfigured all `whileInView` animation viewports across `Hero.tsx`, `Work.tsx`, `ProjectCard.tsx`, `About.tsx`, and `Contact.tsx` to `viewport={{ once: false, amount: 0.12 - 0.15 }}`.
+  * Replaced one-shot `animate="visible"` in `Hero.tsx` with responsive `whileInView` and staggered child variants, ensuring the developer introduction, portrait card, code pill, and action buttons re-animate smoothly when scrolling back to the top (`#home`).
+  * Optimized project card entrance delays with pair-based indexing (`Math.min((index % 2) * 0.08, 0.16)`), ensuring snappy, non-laggy card elevation in 2-column grids regardless of scroll direction.
+  * Maintained full `prefers-reduced-motion` accessibility checks (`useReducedMotion()`) across all animated components.
+  * Verified 3 full-pass automated scrolls (down to contact, up to hero, middle to work) with Playwright, confirming that elements consistently reach `opacity: 1` upon re-entry.
+- Rigorous Empirical Keyword Audit Across All 6 Selected Work Repositories:
+  * Rechecked every technology tag, framework identifier, and architecture claim against actual repository package manifests and source implementations:
+    1. BananaVision: Python 3.12, FastAPI 0.136, YOLO26 (`ultralytics` 8.4 + `yolo26n.pt`), Scikit-Learn 1.8 (`joblib` RFR model), React 19.2 (`frontend/package.json`), PostgreSQL (`asyncpg` 0.31), TimescaleDB hypertables, WebSockets 16.0, Arduino (DHT22 via `pyserial` 3.5).
+    2. Cebu City Government Portal: PHP, PostgreSQL (`pdo_pgsql`), SQLite fallback, JavaScript, CSS3, WCAG 2.1 AA A11y toggles, Citizen Portal, Codex Security (CSRF, XSS escaping, rate limiting).
+    3. Biometric Fingerprint Attendance: C#, ASP.NET Core (.NET 9 in `net9.0`), ZKTeco SDK (`libzkfpcsharp.dll`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR.
+    4. SupremeShare SSG Equipment Tracker: C#, ASP.NET Core (.NET 8 in `net8.0`), PostgreSQL (`Npgsql` 9.0), EF Core 9.0, BCrypt (`BCrypt.Net-Next` 4.0), SignalR, EPPlus 8.3.
+    5. NCIP Region VII Tracker: PHP, PostgreSQL (`pdo_pgsql`), Chart.js 4.4 (`package.json`), Composer, PHPMailer 6.10, PhpSpreadsheet 4.2, SMTP Email authentication, JavaScript.
+    6. Developer Portfolio: React 19.2, TypeScript 5.9, Vite 8.0, Axe-Core 4.11, Playwright 1.58, Graphify AST, ICM SQLite memory.
+  * Added verified `Chart.js` dependency to NCIP Region VII project.
 - Full Verification Suite Passing:
   * Unit Tests: `npm test` (2/2 passed, link & email RFC validation).
   * Typecheck: `npm run typecheck` (`tsc -b --pretty false`, 0 errors).
-  * Production Build: `npm run build` (386kB JS, 27kB CSS, clean static bundle in `dist/`).
+  * Production Build: `npm run build` (401kB JS, 31kB CSS, clean static bundle in `dist/`).
   * Formatting: `npm run format:check` (Prettier passed across all files).
   * UI & Accessibility Audit: `npm run test:ui` (5 viewports 320-1440px passed, 0 horizontal overflow, 0 axe-core WCAG 2.1 AA violations, 200% zoom reflow passed, reduced motion passed).
 - AI Knowledge System Synchronized:
-  * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Design System.md`, `Components and Layout.md`, and `Development Decisions.md`.
-  * ICM Memory Database (`.icm/memories.db`): Stored decision memory under `decisions-portfolio`.
-  * Graphify Codebase Graph (`graphify-out/`): Updated to 220 nodes, 307 edges, 16 communities (gitignored).
+  * Obsidian Knowledge Base (`docs/knowledge/`): Updated `Components and Layout.md` and `Development Decisions.md`.
+  * ICM Memory Database (`.icm/memories.db`): Synced with verified decision memory (`01M54NH4C1RKXDR49EACHMD942`).
+  * Graphify Codebase Graph (`graphify-out/`): Re-extracted AST graph (227 nodes, 322 edges, 18 communities).
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.
+
+

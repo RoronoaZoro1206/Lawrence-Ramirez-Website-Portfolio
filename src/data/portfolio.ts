@@ -21,7 +21,7 @@ export const profile = {
     'Methodical, pragmatic, and quality-driven. I believe in writing clear code, choosing minimal dependencies, enforcing strict type boundaries, and building responsive interfaces that comply with WCAG 2.1 AA accessibility standards.',
   contact:
     'Open to discussing engineering opportunities, full-stack architecture, machine learning applications, or collaborative technology projects. Feel free to connect.',
-  email: 'lawrence.ramirez.dev@gmail.com',
+  email: 'lawrenceramirez626@gmail.com',
   socialLinks: [
     { label: 'GitHub Profile', url: 'https://github.com/RoronoaZoro1206' },
     { label: 'BananaVision', url: 'https://github.com/BlackShark404/BananaVision' },
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     id: 'project-01',
     title: 'BananaVision — Banana Classification & Spoilage Prediction System',
     description:
-      'A full-stack intelligent agricultural quality system combining computer vision (YOLO26) with machine learning (Random Forest Regression) and IoT environmental telemetry (Arduino + DHT22). Features real-time defect classification, spoilage prediction, TimescaleDB telemetry, WebSockets, and thermal receipt printing.',
+      'A full-stack intelligent agricultural quality system combining computer vision (YOLO26) with machine learning (Random Forest Regression) and IoT environmental telemetry (Arduino + DHT22). Features real-time defect classification, spoilage prediction, PostgreSQL / TimescaleDB hypertable telemetry, WebSockets, and thermal receipt printing.',
     category: 'Computer Vision & Edge Systems',
     technologies: [
       'Python',
@@ -57,6 +57,7 @@ export const projects: Project[] = [
       'YOLO26',
       'Scikit-Learn',
       'React 19',
+      'PostgreSQL',
       'TimescaleDB',
       'WebSockets',
       'Arduino',
@@ -70,12 +71,12 @@ export const projects: Project[] = [
     id: 'project-02',
     title: 'Cebu City Government Portal Replica',
     description:
-      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP and zero-config SQLite/MySQL. Features an authenticated Citizen Portal, appointment booking, a Transparency Full Disclosure Board with audited financial reports, threaded citizen discussion feeds, and WCAG 2.1 AA accessibility.',
+      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP and PostgreSQL (with zero-config SQLite fallback). Features an authenticated Citizen Portal, appointment booking, a Transparency Full Disclosure Board with audited financial reports, threaded citizen discussion feeds, and WCAG 2.1 AA accessibility.',
     category: 'Civic Tech & Public Services',
     technologies: [
       'PHP',
+      'PostgreSQL',
       'SQLite',
-      'MySQL',
       'JavaScript',
       'CSS3',
       'WCAG 2.1 AA',
@@ -133,11 +134,12 @@ export const projects: Project[] = [
     id: 'project-05',
     title: 'NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker',
     description:
-      'A database management and beneficiary tracking platform developed for the National Commission on Indigenous Peoples (NCIP) Region VII. Automates educational scholarship applications, applicant qualification pipelines, automated SMTP email status dispatch (PHPMailer), and PhpSpreadsheet data reporting.',
+      'A database management and beneficiary tracking platform developed for the National Commission on Indigenous Peoples (NCIP) Region VII. Powered by a PostgreSQL relational store, it automates educational scholarship applications, applicant qualification pipelines, automated SMTP email status dispatch (PHPMailer), and PhpSpreadsheet reporting.',
     category: 'Government Informatics & Database Systems',
     technologies: [
       'PHP',
-      'MySQL',
+      'PostgreSQL',
+      'Chart.js',
       'Composer',
       'PHPMailer',
       'PhpSpreadsheet',
@@ -189,7 +191,6 @@ export const skillGroups = [
       'Git & GitHub',
       'PostgreSQL',
       'TimescaleDB',
-      'MySQL',
       'SQLite',
       'Docker',
       'Linux',

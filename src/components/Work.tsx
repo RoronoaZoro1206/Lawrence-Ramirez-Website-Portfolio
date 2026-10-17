@@ -11,7 +11,7 @@ export function Work() {
       <motion.div
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.45 }}
       >
         <SectionHeading
@@ -28,10 +28,10 @@ export function Work() {
       </div>
       <motion.p
         className="content-note"
-        initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.2 }}
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.1 }}
       >
         <span className="note-dot" /> Selected projects and open-source contributions. Explore
         source repositories for full commit histories and architecture details.

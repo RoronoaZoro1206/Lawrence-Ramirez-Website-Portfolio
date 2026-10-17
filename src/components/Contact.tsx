@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { profile } from '../data/portfolio';
 import { emailHref, safeWebUrl } from '../lib/links';
@@ -17,6 +18,39 @@ function getLinkIcon(label: string): IconName {
 export function Contact() {
   const email = emailHref(profile.email);
   const shouldReduceMotion = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    let success = false;
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(profile.email);
+        success = true;
+      }
+    } catch {
+      // Fallback to execCommand below
+    }
+
+    if (!success) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = profile.email;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        success = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        // Fallback failed
+      }
+    }
+
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    }
+  };
 
   return (
     <section id="contact" className="contact-section container" aria-labelledby="contact-title">
@@ -24,8 +58,8 @@ export function Contact() {
         className="contact-topline"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 18 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.5 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.45 }}
       >
         <p className="eyebrow">
           <span className="section-number">03</span> / WHAT’S NEXT?
@@ -36,8 +70,8 @@ export function Contact() {
         id="contact-title"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.08 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.06 }}
       >
         Good things start
         <br />
@@ -47,21 +81,36 @@ export function Contact() {
         className="contact-bottom"
         initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 22 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.55, delay: shouldReduceMotion ? 0 : 0.15 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.12 }}
       >
         <p>{profile.contact}</p>
         <div className="contact-details">
           {email ? (
-            <motion.a
-              className="contact-email"
-              href={email}
-              whileHover={shouldReduceMotion ? undefined : { x: 4 }}
-              transition={{ duration: 0.18 }}
-            >
-              {profile.email}
-              <Icon name="arrow-up-right" size={20} />
-            </motion.a>
+            <div className="contact-email-row">
+              <motion.a
+                className="contact-email"
+                href={email}
+                whileHover={shouldReduceMotion ? undefined : { x: 4 }}
+                transition={{ duration: 0.18 }}
+              >
+                {profile.email}
+                <Icon name="arrow-up-right" size={20} />
+              </motion.a>
+              <motion.button
+                type="button"
+                className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
+                onClick={handleCopyEmail}
+                aria-label={copied ? 'Email address copied to clipboard' : 'Copy email address'}
+                title={copied ? 'Copied to clipboard!' : 'Copy email address'}
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                transition={{ duration: 0.15 }}
+              >
+                <Icon name={copied ? 'check' : 'copy'} size={14} />
+                <span className="copy-btn-text">{copied ? 'Copied!' : 'Copy'}</span>
+              </motion.button>
+            </div>
           ) : (
             <p className="contact-email email-placeholder">
               [Your email address]<span className="detail-label">CONTACT DETAILS COMING SOON</span>

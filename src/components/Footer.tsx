@@ -1,5 +1,4 @@
 import { profile } from '../data/portfolio';
-import { Icon } from './Icon';
 
 export function Footer() {
   return (
@@ -8,9 +7,9 @@ export function Footer() {
         {profile.name}
         <span> / Personal portfolio</span>
       </p>
-      <a href="#home">
-        Back to top <Icon name="arrow-up" />
-      </a>
+      <p className="footer-tagline">
+        <span>Designed & Engineered with React 19 • Cebu, Philippines</span>
+      </p>
     </footer>
   );
 }

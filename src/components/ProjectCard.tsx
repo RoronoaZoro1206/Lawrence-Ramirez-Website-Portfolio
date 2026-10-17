@@ -105,14 +105,25 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const shouldReduceMotion = useReducedMotion();
   const categoryIcon = getProjectIcon(project.id);
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <motion.article
       className={`project-card ${index === 0 ? 'project-featured' : ''}`}
       aria-labelledby={`${project.id}-title`}
+      onMouseMove={handleMouseMove}
       initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 22 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : Math.min(index * 0.05, 0.25) }}
+      viewport={{ once: false, amount: 0.12 }}
+      transition={{
+        duration: 0.42,
+        delay: shouldReduceMotion ? 0 : Math.min((index % 2) * 0.08, 0.16),
+      }}
       whileHover={shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22 } }}
     >
       <div className={`project-media media-${project.artwork}`}>

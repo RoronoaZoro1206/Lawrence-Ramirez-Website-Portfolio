@@ -4,8 +4,10 @@ import {
   ArrowUp,
   ArrowUpRight,
   Briefcase,
+  Check,
   CheckCircle2,
   Code2,
+  Copy,
   Cpu,
   Database,
   ExternalLink,
@@ -37,6 +39,7 @@ export type IconName =
   | 'database'
   | 'cpu'
   | 'check'
+  | 'copy'
   | 'location'
   | 'git'
   | 'eye'
@@ -129,6 +132,8 @@ export function Icon({
       return <Cpu {...commonProps} />;
     case 'check':
       return <CheckCircle2 {...commonProps} />;
+    case 'copy':
+      return <Copy {...commonProps} />;
     case 'location':
       return <MapPin {...commonProps} />;
     case 'git':
@@ -156,8 +161,10 @@ export {
   ArrowUp,
   ArrowUpRight,
   Briefcase,
+  Check,
   CheckCircle2,
   Code2,
+  Copy,
   Cpu,
   Database,
   ExternalLink,

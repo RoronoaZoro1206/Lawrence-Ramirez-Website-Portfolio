@@ -12,8 +12,9 @@ function HeroArtwork() {
       className="hero-portrait-stage"
       aria-label="Portrait and engineering profile of Lawrence Ramirez"
       initial={{ opacity: shouldReduceMotion ? 1 : 0, scale: shouldReduceMotion ? 1 : 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.2 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: false, amount: 0.15 }}
+      transition={{ duration: 0.6, ease: 'easeOut', delay: shouldReduceMotion ? 0 : 0.15 }}
     >
       <div className="portrait-glow-halo" aria-hidden="true" />
 
@@ -45,6 +46,7 @@ function HeroArtwork() {
           <div className="window-title">
             <Icon name="terminal" size={11} />
             <span>lawrence.dev // full-stack & edge-ai</span>
+            <span className="terminal-cursor" aria-hidden="true" />
           </div>
           <div className="window-live-pill">
             <span className="status-pulse" />
@@ -91,8 +93,9 @@ function HeroArtwork() {
           className="portrait-floating-code"
           aria-hidden="true"
           initial={shouldReduceMotion ? undefined : { opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.35 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.25 }}
           whileHover={shouldReduceMotion ? undefined : { scale: 1.03, x: 2 }}
         >
           <span className="code-lang">TS</span>
@@ -154,7 +157,8 @@ export function Hero() {
         className="hero-copy"
         variants={containerVariants}
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: false, amount: 0.15 }}
       >
         <motion.p className="eyebrow" variants={itemVariants}>
           <span className="tiny-square" /> A PERSONAL PROGRAMMING PORTFOLIO
@@ -209,9 +213,10 @@ export function Hero() {
       <HeroArtwork />
       <motion.div
         className="hero-bottom"
-        initial={{ opacity: shouldReduceMotion ? 1 : 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: shouldReduceMotion ? 0 : 0.4 }}
+        initial={{ opacity: shouldReduceMotion ? 1 : 0, y: shouldReduceMotion ? 0 : 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.2 }}
       >
         <span>THOUGHTFUL ARCHITECTURE • INTENTIONAL EXECUTION • 6 REPOSITORIES</span>
         <a href="#work">
