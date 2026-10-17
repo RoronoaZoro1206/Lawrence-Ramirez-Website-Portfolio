@@ -3,11 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="theme-color" content="#f8fafc" />
     <meta
       name="description"
-      content="Portfolio of Lawrence Ramirez. Full-stack software engineering, computer vision edge systems, and accessible web platforms."
+      content="Portfolio of Lawrence Ramirez. Full-stack software engineering, computer vision edge systems, biometric systems, and accessible web platforms."
     />
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer"
+    />
+    <meta
+      property="og:description"
+      content="Portfolio of Lawrence Ramirez. Full-stack software engineering, computer vision edge systems, biometric systems, and accessible web platforms."
+    />
+    <meta property="og:image" content="/lawrence-profile.png" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Lawrence Ramirez. Full-stack software engineering, computer vision edge systems, biometric systems, and accessible web platforms."
+    />
+    <meta name="twitter:image" content="/lawrence-profile.png" />
     <script>
       (function () {
         try {
@@ -19,6 +41,10 @@
               : 'light');
           document.documentElement.setAttribute('data-theme', theme);
           document.documentElement.style.colorScheme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#090d16' : '#f8fafc');
+          }
         } catch (e) {}
       })();
     </script>

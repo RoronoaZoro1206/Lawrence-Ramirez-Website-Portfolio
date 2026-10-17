@@ -98,7 +98,7 @@ function HeroArtwork() {
           <span className="code-lang">TS</span>
           <code>
             <span className="code-kw">const</span> <span className="code-var">spec</span> = &#123;{' '}
-            <span className="code-prop">vision</span>: <span className="code-val">'YOLOv8'</span>,{' '}
+            <span className="code-prop">vision</span>: <span className="code-val">'YOLO26'</span>,{' '}
             <span className="code-prop">web</span>: <span className="code-val">'React 19'</span>{' '}
             &#125;
           </code>

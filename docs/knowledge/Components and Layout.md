@@ -28,12 +28,12 @@ App
 
 ### `Work.tsx` & `ProjectCard.tsx`
 - Renders all 6 Lawrence Ramirez software repositories with declarative `whileInView` scroll entrance reveals and lift transitions:
-  1. `BananaVision — AI Ripeness & Defect Detection System` (Computer Vision & Edge Systems, YOLOv8, TimescaleDB, FastAPI, React 19) — mapped to Lucide `Eye` icon.
-  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services, Accessibility, Responsive Design) — mapped to Lucide `Landmark` icon.
-  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, .NET, SQL Server) — mapped to Lucide `Fingerprint` icon.
-  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, ASP.NET, C#) — mapped to Lucide `Briefcase` icon.
-  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, MySQL) — mapped to Lucide `Database` icon.
-  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite) — mapped to Lucide `Code2` icon.
+  1. `BananaVision — Banana Classification & Spoilage Prediction System` (Computer Vision & Edge Systems, YOLO26, Scikit-Learn, TimescaleDB, FastAPI, React 19, Arduino) — mapped to Lucide `Eye` icon.
+  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services, PHP, SQLite, MySQL, Citizen Portal, WCAG 2.1 AA) — mapped to Lucide `Landmark` icon.
+  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration, C#, ASP.NET Core, .NET 9, ZKTeco SDK, PostgreSQL, EF Core) — mapped to Lucide `Fingerprint` icon.
+  4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory, C#, ASP.NET Core, .NET 8, PostgreSQL, EF Core, SignalR) — mapped to Lucide `Briefcase` icon.
+  5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems, PHP, MySQL, Composer, PHPMailer, PhpSpreadsheet) — mapped to Lucide `Database` icon.
+  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems, React 19, TypeScript, Vite, Axe-Core, Playwright, Graphify, ICM) — mapped to Lucide `Code2` icon.
 - Each card displays category with its specific Lucide icon, title with external link, description, technology tags, and source repository link with folder git icon.
 
 ### `About.tsx`

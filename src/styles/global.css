@@ -414,8 +414,8 @@ nav .icon {
   font-family: var(--font-mono);
   font-size: 9px;
   font-weight: 700;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.14);
   padding: 2px 7px;
   border-radius: 20px;
 }
@@ -605,8 +605,8 @@ nav .icon {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
-  color: #10b981;
-  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.14);
   padding: 3px 8px;
   border-radius: 6px;
 }
@@ -1401,9 +1401,10 @@ h2 {
   .hero-description {
     max-width: 450px;
   }
+  .hero-portrait-stage,
   .hero-portrait-container {
     max-width: 360px;
-    margin: 36px auto 0;
+    margin: 36px auto 16px;
   }
   .hero-bottom {
     margin-top: 34px;
@@ -1531,21 +1532,29 @@ h2 {
   .hero h1 {
     font-size: clamp(59px, 17vw, 74px);
   }
+  .hero-portrait-stage,
   .hero-portrait-container {
-    max-width: 290px;
-    margin: 24px auto 0;
+    max-width: 340px;
+    margin: 24px auto 16px;
   }
   .portrait-badge {
     padding: 5px 10px;
     font-size: 10px;
   }
   .badge-status {
-    top: 14px;
+    top: 48px;
     left: 8px;
   }
   .badge-tech {
-    top: 14px;
+    top: 48px;
     right: 8px;
+  }
+  .portrait-floating-code {
+    left: 4px;
+    bottom: 38px;
+    padding: 4px 8px;
+    font-size: 9.5px;
+    max-width: calc(100% - 8px);
   }
   .portrait-stat-card {
     bottom: -12px;
@@ -1620,6 +1629,18 @@ h2 {
   }
   .contact-section h2 {
     font-size: clamp(33px, 8.6vw, 40px);
+  }
+}
+@media (max-width: 360px) {
+  .badge-tech {
+    display: none;
+  }
+  .portrait-stat-card {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .stat-number {
+    font-size: 18px;
   }
 }
 
@@ -1711,6 +1732,14 @@ body,
 }
 :root[data-theme='dark'] .project-index {
   color: #94a3b8;
+}
+:root[data-theme='dark'] .window-live-pill {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
+}
+:root[data-theme='dark'] .stat-badge-sub {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {

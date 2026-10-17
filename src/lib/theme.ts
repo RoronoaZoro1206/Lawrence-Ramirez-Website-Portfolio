@@ -18,6 +18,10 @@ export function applyTheme(theme: Theme) {
   if (typeof document === 'undefined') return;
   document.documentElement.setAttribute('data-theme', theme);
   document.documentElement.style.colorScheme = theme;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) {
+    metaTheme.setAttribute('content', theme === 'dark' ? '#090d16' : '#f8fafc');
+  }
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
