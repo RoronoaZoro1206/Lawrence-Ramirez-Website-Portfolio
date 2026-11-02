@@ -37,8 +37,8 @@ The following MCP servers are configured (global `~/.config/opencode/opencode.js
 
 - **ICM** — local MCP (`icm serve`), database `.icm/memories.db` (mirrored in `.codex/config.toml`).
 - **codex-security** — local MCP plugin (`~/.codex/plugins/.../codex-security`), state under `~/.codex/state/plugins/codex-security`.
-- **context7** — local MCP (`~/.config/opencode/mcp/context7.mjs`) for up-to-date library documentation.
-- **GitHub** — local MCP (`~/.config/opencode/mcp/github.mjs`) for repository/issue/PR operations.
+- **context7** — local MCP (`npx -y @upstash/context7-mcp`) for up-to-date library documentation.
+- **GitHub** — local MCP (`npx -y @modelcontextprotocol/server-github`) for repository/issue/PR operations.
 
 The following skills are installed and available (global `~/.config/opencode/skills/` plus repo-local `.agents/skills/` and `.agents/workflows/`):
 

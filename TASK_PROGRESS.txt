@@ -48,3 +48,14 @@ DONE
 
 PENDING / NEXT STEPS
 - When ready to publish live, deploy the `dist/` directory to GitHub Pages, Vercel, or Cloudflare Pages.
+
+SESSION UPDATE (2026-11-02)
+- AGENTS.md aligned to BananaVision structure; documented configured MCPs (ICM, codex-security, context7, GitHub) and installed skills (Graphify, Superpowers, UI/UX Pro Max, Anthropic/Claude API, ICM recall/remember).
+- Synced .codex config/hooks/skills and .agents/workflows (57) from BananaVision.
+- Streamlined per-project stack tags: removed redundant PostgreSQL and RBAC from project cards; retained in global skillGroups.
+- Vite HMR explicitly configured (server.hmr.overlay) and verified via dev server.
+- Graphify rebuilt: 490 nodes, 583 edges, 71 communities.
+- Verification: npm test (2/2), typecheck (0 errors), build (success), format:check (pass).
+
+SESSION UPDATE (2026-11-02b)
+- Fixed MCP connection errors: codex-security, context7, github now connect (icm already worked). opencode.json rewritten: removed invalid timeout objects, added enabled:true, switched context7/github to direct npx with credentials. Verified via tool calls.

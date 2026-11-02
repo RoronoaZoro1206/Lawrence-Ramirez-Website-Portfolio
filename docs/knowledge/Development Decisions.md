@@ -93,3 +93,10 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 
 
 
+
+## 2026-11-02: Stack Tag Streamlining & HMR Configuration
+- **Decision:**
+  1. Removed redundant PostgreSQL and Role-Based Access Control (RBAC) entries from per-project 	echnologies arrays; retained both in the global skillGroups (Databases / Methodologies) so each appears once.
+  2. Added explicit server.hmr: { overlay: true } to ite.config.ts to surface runtime errors during development.
+  3. Aligned AGENTS.md to BananaVision structure; documented configured MCPs and installed skills; synced .codex and .agents/workflows.
+- **Rationale:** Per-card tags should emphasize differentiating technologies; ubiquitous stack belongs in the global skills section. HMR overlay improves DX during React/Vite development.
