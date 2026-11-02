@@ -1,0 +1,16 @@
+VERCEL DEPLOYMENT PREPARATION (2026-11-02) - COMPLETED
+
+AUTHORIZED SCOPE
+- Prepare repository for Vercel static hosting (read-only planning + config files). No deploy executed.
+
+FILES CREATED
+- vercel.json: buildCommand npm run build, outputDirectory dist, installCommand npm ci, framework vite, SPA rewrite /(.*) -> /index.html, security headers (X-Frame-Options DENY, X-Content-Type-Options nosniff, Referrer-Policy, Permissions-Policy), immutable cache for /assets/*.
+- .vercelignore: node_modules, .icm, docs, graphify-out, tests, scripts, History, *.md, artifacts, test-results, *.tsbuildinfo.
+
+NOTES
+- No environment variables or secrets required (static SPA, no backend).
+- noindex/nofollow meta tag retained in index.html pending final content confirmation.
+- Large PNG optimization (public/) still pending backlog item.
+
+EXACT NEXT STEP
+- User connects repo to Vercel dashboard and deploys; remove noindex meta when content is final.

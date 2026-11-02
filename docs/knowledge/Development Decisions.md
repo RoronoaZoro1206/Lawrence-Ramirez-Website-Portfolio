@@ -115,3 +115,7 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   1. `codex-security` failed to start because its command path contained spaces and OpenCode spawns local MCP processes with `shell: true` on Windows, leaving the path unquoted (MODULE_NOT_FOUND). Copied `server.mjs` + compressed chunks to a space-free path `C:\\mcp\\codex-security\\` and pointed the config there.
   2. `github` and `context7` exceeded the default 5 s fetch timeout; added `timeout: 30000`.
 - **Rationale:** Restores all four configured MCP servers (icm, codex-security, context7, github) to connected status, verified via `opencode mcp list`.
+
+## 2026-11-02: Vercel Deployment Preparation
+- **Decision:** Add `vercel.json` (Vite build/output/install, SPA rewrite, security + immutable asset cache headers) and `.vercelignore` (excludes docs/tests/scripts/History/markdown/artifacts). No environment variables or secrets required.
+- **Rationale:** Enables one-click Vercel import/deploy of the static portfolio; keeps repository-only artifacts out of the deployment bundle. `noindex` meta retained until final content is confirmed.
