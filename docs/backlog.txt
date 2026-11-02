@@ -2,7 +2,7 @@ BACKLOG — Comprehensive Code Review Checklist (Website Portfolio)
 Scope: src/, scripts/, tests/, public/, config (excludes node_modules, .git)
 
 PERFORMANCE
-[ ] Optimize large PNG assets in public/ (lawrence-profile.png ~1.1MB, original ~1.4MB); convert to WebP/AVIF and add srcset/sizes.
+[x] Optimize large PNG assets in public/ (lawrence-profile.png ~1.1MB, original ~1.4MB); convert to WebP/AVIF and add srcset/sizes.
 [ ] Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle.
 [ ] Change Framer Motion viewport={{ once: false }} to once: true for entrance animations to avoid repeated re-animation on scroll.
 [ ] Audit continuous animations (FloatingParticles, FloatingGeometry, TechMarquee) on low-end/mobile devices; gate behind a performance or reduced-motion check.

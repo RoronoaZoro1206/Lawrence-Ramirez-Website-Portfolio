@@ -1,15 +1,33 @@
-CURRENT RESUME HERE (2026-11-02) - ACCESSIBILITY SPRINT COMPLETE; NO ACTIVE TASK
+CURRENT RESUME HERE (2026-11-03) - ACCESSIBILITY + MCP RECOVERY + VERCEL PREP/ANALYTICS/PNG OPTIMIZATION COMPLETE; NO ACTIVE TASK
 
-COMPLETED
+AUTHORIZED SCOPE
+- Website Portfolio static Vite + React 19 + TypeScript site.
+- Work on existing master branch only; no deploy/stage/commit without authorization.
+- Preserve warm editorial UI, security sanitization (src/lib/links.ts), local fonts, no external CDNs.
+
+DONE
 - Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived to History/2026-11-02-accessibility-verification-sprint.txt.
-- MCP server recovery: codex-security, context7, github were failing (exit code 1). Root causes: (1) codex-security command path contained spaces and opencode spawns with shell:true on Windows, breaking unquoted path; copied server.mjs + chunks to no-space path C:\mcp\codex-security\ and updated config. (2) github/context7 exceeded default 5s fetch timeout; added timeout: 30000. Verified: opencode mcp list shows all 4 servers connected. Archived to History/2026-11-02-mcp-server-recovery.txt.
-- Vercel deployment preparation: created vercel.json (build/output/install commands, Vite framework, SPA rewrite, security + cache headers) and .vercelignore (excludes node_modules, .icm, docs, graphify-out, tests, scripts, History, *.md, artifacts, test-results, *.tsbuildinfo). No secrets/env vars required. Left noindex meta tag in place pending final content confirmation.
-- Vercel config formatting fix: prettier --write vercel.json (added trailing newline) so npm run format:check passes; verified build/typecheck/tests/format all green. No functional changes.
+- MCP server recovery: codex-security, context7, github were failing (exit code 1). Root causes fixed (no-space path for codex-security; timeout 30000 for github/context7). Verified: opencode mcp list shows all 4 connected. Archived to History/2026-11-02-mcp-server-recovery.txt.
+- Vercel deployment preparation: created vercel.json and .vercelignore; no secrets/env vars required. Left noindex meta tag pending final content. Archived to History/2026-11-02-vercel-deployment-preparation.txt.
+- Vercel config formatting fix: prettier --write vercel.json (trailing newline) so format:check passes.
+- Vercel Analytics integration: installed @vercel/analytics and added <Analytics /> in src/App.tsx.
+- PNG asset optimization: generated WebP variants (100/460/920w) and updated Hero/About to <picture>+srcset/sizes with PNG fallback; compressed original PNG. Backlog item marked done.
 
-NEXT AVAILABLE (from docs/backlog.txt, not yet started)
-- Optimize large PNG assets in public/ (Performance, first item).
+VERIFICATION
+- npm run typecheck: PASS (exit 0).
+- npm run build: PASS (Vite build, no warnings).
+- npm test: PASS (2/2 link tests).
+- npm run format:check: PASS (all matched files).
+- graphify update: PASS.
 
-LIMITS / NOTES
-- No active task in progress. Pull the next item from docs/backlog.txt when ready to start work.
-- Backlog items (audit/security logs, tool integrations) tracked in docs/BACKLOG.txt and docs/backlog.txt.
-- MCP config changed globally (~/.config/opencode/opencode.json); codex-security now runs from C:\mcp\codex-security\ (copy of plugin cache). If plugin updates, re-copy.
+LIMITS / KNOWLEDGE / CLEANUP
+- No backend/API; static SPA only.
+- noindex/nofollow meta tag retained in index.html pending final content confirmation.
+- Large PNG optimization done; other perf backlog items remain (lazy-load sections, motion once:true, bundle analysis, etc.).
+- ICM + Graphify + Obsidian synced for completed milestones; .icm/memories.db updated.
+- No staging/commits performed.
+
+EXACT NEXT STEP
+- Next backlog item: "Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle" (docs/backlog.txt, PERFORMANCE).
+- Or, if content is final, remove noindex meta tag before going live.
+"

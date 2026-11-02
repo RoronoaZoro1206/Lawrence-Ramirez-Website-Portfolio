@@ -1,0 +1,17 @@
+CURRENT RESUME HERE (2026-11-02) - ACCESSIBILITY SPRINT COMPLETE; NO ACTIVE TASK
+
+COMPLETED
+- Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived to History/2026-11-02-accessibility-verification-sprint.txt.
+- MCP server recovery: codex-security, context7, github were failing (exit code 1). Root causes: (1) codex-security command path contained spaces and opencode spawns with shell:true on Windows, breaking unquoted path; copied server.mjs + chunks to no-space path C:\mcp\codex-security\ and updated config. (2) github/context7 exceeded default 5s fetch timeout; added timeout: 30000. Verified: opencode mcp list shows all 4 servers connected. Archived to History/2026-11-02-mcp-server-recovery.txt.
+- Vercel deployment preparation: created vercel.json (build/output/install commands, Vite framework, SPA rewrite, security + cache headers) and .vercelignore (excludes node_modules, .icm, docs, graphify-out, tests, scripts, History, *.md, artifacts, test-results, *.tsbuildinfo). No secrets/env vars required. Left noindex meta tag in place pending final content confirmation.
+- Vercel config formatting fix: prettier --write vercel.json (added trailing newline) so npm run format:check passes; verified build/typecheck/tests/format all green. No functional changes.
+- Vercel Analytics integration: installed @vercel/analytics and added <Analytics /> component in src/App.tsx (root layout equivalent for Vite) to count visitors/page views. Verified build/typecheck/tests/format all green.
+- PNG asset optimization: generated WebP variants (100/460/920w) for lawrence-profile.png and updated Hero/About to use <picture> + srcset/sizes with PNG fallback; compressed original PNG. Verified build/typecheck/tests/format all green.
+
+NEXT AVAILABLE (from docs/backlog.txt, not yet started)
+- Optimize large PNG assets in public/ (Performance, first item).
+
+LIMITS / NOTES
+- No active task in progress. Pull the next item from docs/backlog.txt when ready to start work.
+- Backlog items (audit/security logs, tool integrations) tracked in docs/BACKLOG.txt and docs/backlog.txt.
+- MCP config changed globally (~/.config/opencode/opencode.json); codex-security now runs from C:\mcp\codex-security\ (copy of plugin cache). If plugin updates, re-copy.

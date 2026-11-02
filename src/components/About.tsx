@@ -122,14 +122,17 @@ export function About({
 
         <div className="about-signature">
           <div className="about-avatar-frame">
-            <img
-              src="/lawrence-profile.png"
-              alt="Lawrence Ramirez"
-              className="about-avatar"
-              width="50"
-              height="50"
-              loading="lazy"
-            />
+            <picture>
+              <source srcSet="/lawrence-profile-100.webp 100w" sizes="50px" type="image/webp" />
+              <img
+                src="/lawrence-profile.png"
+                alt="Lawrence Ramirez"
+                className="about-avatar"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </picture>
             <span className="avatar-online-dot" aria-hidden="true" />
           </div>
           <div className="about-sig-info">

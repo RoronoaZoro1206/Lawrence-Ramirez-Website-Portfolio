@@ -113,14 +113,22 @@ function HeroArtwork() {
         {/* Central Portrait Canvas with Soft Ambient Lighting & Subtle Fade */}
         <div className="portrait-image-wrapper">
           <div className="portrait-backdrop-mesh" aria-hidden="true" />
-          <img
-            src="/lawrence-profile.png"
-            alt="Lawrence Ramirez — Full-Stack & AI Systems Software Engineer"
-            className="portrait-image"
-            width="460"
-            height="460"
-            loading="eager"
-          />
+          <picture>
+            <source
+              srcSet="/lawrence-profile-460.webp 460w, /lawrence-profile-920.webp 920w"
+              sizes="(max-width: 768px) 90vw, 460px"
+              type="image/webp"
+            />
+            <img
+              src="/lawrence-profile.png"
+              alt="Lawrence Ramirez â€” Full-Stack & AI Systems Software Engineer"
+              className="portrait-image"
+              width="460"
+              height="460"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
           <div className="portrait-fade-overlay" aria-hidden="true" />
         </div>
 
