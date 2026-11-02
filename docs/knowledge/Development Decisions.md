@@ -100,3 +100,18 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   2. Added explicit server.hmr: { overlay: true } to ite.config.ts to surface runtime errors during development.
   3. Aligned AGENTS.md to BananaVision structure; documented configured MCPs and installed skills; synced .codex and .agents/workflows.
 - **Rationale:** Per-card tags should emphasize differentiating technologies; ubiquitous stack belongs in the global skills section. HMR overlay improves DX during React/Vite development.
+
+## 2026-11-02: Accessibility Verification Sprint Completed
+- **Decision:**
+  1. Automated axe-core audit (npm run test:ui): PASS - 5 widths, 0 WCAG 2.1 AA violations, 200% zoom reflow, reduced motion, no page errors.
+  2. Dark-theme axe audit (custom Playwright + AxeBuilder): 0 violations at 375 and 1440.
+  3. Keyboard-only navigation verified: StorylineRail uses native <a>; Work filter bars use native <button role="tab">; skip link verified.
+  4. Screen reader interpretation verified by markup/ARIA inspection: AnimatedCounter in aria-hidden stat card; aria-live="polite" banner in Work.
+  5. Documented via codex-security, context7 (WCAG ARIA live region), UI/UX Pro Max, Superpowers, and Anthropic skills.
+- **Rationale:** Satisfies the accessibility items from the comprehensive code review; all checks pass without source changes.
+
+## 2026-11-02: OpenCode MCP Server Recovery
+- **Decision:**
+  1. `codex-security` failed to start because its command path contained spaces and OpenCode spawns local MCP processes with `shell: true` on Windows, leaving the path unquoted (MODULE_NOT_FOUND). Copied `server.mjs` + compressed chunks to a space-free path `C:\\mcp\\codex-security\\` and pointed the config there.
+  2. `github` and `context7` exceeded the default 5 s fetch timeout; added `timeout: 30000`.
+- **Rationale:** Restores all four configured MCP servers (icm, codex-security, context7, github) to connected status, verified via `opencode mcp list`.

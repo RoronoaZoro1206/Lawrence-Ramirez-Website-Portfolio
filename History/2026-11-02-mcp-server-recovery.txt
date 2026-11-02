@@ -1,0 +1,27 @@
+MCP SERVER RECOVERY (2026-11-02) - COMPLETED
+
+AUTHORIZED SCOPE
+- Fix OpenCode MCP servers codex-security, context7, github failing with "Connection closed: MCP server process exited with code 1".
+
+ROOT CAUSES
+- codex-security: command path contained spaces ("Roronoa Zoro"); OpenCode spawns local MCP processes with shell: true on Windows, leaving the path unquoted -> MODULE_NOT_FOUND / exit code 1.
+- github and context7: exceeded default 5 s fetch timeout.
+
+FIXES APPLIED
+- Copied server.mjs + compressed chunks from plugin cache to space-free path C:\mcp\codex-security\ and updated opencode.json command.
+- Added timeout: 30000 to codex-security, context7, and github entries.
+
+VERIFICATION
+- opencode mcp list: all four servers (icm, codex-security, context7, github) connected.
+
+TOOLS USED
+- ICM memory store (errors-resolved).
+- Obsidian Development Decisions.md updated.
+- Graphify graph rebuilt.
+
+LIMITS / NOTES
+- codex-security now runs from a copy (C:\mcp\codex-security\); if the plugin updates, re-copy.
+- Global config change (~/.config/opencode/opencode.json), not repo-tracked.
+
+EXACT NEXT STEP
+- No active task. Pull next item from docs/backlog.txt (optimize large PNG assets).
