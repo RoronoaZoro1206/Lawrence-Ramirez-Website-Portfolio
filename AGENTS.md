@@ -31,6 +31,25 @@ For local development and preview, use:
 - `dev.bat` / `./dev.sh` to run the development server on `http://localhost:3000`.
 - `start.bat` / `./start.sh` to build and serve the production preview on `http://localhost:3000`.
 
+## Configured MCPs and installed skills
+
+The following MCP servers are configured (global `~/.config/opencode/opencode.json`, mirrored in `.codex/config.toml` where noted) and available to this repository:
+
+- **ICM** — local MCP (`icm serve`), database `.icm/memories.db` (mirrored in `.codex/config.toml`).
+- **codex-security** — local MCP plugin (`~/.codex/plugins/.../codex-security`), state under `~/.codex/state/plugins/codex-security`.
+- **context7** — local MCP (`~/.config/opencode/mcp/context7.mjs`) for up-to-date library documentation.
+- **GitHub** — local MCP (`~/.config/opencode/mcp/github.mjs`) for repository/issue/PR operations.
+
+The following skills are installed and available (global `~/.config/opencode/skills/` plus repo-local `.agents/skills/` and `.agents/workflows/`):
+
+- **Graphify** — `.agents/skills/graphify/`, `.agents/rules/graphify.md`, `.agents/workflows/graphify.md`, `.codex/skills/graphify/`.
+- **Superpowers** — `.agents/workflows/using-superpowers.md`, `diagnosing-superpowers.md`, plus related planning/review workflows.
+- **UI/UX Pro Max** — `.agents/workflows/ui-ux-pro-max.md` and global skill with design data.
+- **Anthropic (Claude API)** — `.agents/workflows/claude-api.md` and global `claude-api` skill for Claude/Anthropic SDK usage.
+- **ICM recall/remember** — global skills `icm-recall`, `icm-remember`, `icm-remember-session`.
+
+Use existing installed skills and MCP servers rather than installing duplicates. Verify external tool capabilities before changing configuration.
+
 ## Automatic AI knowledge management
 
 This repository uses three complementary tools:
@@ -51,6 +70,8 @@ Apply the following principles:
 - Preserve existing integrations, skills, MCP connections, and repository configurations.
 - Do not install duplicate tools, create unnecessary background services, or repeatedly initialize existing integrations.
 - If a tool is unavailable, continue using available evidence when safe and report the limitation without pretending the tool succeeded.
+
+Detailed conditional knowledge-management procedures may be stored in `.agents/rules/ai-knowledge-lifecycle.md`. Do not duplicate lengthy instructions across multiple files.
 
 ## Graphify — Codebase intelligence
 
@@ -75,6 +96,7 @@ When the user types `/graphify`, use the installed Graphify skill or instruction
 - When an existing hook has already performed a successful update, do not repeat it unnecessarily.
 - Update the graph once after a coherent change set rather than after every individual file edit.
 - Verify that the update succeeded. If unexpected large-scale graph loss occurs, investigate before accepting or committing the generated output.
+- A committed `graphify-out/graph.json` is rewritten whole on every build, so a large diff may be expected. Do not automatically classify it as unnecessary churn or skip a required graph update.
 - Never activate paid semantic extraction, upload private project files, or require external API credentials without authorization.
 - Preserve the installed Graphify skill and its existing supported integrations.
 
@@ -158,12 +180,26 @@ Store concise memories for:
 
 Use `& icm.exe store --no-embeddings --topic "<topic>" --content "<summary>"` or `icm_memory_store`.
 
+Before storing:
+
+1. Confirm the information is accurate.
+2. Check whether similar information already exists.
+3. Avoid creating duplicate memories.
+4. Prefer a concise summary with useful keywords.
+5. Associate the memory with a relevant Website Portfolio project topic.
+6. Store only information likely to be useful in future sessions.
+
 Never store:
-- Passwords, credentials or secrets.
-- Large raw files, whole logs or ephemeral debugging noise.
+- Passwords, credentials, secrets or sensitive user information.
+- Large raw files, whole logs, entire source files or complete conversation transcripts.
+- Ephemeral debugging noise or temporary debugging details without lasting value.
+- Unverified assumptions or speculative diagnoses.
+- Failed experiments represented as successful solutions.
 - Routine progress already tracked in `TASK_PROGRESS.txt`.
 
 Do not automatically delete, prune, consolidate or overwrite existing memories without appropriate review and authorization.
+
+Do not enable indiscriminate automatic capture of every tool call or terminal output.
 
 ### Cross-assistant consistency
 
@@ -223,6 +259,8 @@ Choose the smallest useful knowledge workflow:
 Do not invoke all three tools merely to satisfy a checklist.
 Avoid unnecessary full-graph scans, repeated memory retrieval, duplicate documentation updates and redundant test execution.
 
+Use expensive reasoning, multi-agent work and additional tool calls only when task complexity justifies them.
+
 ## Configuration and integration protection
 
 - Preserve working Graphify, Obsidian and ICM integrations.
@@ -232,6 +270,7 @@ Avoid unnecessary full-graph scans, repeated memory retrieval, duplicate documen
 - Do not duplicate large instruction blocks across `AGENTS.md`, `.agents/rules/` and tool-specific skill files.
 - Review existing hooks before adding new hooks.
 - Prefer conditional agent instructions over automatic hooks that run expensive operations after every edit.
+- Do not enable background memory collection, paid AI extraction or external synchronization without authorization.
 - Keep private memory databases, machine-specific settings and secrets out of version control.
 - Do not reset or recreate existing graph or memory data unless necessary and approved.
 - Document important integration changes and verify them before declaring success.
@@ -244,7 +283,7 @@ When information conflicts, use this order:
 3. Approved specifications and current project documentation.
 4. Relevant repository guidance and established project conventions.
 5. Existing ICM memories and historical development notes.
-6. Graph-derived relationships that still require verification.
+6. Graph-derived relationships and AI-generated interpretations that still require verification.
 
 For operational instructions, preserve higher-priority safety and repository constraints regardless of this information ordering.
 Graphify, Obsidian and ICM support development decisions; none replaces source-code verification.
@@ -261,3 +300,5 @@ Before reporting a substantial development task as complete:
 - Update `TASK_PROGRESS.txt` when required.
 - Review Git status and the scoped diff.
 - Report what changed, what was tested, what was not verified and any remaining work.
+
+The intended result is a reliable development workflow where **Graphify supports code understanding, Obsidian maintains documentation, and ICM preserves reusable knowledge across sessions**, with all three selected and maintained intelligently during normal development.
