@@ -1,0 +1,13 @@
+# Gitleaks configuration for Website Portfolio
+# https://github.com/gitleaks/gitleaks
+
+title = "Website Portfolio Gitleaks Config"
+
+[allowlist]
+  description = "Global allowlist"
+  # Test fixtures and examples that contain non-sensitive placeholder values
+  paths = [
+    '''(^|\/)tests\/.*\.test\.ts$''',
+    '''(^|\/)\.env\.example$''',
+  ]
+

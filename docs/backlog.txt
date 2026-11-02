@@ -12,12 +12,12 @@ PERFORMANCE
 [ ] Add bundle analysis (rollup-plugin-visualizer) to track JS growth (currently ~423KB).
 
 SECURITY
-[ ] Add a Content-Security-Policy (meta tag or hosting header) restricting scripts/styles to self.
-[ ] Add security headers via hosting config: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
-[ ] Keep safeWebUrl/emailHref sanitization (already good); add unit tests for edge cases (unicode, mixed case schemes).
-[ ] Ensure no secrets in repo (none found); add a secret-scanning check in CI.
-[ ] Verify dependency integrity (npm audit fix) and enable Dependabot/Renovate.
-[ ] Confirm production hosting serves only dist/ (not source or .env).
+[x] Add a Content-Security-Policy (meta tag or hosting header) restricting scripts/styles to self.
+[x] Add security headers via hosting config: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy.
+[x] Keep safeWebUrl/emailHref sanitization (already good); add unit tests for edge cases (unicode, mixed case schemes). — 86 tests in tests/links.test.ts.
+[x] Ensure no secrets in repo (none found); add a secret-scanning check in CI. — Gitleaks in .github/workflows/ci.yml; git history scan confirms 0 secrets.
+[x] Verify dependency integrity (npm audit fix) and enable Dependabot/Renovate. — npm audit: 0 vulnerabilities; Dependabot in .github/dependabot.yml (weekly npm + actions).
+[x] Confirm production hosting serves only dist/ (not source or .env). — Vercel outputDirectory: dist/; .vercelignore excludes dev/internal dirs; no .env files exist.
 
 UI/UX
 [ ] Fix encoding mojibake in index.html (title, og:title, twitter:title show replacement char instead of em dash); save file as UTF-8.
@@ -30,7 +30,7 @@ UI/UX
 
 MAINTAINABILITY
 [ ] Add ESLint + TypeScript ESLint configuration and a lint script; integrate into CI.
-[ ] Add GitHub Actions CI workflow (typecheck, test, build, format:check, lint) - none present.
+[x] Add GitHub Actions CI workflow (typecheck, test, build, format:check) — .github/workflows/ci.yml.
 [ ] Add component-level tests (React Testing Library) for Header, Work filtering, Contact link safety.
 [ ] Add an Error Boundary around the app to prevent full white-screen on runtime errors.
 [ ] Split src/data/portfolio.ts into per-project modules or a JSON data file for easier content edits.
@@ -44,7 +44,3 @@ ACCESSIBILITY (already strong, verify)
 [x] Automated axe-core audit (test:ui script) passes with 0 violations in both themes.
 [x] Keyboard-only navigation test for StorylineRail and filter bars.
 [x] Screen reader test for AnimatedCounter and live status badges.
-
-Backlog items (audit/security logs, Codex Security/Context7/ICM/Graphify/Obsidian integration) are tracked in docs/BACKLOG.txt.
-"@
-Write-Host "done"

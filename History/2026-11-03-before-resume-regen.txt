@@ -1,0 +1,35 @@
+CURRENT RESUME HERE (2026-11-03) - ACCESSIBILITY + MCP RECOVERY + VERCEL PREP/ANALYTICS/PNG OPTIMIZATION COMPLETE; NO ACTIVE TASK
+
+AUTHORIZED SCOPE
+- Website Portfolio static Vite + React 19 + TypeScript site.
+- Work on existing master branch only; no deploy/stage/commit without authorization.
+- Preserve warm editorial UI, security sanitization (src/lib/links.ts), local fonts, no external CDNs.
+
+DONE
+- Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived to History/2026-11-02-accessibility-verification-sprint.txt.
+- MCP server recovery: codex-security, context7, github were failing (exit code 1). Root causes fixed (no-space path for codex-security; timeout 30000 for github/context7). Verified: opencode mcp list shows all 4 connected. Archived to History/2026-11-02-mcp-server-recovery.txt.
+- Vercel deployment preparation: created vercel.json and .vercelignore; no secrets/env vars required. Left noindex meta tag pending final content. Archived to History/2026-11-02-vercel-deployment-preparation.txt.
+- Vercel config formatting fix: prettier --write vercel.json (trailing newline) so format:check passes.
+- Vercel Analytics integration: installed @vercel/analytics and added <Analytics /> in src/App.tsx.
+- Vercel Speed Insights integration: installed @vercel/speed-insights and added <SpeedInsights /> in src/App.tsx alongside Analytics. Verified build/typecheck/tests/format all green.
+- Security headers: added Content-Security-Policy (with Vercel Insights domains) to vercel.json in addition to existing X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. No secrets found in source scan.
+- PNG asset optimization: generated WebP variants (100/460/920w) and updated Hero/About to <picture>+srcset/sizes with PNG fallback; compressed original PNG. Backlog item marked done.
+
+VERIFICATION
+- npm run typecheck: PASS (exit 0).
+- npm run build: PASS (Vite build, no warnings).
+- npm test: PASS (2/2 link tests).
+- npm run format:check: PASS (all matched files).
+- graphify update: PASS.
+
+LIMITS / KNOWLEDGE / CLEANUP
+- No backend/API; static SPA only.
+- noindex/nofollow meta tag retained in index.html pending final content confirmation.
+- Large PNG optimization done; other perf backlog items remain (lazy-load sections, motion once:true, bundle analysis, etc.).
+- ICM + Graphify + Obsidian synced for completed milestones; .icm/memories.db updated.
+- No staging/commits performed.
+
+EXACT NEXT STEP
+- Next backlog item: "Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle" (docs/backlog.txt, PERFORMANCE).
+- Or, if content is final, remove noindex meta tag before going live.
+"

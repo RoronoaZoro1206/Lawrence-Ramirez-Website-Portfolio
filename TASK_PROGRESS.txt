@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-03) - ACCESSIBILITY + MCP RECOVERY + VERCEL PREP/ANALYTICS/PNG OPTIMIZATION COMPLETE; NO ACTIVE TASK
+CURRENT RESUME HERE (2026-11-03) - SECURITY PHASE COMPLETE; NO ACTIVE TASK
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site.
@@ -6,28 +6,41 @@ AUTHORIZED SCOPE
 - Preserve warm editorial UI, security sanitization (src/lib/links.ts), local fonts, no external CDNs.
 
 DONE
-- Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived to History/2026-11-02-accessibility-verification-sprint.txt.
-- MCP server recovery: codex-security, context7, github were failing (exit code 1). Root causes fixed (no-space path for codex-security; timeout 30000 for github/context7). Verified: opencode mcp list shows all 4 connected. Archived to History/2026-11-02-mcp-server-recovery.txt.
-- Vercel deployment preparation: created vercel.json and .vercelignore; no secrets/env vars required. Left noindex meta tag pending final content. Archived to History/2026-11-02-vercel-deployment-preparation.txt.
-- Vercel config formatting fix: prettier --write vercel.json (trailing newline) so format:check passes.
-- Vercel Analytics integration: installed @vercel/analytics and added <Analytics /> in src/App.tsx.
-- PNG asset optimization: generated WebP variants (100/460/920w) and updated Hero/About to <picture>+srcset/sizes with PNG fallback; compressed original PNG. Backlog item marked done.
+- Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived.
+- MCP server recovery: codex-security, context7, github restored. Archived.
+- Vercel deployment preparation: created vercel.json and .vercelignore. Archived.
+- Vercel config formatting: prettier --write vercel.json so format:check passes.
+- Vercel Analytics integration: installed @vercel/analytics, added <Analytics /> in src/App.tsx.
+- Vercel Speed Insights integration: installed @vercel/speed-insights, added <SpeedInsights /> in src/App.tsx.
+- PNG asset optimization: generated WebP variants, updated Hero/About to <picture>+srcset/sizes with PNG fallback.
+- Security headers: CSP (with Vercel Insights domains), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy in vercel.json.
+- SECURITY PHASE (2026-11-03):
+  - URL/email sanitization tests: 86 comprehensive tests in tests/links.test.ts covering dangerous schemes (javascript/data/vbscript/file/ftp/blob), mixed-case bypass attempts, control characters, whitespace, unicode, encoding, credential injection, malformed inputs, header injection.
+  - Secret scanning: Gitleaks CI job in .github/workflows/ci.yml; manual scan of working tree and full git history confirms 0 secrets.
+  - Dependency audit: npm audit reports 0 vulnerabilities; Dependabot configured in .github/dependabot.yml (weekly npm + GitHub Actions updates with grouping).
+  - Production hosting verified: Vercel serves dist/ only; .vercelignore excludes .github, .agents, .codex, docs, tests, scripts, History, Knowledge, etc.; no .env files exist in repo.
+  - CI workflow: .github/workflows/ci.yml with build/test/typecheck/format-check + Gitleaks secret scanning.
+  - .gitleaks.toml: repo-level Gitleaks config with test file allowlist.
+  - .vercelignore updated: added .github, .agents, .codex, Knowledge, Superpowers, Audits, state, *.toml exclusions.
 
-VERIFICATION
+LATEST VERIFIED
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite build, no warnings).
-- npm test: PASS (2/2 link tests).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + hashed JS/CSS + images).
+- npm test: PASS (86/86 link sanitization tests).
 - npm run format:check: PASS (all matched files).
-- graphify update: PASS.
+- npm audit: 0 vulnerabilities.
+- Secret scan (git grep): 0 real secrets in working tree or git history.
 
-LIMITS / KNOWLEDGE / CLEANUP
+CLEANUP / LIMITS
 - No backend/API; static SPA only.
 - noindex/nofollow meta tag retained in index.html pending final content confirmation.
-- Large PNG optimization done; other perf backlog items remain (lazy-load sections, motion once:true, bundle analysis, etc.).
-- ICM + Graphify + Obsidian synced for completed milestones; .icm/memories.db updated.
-- No staging/commits performed.
+- Gitleaks not installed locally (npx unavailable); CI relies on gitleaks-action@v2.
+- Production header delivery NOT VERIFIED against live deployment — only vercel.json config verified.
+- Remaining backlog: lazy-load sections, motion once:true, bundle analysis, ESLint/CI lint, component tests, error boundary, etc.
 
-EXACT NEXT STEP
+IN PROGRESS / NOT YET STARTED
+- None within the approved security scope.
+
+EXACT RESUME
 - Next backlog item: "Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle" (docs/backlog.txt, PERFORMANCE).
 - Or, if content is final, remove noindex meta tag before going live.
-"
