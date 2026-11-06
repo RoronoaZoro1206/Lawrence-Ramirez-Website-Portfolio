@@ -1169,7 +1169,12 @@ h2 {
   border-radius: var(--radius-card);
   position: relative;
   overflow: hidden;
-  height: 208px;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 300px;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
   border: 1px solid var(--color-border);
   transition:
     border-color 0.25s ease,
@@ -1207,7 +1212,7 @@ h2 {
   }
 }
 .project-featured .project-media {
-  height: 532px;
+  max-height: 320px;
 }
 .media-interface {
   background: #e6eafa;
@@ -2419,7 +2424,8 @@ h2 {
     gap: 48px;
   }
   .project-featured .project-media {
-    height: 495px;
+    max-height: 280px;
+    aspect-ratio: 16 / 9;
   }
   .mock-window {
     width: 100%;
@@ -2515,11 +2521,13 @@ h2 {
   }
   .project-featured .project-media {
     height: auto;
-    aspect-ratio: 1.2;
+    aspect-ratio: 16 / 9;
+    max-height: 260px;
   }
   .project-media {
     height: auto;
-    aspect-ratio: 1.7;
+    aspect-ratio: 16 / 9;
+    max-height: 240px;
   }
   .mock-window {
     width: 88%;
