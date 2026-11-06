@@ -174,7 +174,7 @@ function HeroArtwork() {
         {/* Bottom Metric Pedestal */}
         <div className="portrait-stat-card" aria-hidden="true">
           <div className="stat-main">
-            <AnimatedCounter target={6} />
+            <AnimatedCounter target={5} />
             <div className="stat-text">
               <strong>Engineered Systems</strong>
               <span>Production & Research</span>

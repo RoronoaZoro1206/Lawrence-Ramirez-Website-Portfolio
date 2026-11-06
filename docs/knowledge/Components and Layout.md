@@ -8,7 +8,7 @@ App
 ├── Header (Wordmark, Nav links: Work, About, Let's talk, ThemeToggle)
 └── main#main (Skip-target landmark)
     ├── Hero (Introduction, Headline, Actions, HeroArtwork with Portrait Card)
-    ├── Work#work (SectionHeading, 6 ProjectCards)
+    ├── Work#work (SectionHeading, 5 ProjectCards)
     ├── About#about (SectionHeading, Bio narrative, Avatar badge, Toolkit grid)
     └── Contact#contact (SectionHeading, Call to action, Direct email, Social links)
 └── Footer (Wordmark, Back to top link, Copyright metadata)
@@ -24,16 +24,15 @@ App
 - Displays the editorial headline `Code. Craft. Curiosity.`, developer focus (`Full-Stack Software Engineer & AI Systems Developer`), and narrative introduction.
 - Interactive action buttons: `Explore my work`, `A little about me`, and `GitHub profile` with spring hover and tap micro-interactions via `motion/react`.
 - Staggered container animations with `useReducedMotion()` check ensuring zero disorienting motion for users requesting reduced motion.
-- Renders `HeroArtwork` featuring the authentic portrait of Lawrence Ramirez with an ambient animated halo, floating status pill (`Available for opportunities` with a pulsating green indicator), tech pill (`Full-Stack & Edge AI` with Lucide `Code2` icon), and stat card (`6+ Engineered Systems`).
+- Renders `HeroArtwork` featuring the authentic portrait of Lawrence Ramirez with an ambient animated halo, floating status pill (`Available for opportunities` with a pulsating green indicator), tech pill (`Full-Stack & Edge AI` with Lucide `Code2` icon), and stat card (`5+ Engineered Systems`).
 
 ### `Work.tsx` & `ProjectCard.tsx`
-- Renders all 6 Lawrence Ramirez software repositories with responsive `whileInView` scroll entrance reveals (`viewport={{ once: false, amount: 0.12 }}`) and lift transitions that smoothly re-trigger when scrolling down or scrolling up repeatedly:
+- Renders all 5 Lawrence Ramirez software repositories with responsive `whileInView` scroll entrance reveals (`viewport={{ once: false, amount: 0.12 }}`) and lift transitions that smoothly re-trigger when scrolling down or scrolling up repeatedly:
   1. `BananaVision — Banana Classification & Spoilage Prediction System` (Edge AI & Computer Vision: Python, TypeScript, FastAPI, React 19, YOLO26, Scikit-Learn, PostgreSQL, TimescaleDB, Computer Vision, IoT & Hardware Telemetry) — mapped to Lucide `Eye` icon.
   2. `Cebu City Government Portal Replica` (Civic Tech & Public Services: PHP, JavaScript, PHPMailer, PostgreSQL, SQLite, Civic Tech, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening) — mapped to Lucide `Landmark` icon.
   3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration: C#, TypeScript, ASP.NET Core, Entity Framework Core, ZKTeco SDK, SignalR, PostgreSQL, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC)) — mapped to Lucide `Fingerprint` icon.
   4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory: C#, JavaScript, ASP.NET Core, Entity Framework Core, SignalR, EPPlus, PostgreSQL, Inventory Tracking, Role-Based Access Control (RBAC)) — mapped to Lucide `Briefcase` icon.
   5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems: PHP, JavaScript, Chart.js, PHPMailer, PhpSpreadsheet, PostgreSQL, Government Informatics, Data Visualization) — mapped to Lucide `Database` icon.
-  6. `Light Editorial Developer Portfolio` (Frontend Architecture & Design Systems: TypeScript, React 19, Vite, Playwright, Axe-Core, SQLite, Design Systems, Web Accessibility (WCAG 2.1 AA), Tri-Tool AI Knowledge System) — mapped to Lucide `Code2` icon.
 - Features dual-tier filtering:
   - **Domain Filter Bar**: All Domains, Edge AI & Vision, Biometrics & Systems, Civic Tech & Public Sector, Frontend Architecture.
   - **4-Pillar Filter Bar**: All Pillars, Languages (`terminal`), Frameworks & Libraries (`layers`), Databases (`database`), Methodologies & Concepts (`sparkles`).

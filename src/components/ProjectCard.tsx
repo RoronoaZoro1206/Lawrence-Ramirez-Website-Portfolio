@@ -95,8 +95,6 @@ function getProjectIcon(id: string): IconName {
       return 'briefcase';
     case 'project-05':
       return 'database';
-    case 'project-06':
-      return 'code';
     default:
       return 'sparkles';
   }

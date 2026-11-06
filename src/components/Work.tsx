@@ -260,7 +260,7 @@ export function Work({
             No projects match your filter <strong>"{searchQuery}"</strong>.
           </p>
           <button type="button" className="button button-primary" onClick={handleClearFilters}>
-            Show all 6 projects
+            Show all 5 projects
           </button>
         </div>
       )}

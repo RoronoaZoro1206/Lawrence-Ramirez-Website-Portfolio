@@ -29,8 +29,8 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 - **Decision:** Align Vite development and preview configurations to port 3000 (`host: '0.0.0.0', port: 3000`), provide `dev.bat` / `dev.sh` and `start.bat` / `start.sh` startup scripts, and configure `"start": "vite --open"`.
 - **Rationale:** Running standard static file servers (`npx serve`) directly against uncompiled project roots fails to transpile `.tsx` files, resulting in blank browser screens. Dedicated scripts automate process cleanup on port 3000 and ensure either Vite development compilation or static production bundle serving (`dist/`) occurs reliably.
 
-## 2026-10-17: Comprehensive 6-Repository Portfolio Showcase
-- **Decision:** Expand `src/data/portfolio.ts` to include all 6 software repositories authored by Lawrence Ramirez: BananaVision, Cebu City Government Replica Website, Biometric Fingerprint Scanner Attendance, SupremeShare (SSG Equipment Borrowing Tracker), NCIP Region VII Indigenous Peoples Tracker, and the Developer Portfolio itself.
+## 2026-10-17: Comprehensive 5-Repository Portfolio Showcase
+- **Decision:** Expand `src/data/portfolio.ts` to include all 5 software repositories authored by Lawrence Ramirez: BananaVision, Cebu City Government Replica Website, Biometric Fingerprint Scanner Attendance, SupremeShare (SSG Equipment Borrowing Tracker), and NCIP Region VII Indigenous Peoples Tracker.
 - **Rationale:** Presents the full breadth of the developer's technical capabilities spanning computer vision, biometrics hardware SDKs, civic tech accessibility, student governance inventory workflows, and modern web systems.
 
 ## 2026-10-17: Portrait Showcase & Dual Light/Dark Mode System
@@ -58,7 +58,7 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 ## 2026-10-17: Empirical Keyword Verification & Skillset Realignment
 - **Decision:**
   1. Audited all 5 backend workspaces (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Equipment-Borrowing-Tracker-System-for-SSG`, `Fingerprint-Scanner-Attendance`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`) against `src/data/portfolio.ts` and `index.html`.
-  2. Removed `Docker` from `skillGroups`: Empirical scanning verified 0 Dockerfiles or container manifests across all 6 repositories.
+  2. Removed `Docker` from `skillGroups`: Empirical scanning verified 0 Dockerfiles or container manifests across all 5 repositories.
   3. Realigned `skillGroups` and project repository keywords strictly into the 4 standard engineering pillars: `Programming Languages`, `Frameworks & Libraries`, `Databases`, and `Methodologies & Concepts` (e.g. Computer Vision, IoT & Hardware Telemetry, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening, Inventory Tracking, Government Informatics, Data Visualization, Design Systems, Tri-Tool AI Knowledge System), referencing online senior portfolio best practices.
   4. Added verified SEO `<meta name="keywords" ...>` tag to `index.html`.
   5. Implemented interactive 4-pillar badge visual indicators on all project cards (`ProjectCard.tsx`), dual-tier domain and pillar filter controls (`Work.tsx`), and connected the About toolkit skill buttons to smoothly filter Work projects (`App.tsx`).

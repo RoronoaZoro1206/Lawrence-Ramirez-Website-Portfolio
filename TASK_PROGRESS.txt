@@ -44,3 +44,11 @@ IN PROGRESS / NOT YET STARTED
 EXACT RESUME
 - Next backlog item: "Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle" (docs/backlog.txt, PERFORMANCE).
 - Or, if content is final, remove noindex meta tag before going live.
+
+2026-11-07: Removed "Light Editorial Developer Portfolio" project integration
+- Removed project-06 entry from src/data/portfolio.ts.
+- Removed project-06 icon case from ProjectCard.tsx.
+- Updated project counts in Work.tsx, Hero.tsx, and docs/knowledge.
+- Added tests/portfolio.test.ts regression checks.
+- Verified: npm test (88/88), npm run typecheck (pass), npm run build (pass), npm run format:check (pass).
+- Graphify updated.

@@ -170,32 +170,6 @@ export const projects: Project[] = [
     sourceUrl:
       'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
   },
-  {
-    id: 'project-06',
-    title: 'Light Editorial Developer Portfolio',
-    description:
-      'A responsive light editorial portfolio built with React 19, TypeScript, and authored CSS design tokens. Engineered with an autonomous tri-tool AI engineering knowledge system (Graphify AST graph, Obsidian vault, and ICM SQLite memory) with automated Playwright and axe-core accessibility auditing.',
-    category: 'Frontend Architecture & Design Systems',
-    technologies: [
-      'TypeScript',
-      'React 19',
-      'Vite',
-      'Playwright',
-      'Axe-Core',
-      'SQLite',
-      'Design Systems',
-      'Web Accessibility (WCAG 2.1 AA)',
-      'Tri-Tool AI Knowledge System',
-    ],
-    highlights: [
-      'Pure authored CSS design tokens with zero external font CDN tracking',
-      'Autonomous tri-tool AI engineering system (Graphify, Obsidian, ICM)',
-      '100% WCAG 2.1 AA compliance with automated Playwright audits',
-    ],
-    artwork: 'systems',
-    url: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
-    sourceUrl: 'https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio',
-  },
 ];
 
 export const skillGroups = [
