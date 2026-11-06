@@ -60,3 +60,7 @@ EXACT RESUME
 2026-11-07: Standardized project media containers to 16:9 responsive aspect ratio with compact max heights.
 
 2026-11-07: Re-added Cebu City image reference and restored image preview modal after revert; standardized 16:9 containers.
+
+2026-11-07: Removed image preview modal per user request; retained 16:9 image display and image assets.
+
+2026-11-07: Enforced identical 16:9 project image dimensions with object-fit cover and equal-width desktop columns.
