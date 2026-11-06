@@ -64,3 +64,5 @@ EXACT RESUME
 2026-11-07: Removed image preview modal per user request; retained 16:9 image display and image assets.
 
 2026-11-07: Enforced identical 16:9 project image dimensions with object-fit cover and equal-width desktop columns.
+
+2026-11-07: Added Fingerprint Attendance project image from images/FingerprintAttendanceSystem.png.

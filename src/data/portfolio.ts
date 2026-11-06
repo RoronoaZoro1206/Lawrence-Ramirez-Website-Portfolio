@@ -124,6 +124,8 @@ export const projects: Project[] = [
       'Cryptographic duplicate fingerprint prevention and audit unification',
     ],
     artwork: 'systems',
+    image: '/images/FingerprintAttendanceSystem.png',
+    imageAlt: 'Biometric Fingerprint Attendance & Verification System',
     url: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
   },
