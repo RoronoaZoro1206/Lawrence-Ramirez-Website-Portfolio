@@ -97,8 +97,6 @@ export const projects: Project[] = [
       'Multi-engine database architecture with seamless SQLite fallback',
     ],
     artwork: 'structure',
-    image: '/images/CebuCityReplica.png',
-    imageAlt: 'Cebu City Government Portal Replica',
     url: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
   },

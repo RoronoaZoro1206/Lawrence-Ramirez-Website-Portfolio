@@ -4,7 +4,6 @@ import type { Project } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
 import { getPillar } from '../lib/pillars';
 import { Icon, type IconName } from './Icon';
-import { ImageModal } from './ImageModal';
 
 function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
   if (kind === 'interface')
@@ -117,7 +116,6 @@ export function ProjectCard({
   const shouldReduceMotion = useReducedMotion();
   const categoryIcon = getProjectIcon(project.id);
   const [copiedRepo, setCopiedRepo] = useState(false);
-  const [isImagePreviewOpen, setIsImagePreviewOpen] = useState(false);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion) return;
@@ -175,19 +173,12 @@ export function ProjectCard({
     >
       <div className={`project-media media-${project.artwork}`}>
         {project.image ? (
-          <button
-            type="button"
-            className="project-image-button"
-            onClick={() => setIsImagePreviewOpen(true)}
-            aria-label={`Preview image for ${project.title}`}
-          >
-            <img
-              src={project.image}
-              alt={project.imageAlt || project.title}
-              className="project-image"
-              loading="lazy"
-            />
-          </button>
+          <img
+            src={project.image}
+            alt={project.imageAlt || project.title}
+            className="project-image"
+            loading="lazy"
+          />
         ) : (
           <ProjectArtwork kind={project.artwork} />
         )}
@@ -296,14 +287,6 @@ export function ProjectCard({
           </div>
         )}
       </div>
-      {project.image && (
-        <ImageModal
-          src={project.image}
-          alt={project.imageAlt || project.title}
-          isOpen={isImagePreviewOpen}
-          onClose={() => setIsImagePreviewOpen(false)}
-        />
-      )}
     </motion.article>
   );
 }

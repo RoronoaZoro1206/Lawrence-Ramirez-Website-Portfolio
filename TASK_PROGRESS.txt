@@ -56,7 +56,3 @@ EXACT RESUME
 2026-11-07: Replaced TimescaleDB with PostgreSQL in BananaVision listing and skill groups.
 
 2026-11-07: Added BananaVision project photo from images/BananaVision.png via public/images and ProjectCard image support.
-
-2026-11-07: Implemented image preview modal (zoom/pan/fit/actual size) and changed project image object-fit to contain.
-
-2026-11-07: Added Cebu City Government Replica project photo from images/CebuCityReplica.png.
