@@ -172,7 +172,16 @@ export function ProjectCard({
       whileHover={shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22 } }}
     >
       <div className={`project-media media-${project.artwork}`}>
-        <ProjectArtwork kind={project.artwork} />
+        {project.image ? (
+          <img
+            src={project.image}
+            alt={project.imageAlt || project.title}
+            className="project-image"
+            loading="lazy"
+          />
+        ) : (
+          <ProjectArtwork kind={project.artwork} />
+        )}
         <span className="project-index" aria-hidden="true">
           0{index + 1}
         </span>

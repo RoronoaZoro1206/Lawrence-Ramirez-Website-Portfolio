@@ -52,3 +52,7 @@ EXACT RESUME
 - Added tests/portfolio.test.ts regression checks.
 - Verified: npm test (88/88), npm run typecheck (pass), npm run build (pass), npm run format:check (pass).
 - Graphify updated.
+
+2026-11-07: Replaced TimescaleDB with PostgreSQL in BananaVision listing and skill groups.
+
+2026-11-07: Added BananaVision project photo from images/BananaVision.png via public/images and ProjectCard image support.

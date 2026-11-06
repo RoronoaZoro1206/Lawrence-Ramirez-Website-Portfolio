@@ -6,6 +6,8 @@ export type Project = {
   technologies: string[];
   highlights: string[];
   artwork: 'interface' | 'structure' | 'systems';
+  image?: string;
+  imageAlt?: string;
   placeholder?: boolean;
   url?: string;
   sourceUrl?: string;
@@ -50,7 +52,7 @@ export const projects: Project[] = [
     id: 'project-01',
     title: 'BananaVision — Banana Classification & Spoilage Prediction System',
     description:
-      'A full-stack intelligent agricultural quality system combining computer vision (YOLO26) with machine learning (Random Forest Regression) and IoT environmental telemetry (Arduino + DHT22). Features real-time defect classification, spoilage prediction, PostgreSQL / TimescaleDB hypertable telemetry, WebSockets, and thermal receipt printing.',
+      'A full-stack intelligent agricultural quality system combining computer vision (YOLO26) with machine learning (Random Forest Regression) and IoT environmental telemetry (Arduino + DHT22). Features real-time defect classification, spoilage prediction, PostgreSQL hypertable telemetry, WebSockets, and thermal receipt printing.',
     category: 'Computer Vision & Edge Systems',
     technologies: [
       'Python',
@@ -59,16 +61,18 @@ export const projects: Project[] = [
       'React 19',
       'YOLO26',
       'Scikit-Learn',
-      'TimescaleDB',
+      'PostgreSQL',
       'Computer Vision',
       'IoT & Hardware Telemetry',
     ],
     highlights: [
       'Real-time YOLO26 defect detection with dual confidence thresholds',
-      'IoT environmental telemetry streamed to PostgreSQL TimescaleDB',
+      'IoT environmental telemetry streamed to PostgreSQL',
       'High-speed automated ESC/POS thermal receipt printing',
     ],
     artwork: 'interface',
+    image: '/images/BananaVision.png',
+    imageAlt: 'BananaVision banana classification and spoilage prediction system',
     url: 'https://github.com/BlackShark404/BananaVision',
     sourceUrl: 'https://github.com/BlackShark404/BananaVision',
   },
@@ -199,7 +203,7 @@ export const skillGroups = [
   },
   {
     label: 'Databases',
-    items: ['PostgreSQL', 'TimescaleDB', 'SQLite'],
+    items: ['PostgreSQL', 'SQLite'],
   },
   {
     label: 'Methodologies & Concepts',
