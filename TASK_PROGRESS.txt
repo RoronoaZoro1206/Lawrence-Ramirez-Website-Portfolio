@@ -66,3 +66,5 @@ EXACT RESUME
 2026-11-07: Enforced identical 16:9 project image dimensions with object-fit cover and equal-width desktop columns.
 
 2026-11-07: Added Fingerprint Attendance project image from images/FingerprintAttendanceSystem.png.
+
+2026-11-07: Added SupremeShare project image from images/CtuSupremeShareSSG.png.

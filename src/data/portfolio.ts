@@ -150,6 +150,8 @@ export const projects: Project[] = [
       'Automated EPPlus Excel spreadsheet reports and audit logging',
     ],
     artwork: 'structure',
+    image: '/images/CtuSupremeShareSSG.png',
+    imageAlt: 'SupremeShare — SSG Equipment Borrowing Tracker System',
     url: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
   },
