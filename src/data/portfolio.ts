@@ -80,13 +80,13 @@ export const projects: Project[] = [
     id: 'project-02',
     title: 'Cebu City Government Portal Replica',
     description:
-      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP and PostgreSQL (with zero-config SQLite fallback). Features an authenticated Citizen Portal, appointment booking, a Transparency Full Disclosure Board with audited financial reports, threaded citizen discussion feeds, and WCAG 2.1 AA accessibility.',
+      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP and PostgreSQL. Features an authenticated Citizen Portal, appointment booking, a Transparency Full Disclosure Board with audited financial reports, threaded citizen discussion feeds, and WCAG 2.1 AA accessibility.',
     category: 'Civic Tech & Public Services',
     technologies: [
       'PHP',
       'JavaScript',
       'PHPMailer',
-      'SQLite',
+      'PostgreSQL',
       'Civic Tech',
       'Web Accessibility (WCAG 2.1 AA)',
       'OWASP Security Hardening',
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     highlights: [
       'Turnkey authenticated Citizen Portal with appointment scheduling',
       'Hardened against OWASP CSRF/XSS with BCrypt (cost 12) authentication',
-      'Multi-engine database architecture with seamless SQLite fallback',
+      'PostgreSQL-backed civic data architecture with hardened authentication',
     ],
     artwork: 'structure',
     image: '/images/CebuCityReplica.png',
@@ -211,7 +211,7 @@ export const skillGroups = [
   },
   {
     label: 'Databases',
-    items: ['PostgreSQL', 'SQLite'],
+    items: ['PostgreSQL'],
   },
   {
     label: 'Methodologies & Concepts',

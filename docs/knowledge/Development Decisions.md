@@ -49,7 +49,7 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
 
 ## 2026-10-17: PostgreSQL Architecture Verification & Bidirectional Repeated Scroll Animations
 - **Decision:**
-  1. Synchronized all portfolio project data models (`src/data/portfolio.ts`) to accurately reflect PostgreSQL across all backend database systems: BananaVision (PostgreSQL), Cebu City Government Portal (PostgreSQL `pdo_pgsql` with portable SQLite zero-config fallback), Biometric Fingerprint Attendance (PostgreSQL with `Npgsql` & EF Core), SupremeShare SSG Equipment Borrowing Tracker (PostgreSQL with `Npgsql` & EF Core), and NCIP Region VII (PostgreSQL relational database via PDO). Removed legacy MySQL references from data models and skill sets.
+  1. Synchronized all portfolio project data models (`src/data/portfolio.ts`) to accurately reflect PostgreSQL across all backend database systems: BananaVision (PostgreSQL), Cebu City Government Portal (PostgreSQL `pdo_pgsql`), Biometric Fingerprint Attendance (PostgreSQL with `Npgsql` & EF Core), SupremeShare SSG Equipment Borrowing Tracker (PostgreSQL with `Npgsql` & EF Core), and NCIP Region VII (PostgreSQL relational database via PDO). Removed legacy MySQL references from data models and skill sets.
   2. Configured all `whileInView` animation viewports across `Hero.tsx`, `Work.tsx`, `ProjectCard.tsx`, `About.tsx`, and `Contact.tsx` to `viewport={{ once: false, amount: 0.12 - 0.15 }}` with responsive pair-staggered delays.
 - **Rationale:**
   1. Verification across all 5 workspace repositories confirmed that Lawrence Ramirez utilizes PostgreSQL as the primary relational database engine across all production platforms.
