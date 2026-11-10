@@ -68,3 +68,5 @@ EXACT RESUME
 2026-11-07: Added Fingerprint Attendance project image from images/FingerprintAttendanceSystem.png.
 
 2026-11-07: Added SupremeShare project image from images/CtuSupremeShareSSG.png.
+
+2026-11-10: Verified SupremeShare image rendering. The portfolio entry already references `/images/CtuSupremeShareSSG.png`; ProjectCard renders `project.image` when present. Dev and production preview both load the asset (200, naturalWidth 1902, naturalHeight 866). No source change required; added regression test for the SupremeShare image path.

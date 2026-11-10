@@ -16,3 +16,10 @@ test('portfolio no longer includes Light Editorial Developer Portfolio', () => {
 test('portfolio retains five remaining projects', () => {
   assert.equal(projects.length, 5);
 });
+
+test('SupremeShare project references the correct image asset', () => {
+  const supremeShare = projects.find((p) => p.id === 'project-04');
+  assert.ok(supremeShare, 'SupremeShare project should exist');
+  assert.equal(supremeShare?.image, '/images/CtuSupremeShareSSG.png');
+  assert.equal(supremeShare?.imageAlt, 'SupremeShare — SSG Equipment Borrowing Tracker System');
+});
