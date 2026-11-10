@@ -197,7 +197,6 @@ export function ProjectCard({
           {destination ? (
             <a href={destination} target="_blank" rel="noopener noreferrer">
               {project.title}
-              <Icon name="arrow-up-right" size={18} />
             </a>
           ) : (
             project.title
