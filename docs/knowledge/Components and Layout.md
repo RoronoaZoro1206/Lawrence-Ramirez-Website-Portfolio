@@ -28,9 +28,9 @@ App
 
 ### `Work.tsx` & `ProjectCard.tsx`
 - Renders all 5 Lawrence Ramirez software repositories with responsive `whileInView` scroll entrance reveals (`viewport={{ once: false, amount: 0.12 }}`) and lift transitions that smoothly re-trigger when scrolling down or scrolling up repeatedly:
-  1. `BananaVision — Banana Classification & Spoilage Prediction System` (Edge AI & Computer Vision: Python, TypeScript, FastAPI, React 19, YOLO26, Scikit-Learn, PostgreSQL, Computer Vision, IoT & Hardware Telemetry) — mapped to Lucide `Eye` icon.
-  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services: PHP, JavaScript, PHPMailer, PostgreSQL, Civic Tech, Role-Based Access Control (RBAC), Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening) — mapped to Lucide `Landmark` icon.
-  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration: C#, TypeScript, ASP.NET Core, Entity Framework Core, ZKTeco SDK, SignalR, PostgreSQL, Biometric Identification, Hardware Integration, Role-Based Access Control (RBAC)) — mapped to Lucide `Fingerprint` icon.
+  1. `BananaVision — Banana Classification & Spoilage Prediction System` (Edge AI & Computer Vision: Python, TypeScript, FastAPI, React 19, YOLO26, Scikit-Learn, PostgreSQL, WebSockets, Computer Vision, IoT & Hardware Telemetry) — mapped to Lucide `Eye` icon.
+  2. `Cebu City Government Portal Replica` (Civic Tech & Public Services: PHP, JavaScript, PHPMailer, PostgreSQL, Civic Tech, Web Accessibility (WCAG 2.1 AA), OWASP Security Hardening) — mapped to Lucide `Landmark` icon.
+  3. `Biometric Fingerprint Attendance & Verification System` (Biometrics & Hardware Integration: C#, TypeScript, ASP.NET Core, Entity Framework Core, PostgreSQL, ZKTeco SDK, SignalR, Biometric Identification, Hardware Integration) — mapped to Lucide `Fingerprint` icon.
   4. `SupremeShare — SSG Equipment Borrowing Tracker System` (Resource Management & Inventory: C#, JavaScript, ASP.NET Core, Entity Framework Core, SignalR, EPPlus, PostgreSQL, Inventory Tracking, Role-Based Access Control (RBAC)) — mapped to Lucide `Briefcase` icon.
   5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (Government Informatics & Database Systems: PHP, JavaScript, Chart.js, PHPMailer, PhpSpreadsheet, PostgreSQL, Government Informatics, Data Visualization) — mapped to Lucide `Database` icon.
 - Features dual-tier filtering:
