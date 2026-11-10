@@ -176,6 +176,8 @@ export const projects: Project[] = [
       'Interactive Chart.js demographic and disbursement visual analytics',
     ],
     artwork: 'interface',
+    image: '/images/NCIP.png',
+    imageAlt: 'NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker',
     url: 'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
     sourceUrl:
       'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
