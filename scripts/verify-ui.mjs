@@ -29,7 +29,7 @@ try {
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
-  assert.equal(await page.getByRole('article').count(), 6);
+  assert.equal(await page.getByRole('article').count(), 5);
   assert.equal(await page.locator('a[href="#"], a[href^="javascript:"]').count(), 0);
   if ((await page.locator('a[href^="mailto:"]').count()) > 0) {
     const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute('href');

@@ -20,7 +20,7 @@ export function applyTheme(theme: Theme) {
   document.documentElement.style.colorScheme = theme;
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', theme === 'dark' ? '#090d16' : '#f8fafc');
+    metaTheme.setAttribute('content', theme === 'dark' ? '#09090b' : '#f8f7f4');
   }
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);

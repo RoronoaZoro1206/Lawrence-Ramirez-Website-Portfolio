@@ -13,7 +13,7 @@ export const PILLAR_DEFINITIONS: Record<PillarCategory, { label: string; icon: I
   language: { label: 'Programming Languages', icon: 'terminal' },
   framework: { label: 'Frameworks & Libraries', icon: 'layers' },
   database: { label: 'Databases', icon: 'database' },
-  concept: { label: 'Methodologies & Concepts', icon: 'sparkles' },
+  concept: { label: 'Methodologies & Concepts', icon: 'cpu' },
 };
 
 export function getPillar(tag: string): PillarInfo {
@@ -30,7 +30,7 @@ export function getPillar(tag: string): PillarInfo {
   }
 
   // 3. Databases
-  if (['postgresql', 'timescaledb', 'sqlite'].includes(t)) {
+  if (['postgresql', 'timescaledb', 'sqlite', 'firebase'].includes(t)) {
     return {
       category: 'database',
       label: 'Database',
@@ -67,7 +67,7 @@ export function getPillar(tag: string): PillarInfo {
       category: 'concept',
       label: 'Methodology & Concept',
       shortLabel: 'Concept',
-      icon: 'sparkles',
+      icon: 'cpu',
     };
   }
 

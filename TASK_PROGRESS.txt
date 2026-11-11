@@ -1,72 +1,38 @@
-CURRENT RESUME HERE (2026-11-03) - SECURITY PHASE COMPLETE; NO ACTIVE TASK
+CURRENT RESUME HERE (2026-11-11) - PORTFOLIO UI/UX REDESIGN COMPLETE
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site.
 - Work on existing master branch only; no deploy/stage/commit without authorization.
-- Preserve warm editorial UI, security sanitization (src/lib/links.ts), local fonts, no external CDNs.
+- Preserve warm editorial / architectural dark UI, security sanitization (src/lib/links.ts), local system fonts, no external CDNs.
 
 DONE
-- Accessibility verification sprint (axe-core 0 violations both themes, keyboard nav, screen reader) - archived.
-- MCP server recovery: codex-security, context7, github restored. Archived.
-- Vercel deployment preparation: created vercel.json and .vercelignore. Archived.
-- Vercel config formatting: prettier --write vercel.json so format:check passes.
-- Vercel Analytics integration: installed @vercel/analytics, added <Analytics /> in src/App.tsx.
-- Vercel Speed Insights integration: installed @vercel/speed-insights, added <SpeedInsights /> in src/App.tsx.
-- PNG asset optimization: generated WebP variants, updated Hero/About to <picture>+srcset/sizes with PNG fallback.
-- Security headers: CSP (with Vercel Insights domains), X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy in vercel.json.
-- SECURITY PHASE (2026-11-03):
-  - URL/email sanitization tests: 86 comprehensive tests in tests/links.test.ts covering dangerous schemes (javascript/data/vbscript/file/ftp/blob), mixed-case bypass attempts, control characters, whitespace, unicode, encoding, credential injection, malformed inputs, header injection.
-  - Secret scanning: Gitleaks CI job in .github/workflows/ci.yml; manual scan of working tree and full git history confirms 0 secrets.
-  - Dependency audit: npm audit reports 0 vulnerabilities; Dependabot configured in .github/dependabot.yml (weekly npm + GitHub Actions updates with grouping).
-  - Production hosting verified: Vercel serves dist/ only; .vercelignore excludes .github, .agents, .codex, docs, tests, scripts, History, Knowledge, etc.; no .env files exist in repo.
-  - CI workflow: .github/workflows/ci.yml with build/test/typecheck/format-check + Gitleaks secret scanning.
-  - .gitleaks.toml: repo-level Gitleaks config with test file allowlist.
-  - .vercelignore updated: added .github, .agents, .codex, Knowledge, Superpowers, Audits, state, *.toml exclusions.
+- 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface:
+  - Root-cause UI audit completed across tokens, global styles, and all section components.
+  - Replaced multi-stop cyan/indigo/pink gradients, glowing shadows (`--color-glow`), floating particles/geometry, continuous marquee ticker, floating HUD rail, simulated macOS window chrome, bobbing glassmorphic portrait badges, 3D mouse-tilt distortion, cursor radial spotlights, and `opacity: 0` scroll-gating.
+  - Implemented 3-tier typographic hierarchy (`--font-display`, `--font-body`, `--font-mono`) and restrained dual-mode color tokens in `src/styles/tokens.css` (Light: `#f8f7f4` warm paper, `#ffffff` surface, `#111113` ink, `#1d4ed8` cobalt; Dark: `#09090b` carbon, `#111114` surface, `#18181c` hover, `#f4f4f5` foreground, `#60a5fa`/`#2563eb` cobalt) with crisp `1px` structural hairlines.
+  - Redesigned `Header.tsx` with clean structural top bar, active section indicators, theme toggle, and accessible mobile navigation drawer (`.mobile-menu-toggle` with `aria-expanded`, `aria-controls`, `Escape` dismissal).
+  - Redesigned `Hero.tsx` with asymmetric editorial layout, 3-column metadata strip (`LOCATION`, `CORE ARCHITECTURE`, `STATUS`), primary/secondary CTAs, and architectural `<figure>` portrait specification frame. Fixed stale `6 REPOSITORIES` label to dynamic `{projects.length}` (`5`).
+  - Redesigned `Work.tsx` and `ProjectCard.tsx` into an editorial case-study split-row ledger (`.projects-ledger` / `.project-row`) with 16:9 preview frames, structured `Engineering Contributions`, uniform monospace technical stack tags, and unambiguous repository/copy actions.
+  - Redesigned `About.tsx` with a chronological/domain `Engineering Domains & Architectural Focus` ledger and a numbered `Specification Matrix` for technical skills (`Programming Languages`, `Frameworks & Libraries`, `Methodologies & Concepts`, `Databases` including `PostgreSQL` and `Firebase`).
+  - Redesigned `Contact.tsx`, `Footer.tsx`, and `BackToTop.tsx` with clean hairline alignment, direct copyable email card, and 2-column verified repository directory.
+  - Updated `scripts/verify-ui.mjs` article count assertion from `6` to `5` to match the 2026-11-07 removal of `project-06`.
+  - Synchronized Obsidian vault notes (`Design System.md`, `Components and Layout.md`, `Development Decisions.md`), Graphify knowledge graph (`graphify-out/`), and ICM memory (`.icm/memories.db`).
 
-LATEST VERIFIED
+LATEST VERIFIED (2026-11-11)
+- npm test: PASS (89/89 tests in tests/links.test.ts and tests/portfolio.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + hashed JS/CSS + images).
-- npm test: PASS (86/86 link sanitization tests).
-- npm run format:check: PASS (all matched files).
-- npm audit: 0 vulnerabilities.
-- Secret scan (git grep): 0 real secrets in working tree or git history.
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 29.72 kB CSS + hashed JS + images).
+- npm run format:check: PASS (all matched files use Prettier code style).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, anchor navigation, reduced motion, 0 Light Mode Axe WCAG 2.1 AA violations at 375px and 1440px).
+- Extended Playwright verification: PASS (all 5 project images loaded with naturalWidth > 0, 0 Dark Mode Axe WCAG 2.1 AA violations at 375px and 1440px, mobile menu drawer toggle verified at 375px, interactive skill tag filtering verified).
 
 CLEANUP / LIMITS
-- No backend/API; static SPA only.
-- noindex/nofollow meta tag retained in index.html pending final content confirmation.
-- Gitleaks not installed locally (npx unavailable); CI relies on gitleaks-action@v2.
-- Production header delivery NOT VERIFIED against live deployment — only vercel.json config verified.
-- Remaining backlog: lazy-load sections, motion once:true, bundle analysis, ESLint/CI lint, component tests, error boundary, etc.
-
-IN PROGRESS / NOT YET STARTED
-- None within the approved security scope.
+- Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Next backlog item: "Lazy-load below-the-fold sections (About, Contact, Footer) via React.lazy + Suspense to reduce initial JS bundle" (docs/backlog.txt, PERFORMANCE).
-- Or, if content is final, remove noindex meta tag before going live.
+- Await user review of the redesigned editorial UI/UX and explicit authorization before staging, committing, or deploying to Vercel.
 
-2026-11-07: Removed "Light Editorial Developer Portfolio" project integration
-- Removed project-06 entry from src/data/portfolio.ts.
-- Removed project-06 icon case from ProjectCard.tsx.
-- Updated project counts in Work.tsx, Hero.tsx, and docs/knowledge.
-- Added tests/portfolio.test.ts regression checks.
-- Verified: npm test (88/88), npm run typecheck (pass), npm run build (pass), npm run format:check (pass).
-- Graphify updated.
-
-2026-11-07: Replaced TimescaleDB with PostgreSQL in BananaVision listing and skill groups.
-
-2026-11-07: Added BananaVision project photo from images/BananaVision.png via public/images and ProjectCard image support.
-
-2026-11-07: Standardized project media containers to 16:9 responsive aspect ratio with compact max heights.
-
-2026-11-07: Re-added Cebu City image reference and restored image preview modal after revert; standardized 16:9 containers.
-
-2026-11-07: Removed image preview modal per user request; retained 16:9 image display and image assets.
-
-2026-11-07: Enforced identical 16:9 project image dimensions with object-fit cover and equal-width desktop columns.
-
-2026-11-07: Added Fingerprint Attendance project image from images/FingerprintAttendanceSystem.png.
-
-2026-11-07: Added SupremeShare project image from images/CtuSupremeShareSSG.png.
-
-2026-11-10: Verified SupremeShare image rendering. The portfolio entry already references `/images/CtuSupremeShareSSG.png`; ProjectCard renders `project.image` when present. Dev and production preview both load the asset (200, naturalWidth 1902, naturalHeight 866). No source change required; added regression test for the SupremeShare image path.
+---
+HISTORICAL CHECKPOINTS (ARCHIVE)
+- 2026-11-03: Security phase complete (86 link sanitization tests, Gitleaks CI, Dependabot, CSP headers in vercel.json).
+- 2026-11-07 to 2026-11-10: Removed project-06 (5 projects retained), standardized 16:9 project images (BananaVision, CebuCityReplica, FingerprintAttendanceSystem, CtuSupremeShareSSG, NCIP), added Firebase to Databases skill group.

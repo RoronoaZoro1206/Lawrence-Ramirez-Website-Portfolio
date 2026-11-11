@@ -1,16 +1,14 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import type { Project } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
 import { getPillar } from '../lib/pillars';
-import { Icon, type IconName } from './Icon';
+import { Icon } from './Icon';
 
 function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
   if (kind === 'interface')
     return (
       <div className="interface-art" aria-hidden="true">
         <div className="mock-window">
-          <div className="art-scanline" aria-hidden="true" />
           <div className="mock-top">
             <span />
             <span />
@@ -20,7 +18,6 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
           <div className="mock-body">
             <div className="mock-sidebar">
               <b />
-              <i />
               <i />
               <i />
               <i />
@@ -35,22 +32,10 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
                   <span />
                   <span />
                   <span />
-                  <span />
-                  <span />
                 </div>
-                <div className="mock-ring" />
-              </div>
-              <div className="mock-lines">
-                <i />
-                <i />
-                <i />
               </div>
             </div>
           </div>
-        </div>
-        <div className="floating-code float-bob">
-          <Icon name="code" size={13} />
-          <span>EDGE ARCHITECTURE</span>
         </div>
       </div>
     );
@@ -65,39 +50,17 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
           <span />
           <span />
         </div>
-        <span className="art-small-label">ENGINEERED RESILIENCE</span>
       </div>
     );
   return (
     <div className="systems-art" aria-hidden="true">
       <div className="system-track track-one" />
       <div className="system-track track-two" />
-      <div className="system-node node-one" />
-      <div className="system-node node-two" />
-      <div className="system-node node-three" />
       <div className="system-center">
-        <Icon name="asterisk" size={16} />
+        <Icon name="cpu" size={18} />
       </div>
-      <span className="art-small-label">DISTRIBUTED TELEMETRY</span>
     </div>
   );
-}
-
-function getProjectIcon(id: string): IconName {
-  switch (id) {
-    case 'project-01':
-      return 'eye';
-    case 'project-02':
-      return 'landmark';
-    case 'project-03':
-      return 'fingerprint';
-    case 'project-04':
-      return 'briefcase';
-    case 'project-05':
-      return 'database';
-    default:
-      return 'sparkles';
-  }
 }
 
 export function ProjectCard({
@@ -113,29 +76,7 @@ export function ProjectCard({
 }) {
   const destination = safeWebUrl(project.url);
   const source = safeWebUrl(project.sourceUrl);
-  const shouldReduceMotion = useReducedMotion();
-  const categoryIcon = getProjectIcon(project.id);
   const [copiedRepo, setCopiedRepo] = useState(false);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (shouldReduceMotion) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = (-(y - centerY) / rect.height) * 6;
-    const rotateY = ((x - centerX) / rect.width) * 6;
-    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
-    e.currentTarget.style.setProperty('--card-rotate-x', `${rotateX.toFixed(2)}deg`);
-    e.currentTarget.style.setProperty('--card-rotate-y', `${rotateY.toFixed(2)}deg`);
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.setProperty('--card-rotate-x', '0deg');
-    e.currentTarget.style.setProperty('--card-rotate-y', '0deg');
-  };
 
   const handleCopyRepo = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -147,70 +88,61 @@ export function ProjectCard({
         setTimeout(() => setCopiedRepo(false), 2000);
       }
     } catch {
-      // fallback
+      // fallback ignored
     }
   };
 
   return (
-    <motion.article
-      className={`project-card ${index === 0 ? 'project-featured' : ''}`}
+    <article
+      className={`project-card project-row ${index === 0 ? 'project-featured' : ''}`}
       aria-labelledby={`${project.id}-title`}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{
-        opacity: shouldReduceMotion ? 1 : 0,
-        x: shouldReduceMotion ? 0 : index % 2 === 0 ? -18 : 18,
-        y: shouldReduceMotion ? 0 : 20,
-      }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: false, amount: 0.12 }}
-      transition={{
-        duration: 0.48,
-        ease: [0.16, 1, 0.3, 1],
-        delay: shouldReduceMotion ? 0 : Math.min((index % 2) * 0.08, 0.16),
-      }}
-      whileHover={shouldReduceMotion ? undefined : { y: -5, transition: { duration: 0.22 } }}
     >
-      <div className={`project-media media-${project.artwork}`}>
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt || project.title}
-            className="project-image"
-            loading="lazy"
-          />
-        ) : (
-          <ProjectArtwork kind={project.artwork} />
-        )}
-        <span className="project-index" aria-hidden="true">
-          0{index + 1}
-        </span>
-      </div>
-      <div className="project-info">
-        <div className="project-category-header">
-          <span className="project-category-icon">
-            <Icon name={categoryIcon} size={14} />
+      <div className="project-visual-col">
+        <div className="project-meta-bar">
+          <span className="project-index-code">0{index + 1}</span>
+          <span className="project-meta-sep" aria-hidden="true">
+            /
           </span>
           <p className="project-category">{project.category}</p>
         </div>
+
+        <div className={`project-media media-${project.artwork}`}>
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.imageAlt || project.title}
+              className="project-image"
+              loading="eager"
+            />
+          ) : (
+            <ProjectArtwork kind={project.artwork} />
+          )}
+        </div>
+      </div>
+
+      <div className="project-info">
         <h3 id={`${project.id}-title`}>
           {destination ? (
             <a href={destination} target="_blank" rel="noopener noreferrer">
-              {project.title}
+              <span>{project.title}</span>
+              <Icon name="arrow-up-right" size={18} className="project-title-arrow" />
             </a>
           ) : (
             project.title
           )}
         </h3>
+
         <p className="project-description">{project.description}</p>
 
         {project.highlights && project.highlights.length > 0 && (
           <div className="project-highlights">
-            <span className="highlights-label">Architecture Highlights</span>
+            <span className="highlights-label">Engineering Contributions</span>
             <ul className="highlights-list">
               {project.highlights.map((item, hIdx) => (
                 <li key={hIdx}>
-                  <Icon name="check" size={13} className="highlight-icon" />
+                  <span className="highlight-marker" aria-hidden="true">
+                    —
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -220,19 +152,14 @@ export function ProjectCard({
 
         <div className="project-tags-section">
           <span className="tags-label" id={`tags-label-${project.id}`}>
-            Stack & Methodologies
+            Technical Stack
           </span>
           <ul className="tags" aria-labelledby={`tags-label-${project.id}`}>
             {project.technologies.map((tag, i) => {
               const pillar = getPillar(tag);
               const isTagActive = activeTag?.toLowerCase() === tag.toLowerCase();
               return (
-                <motion.li
-                  key={`${tag}-${i}`}
-                  className={`tag-item tag-pillar-${pillar.category} ${isTagActive ? 'tag-active' : ''}`}
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -1 }}
-                  transition={{ duration: 0.15 }}
-                >
+                <li key={`${tag}-${i}`} className={`tag-item ${isTagActive ? 'tag-active' : ''}`}>
                   {onTagClick ? (
                     <button
                       type="button"
@@ -241,20 +168,14 @@ export function ProjectCard({
                       title={`Filter projects by ${tag} (${pillar.label})`}
                       aria-label={`Filter by ${tag}, ${pillar.label}`}
                     >
-                      <span className="tag-pillar-icon" aria-hidden="true">
-                        <Icon name={pillar.icon} size={11} />
-                      </span>
                       <span className="tag-text">{tag}</span>
                     </button>
                   ) : (
                     <span className="tag-btn">
-                      <span className="tag-pillar-icon" aria-hidden="true">
-                        <Icon name={pillar.icon} size={11} />
-                      </span>
                       <span className="tag-text">{tag}</span>
                     </span>
                   )}
-                </motion.li>
+                </li>
               );
             })}
           </ul>
@@ -270,7 +191,7 @@ export function ProjectCard({
               aria-label={`View source code for ${project.title}`}
             >
               <Icon name="github" size={15} />
-              <span>View repository</span>
+              <span>Source repository</span>
               <Icon name="arrow-up-right" size={14} />
             </a>
             <button
@@ -281,11 +202,11 @@ export function ProjectCard({
               title={copiedRepo ? 'Repository link copied!' : 'Copy repository URL'}
             >
               <Icon name={copiedRepo ? 'check' : 'copy'} size={13} />
-              <span>{copiedRepo ? 'Copied' : 'Copy link'}</span>
+              <span>{copiedRepo ? 'Copied' : 'Copy URL'}</span>
             </button>
           </div>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

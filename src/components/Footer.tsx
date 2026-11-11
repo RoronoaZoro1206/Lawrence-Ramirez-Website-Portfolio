@@ -3,12 +3,12 @@ import { profile } from '../data/portfolio';
 export function Footer() {
   return (
     <footer className="site-footer container">
-      <p>
-        {profile.name}
-        <span> / Personal portfolio</span>
+      <p className="footer-brand">
+        <strong>{profile.name}</strong>
+        <span> — Full-Stack Software Engineer &amp; AI Systems Developer</span>
       </p>
       <p className="footer-tagline">
-        <span>Designed & Engineered with React 19 • Cebu, Philippines</span>
+        <span>REACT 19 · TYPESCRIPT · CEBU, PHILIPPINES</span>
       </p>
     </footer>
   );

@@ -17,6 +17,7 @@ import {
   Landmark,
   Layers,
   MapPin,
+  Menu,
   Moon,
   ShieldCheck,
   Sparkles,
@@ -51,6 +52,7 @@ export type IconName =
   | 'shield'
   | 'sparkles'
   | 'search'
+  | 'menu'
   | 'x';
 
 // Official GitHub vector mark
@@ -156,6 +158,8 @@ export function Icon({
       return <Sparkles {...commonProps} />;
     case 'search':
       return <Search {...commonProps} />;
+    case 'menu':
+      return <Menu {...commonProps} />;
     case 'x':
       return <X {...commonProps} />;
     default:
