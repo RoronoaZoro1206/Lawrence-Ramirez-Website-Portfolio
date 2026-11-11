@@ -43,7 +43,14 @@ export function Education({ items = education }: EducationProps) {
                     <span className="education-badge education-badge--honors">{item.honors}</span>
                   )}
                   {item.gpa && (
-                    <span className="education-badge education-badge--gpa">{item.gpa}</span>
+                    <span className="education-badge education-badge--gpa">
+                      {item.jhsGpa ? `SHS: ${item.gpa}` : item.gpa}
+                    </span>
+                  )}
+                  {item.jhsGpa && (
+                    <span className="education-badge education-badge--gpa">
+                      JHS: {item.jhsGpa.replace(/\s*\(JHS\)$/i, '')}
+                    </span>
                   )}
                   {item.placeholder && (
                     <span
@@ -87,21 +94,31 @@ export function Education({ items = education }: EducationProps) {
                 </div>
               </div>
 
-              {(item.track || item.honors || item.gpa) && (
+              {(item.track || item.specialProgram || item.honors || item.gpa) && (
                 <dl className="education-specs">
                   {item.track && (
                     <div className="education-spec-cell">
-                      <dt>TRACK / STRAND</dt>
+                      <dt>TRACK / STRAND (SHS)</dt>
                       <dd>{item.track}</dd>
                     </div>
                   )}
-                  {(item.honors || item.gpa) && (
+                  {item.specialProgram && (
+                    <div className="education-spec-cell">
+                      <dt>SPECIAL PROGRAM (JHS · 2017 – 2020)</dt>
+                      <dd>{item.specialProgram}</dd>
+                    </div>
+                  )}
+                  {(item.honors || item.gpa || item.jhsGpa) && (
                     <div className="education-spec-cell">
                       <dt>DISTINCTION &amp; AVERAGE</dt>
                       <dd>
-                        {[item.honors ? `Graduated ${item.honors}` : null, item.gpa ?? null]
+                        {[
+                          item.honors ? `Graduated ${item.honors}` : null,
+                          item.gpa ? (item.jhsGpa ? `${item.gpa} (SHS)` : item.gpa) : null,
+                          item.jhsGpa ?? null,
+                        ]
                           .filter(Boolean)
-                          .join(' — ')}
+                          .join(' · ')}
                       </dd>
                     </div>
                   )}

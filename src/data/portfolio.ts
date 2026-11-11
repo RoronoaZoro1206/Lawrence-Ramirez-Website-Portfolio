@@ -29,11 +29,13 @@ export type EducationItem = {
   id: string;
   degree: string;
   track?: string;
+  specialProgram?: string;
   institution: string;
   period: string;
   location: string;
   honors?: string;
   gpa?: string;
+  jhsGpa?: string;
   summary: string;
   highlights: string[];
   logo?: string;
@@ -380,20 +382,23 @@ export const experiences: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     id: 'education-01',
-    degree:
-      'Senior & Junior High School — STEM (Science, Technology, Engineering, and Mathematics)',
+    degree: 'Senior High School (STEM) & Junior High School (SPFL — Spanish Language)',
     track: 'STEM (Science, Technology, Engineering, and Mathematics)',
+    specialProgram:
+      'SPFL — Special Program in Foreign Language (Spanish Language · JHS 2017 – 2020)',
     institution: 'Don Vicente Rama Memorial National High School',
     period: '2017 – 2023',
     location: 'Cebu City, PH (DepEd - Cebu City)',
     honors: 'With High Honors',
     gpa: '97.3% General Average',
+    jhsGpa: '96.5% General Average (JHS)',
     summary:
-      'Completed Junior and Senior High School in the Science, Technology, Engineering, and Mathematics (STEM) strand under the Department of Education – Cebu City Division, graduating With High Honors with a 97.3% General Average.',
+      'Completed Senior High School in the Science, Technology, Engineering, and Mathematics (STEM) strand and Junior High School (2017 – 2020) in the Special Program in Foreign Language (SPFL — Spanish Language) section under the Department of Education – Cebu City Division, graduating With High Honors in both Senior High School (97.3% General Average) and Junior High School (96.5% General Average).',
     highlights: [
-      'Graduated With High Honors with a 97.3% General Average.',
+      'Graduated With High Honors in Senior High School with a 97.3% General Average (STEM Strand).',
+      'Graduated With High Honors in Junior High School with a 96.5% General Average (SPFL — Spanish Language, 2017 – 2020).',
       '2nd Place — Life Science Category Research Presentation (STEM Research).',
-      'Consistent Honor Student throughout High School (2017 – 2023).',
+      'Consistent Honor Student throughout Junior and Senior High School (2017 – 2023).',
     ],
     logo: '/dvrmnhs-logo.png',
     logoWebp: '/dvrmnhs-logo.webp',

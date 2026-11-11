@@ -86,8 +86,13 @@ test('Education entries exclude mock placeholder records and contain verified DV
   assert.ok(dvrmnhs.location.includes('Cebu City, PH'));
   assert.ok(dvrmnhs.location.includes('DepEd - Cebu City'));
   assert.equal(dvrmnhs.track, 'STEM (Science, Technology, Engineering, and Mathematics)');
+  assert.ok(dvrmnhs.specialProgram?.includes('SPFL'));
+  assert.ok(dvrmnhs.specialProgram?.includes('Special Program in Foreign Language'));
+  assert.ok(dvrmnhs.specialProgram?.includes('Spanish Language'));
+  assert.ok(dvrmnhs.specialProgram?.includes('2017 – 2020'));
   assert.equal(dvrmnhs.honors, 'With High Honors');
   assert.equal(dvrmnhs.gpa, '97.3% General Average');
+  assert.ok(dvrmnhs.jhsGpa?.includes('96.5% General Average'));
   assert.equal(dvrmnhs.logo, '/dvrmnhs-logo.png');
   assert.equal(dvrmnhs.logoWebp, '/dvrmnhs-logo.webp');
   assert.equal(dvrmnhs.logoAlt, 'Don Vicente Rama Memorial National High School Official Seal');
@@ -95,7 +100,11 @@ test('Education entries exclude mock placeholder records and contain verified DV
   const combinedHighlights = dvrmnhs.highlights.join(' | ');
   assert.ok(combinedHighlights.includes('With High Honors'));
   assert.ok(combinedHighlights.includes('97.3% General Average'));
+  assert.ok(combinedHighlights.includes('96.5% General Average'));
   assert.ok(combinedHighlights.includes('Life Science Category Research Presentation'));
+  assert.ok(combinedHighlights.includes('SPFL'));
+  assert.ok(combinedHighlights.includes('Spanish Language'));
+  assert.ok(combinedHighlights.includes('2017 – 2020'));
   assert.ok(combinedHighlights.includes('Consistent Honor Student'));
 
   const pngPath = resolve(process.cwd(), 'public', 'dvrmnhs-logo.png');

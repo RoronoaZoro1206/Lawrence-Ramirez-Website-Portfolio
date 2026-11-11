@@ -114,7 +114,12 @@ try {
       assert.ok(eduText.includes('Don Vicente Rama Memorial National High School'));
       assert.ok(eduText.includes('2017 – 2023'));
       assert.ok(eduText.includes('STEM'));
+      assert.ok(eduText.includes('SPFL'));
+      assert.ok(eduText.includes('Special Program in Foreign Language'));
+      assert.ok(eduText.includes('Spanish Language'));
+      assert.ok(eduText.includes('2017 – 2020'));
       assert.ok(eduText.includes('97.3'));
+      assert.ok(eduText.includes('96.5'));
       assert.ok(eduText.includes('High Honors'));
       assert.ok(eduText.includes('Life Science Category Research Presentation'));
       assert.ok(eduText.includes('Consistent Honor Student'));
