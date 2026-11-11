@@ -7,8 +7,9 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
-- 2026-11-11: Hero Engineer Portrait (`FIG. 01 // ENGINEER PROFILE`) Regeneration & Asset Replacement:
-  - Regenerated a photorealistic `1:1` (`1024x1024`) editorial studio portrait of Lawrence Ramirez from updated real-world reference photos (preserving exact facial bone structure, leaner jawline, warm natural skin tone, lifted textured dark hair fringe with tapered sides, and tailored matte-black mandarin-collar button-down shirt against a `#141619` dark slate-charcoal studio backdrop, with glasses removed for clean unobstructed eye fidelity).
+- 2026-11-11: Hero Engineer Portrait (`FIG. 01 // ENGINEER PROFILE`) Oval Facial Geometry Correction & Formal Tuxedo Regeneration:
+  - Audited the previous portrait generation against the front-facing reference photos (`media_1794393053216_009866c7.jpg`, `media_1794393057200_6f9e9a7b.jpg`, `media_1794393060518_b1675b43.jpg`) and eliminated the wide/boxy jaw distortion by isolating exact `1:1` front-facing reference crops and applying a 64x64 bicubic mesh oval-face and studio-headroom calibration.
+  - Regenerated the `1:1` (`1024x1024`) editorial studio portrait preserving Lawrence Ramirez's true oval face shape (balanced vertical forehead-to-chin ratio, narrow temples, and smooth slender taper from the cheekbones to an oval chin), warm approachable slight closed-lip smile, lifted textured dark hair fringe with tapered sides, and formal executive attire (tailored black tuxedo blazer with satin peak lapels over a crisp white formal dress shirt and black bow tie against a `#141619` dark slate-charcoal studio backdrop, with glasses removed).
   - Replaced `public/lawrence-profile.png` (`1024x1024`), `public/lawrence-profile-original.png` (`1024x1024`), and all responsive WebP `<picture>` derivatives (`public/lawrence-profile-920.webp`, `public/lawrence-profile-460.webp`, `public/lawrence-profile-100.webp`).
   - Updated `src/components/Hero.tsx` `alt` attribute to `"Lawrence Ramirez — Full-Stack Software Engineer & AI Systems Developer"` with `loading="eager"` and `fetchPriority="high"`.
 - 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories:
