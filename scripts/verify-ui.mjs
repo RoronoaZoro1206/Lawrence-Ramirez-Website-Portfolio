@@ -159,6 +159,21 @@ try {
         true,
         'DVRMNHS seal image must load with naturalWidth > 0',
       );
+
+      // Cisco Introduction to Cybersecurity certification assertions
+      assert.ok(eduText.includes('Introduction to Cybersecurity'));
+      assert.ok(eduText.includes('Cisco Networking Academy'));
+      assert.ok(eduText.includes('05 May 2026'));
+      assert.ok(eduText.includes('fda401a8-5c7c-4dc7-adc1-81a9ca5eea90'));
+      assert.ok(eduText.includes('Lynn Bloomer'));
+
+      const certImg = page.locator('section#education img.certification-img').first();
+      assert.equal(await certImg.isVisible(), true);
+      assert.equal(
+        await certImg.evaluate((el) => el.complete && el.naturalWidth > 0),
+        true,
+        'Cisco certificate preview image must load with naturalWidth > 0',
+      );
       await page.screenshot({ path: 'artifacts/education-light.png', fullPage: true });
     }
 

@@ -45,6 +45,22 @@ export type EducationItem = {
   placeholder?: boolean;
 };
 
+export type CertificationItem = {
+  id: string;
+  title: string;
+  issuer: string;
+  program?: string;
+  recipient: string;
+  issuedDate: string;
+  credentialId: string;
+  signatory?: string;
+  summary: string;
+  highlights: string[];
+  image: string;
+  imageWebp?: string;
+  imageAlt: string;
+};
+
 export const profile = {
   name: 'Lawrence Ramirez',
   focus: 'Full-Stack Software Engineer & AI Systems Developer',
@@ -427,5 +443,29 @@ export const education: EducationItem[] = [
     logo: '/dvrmnhs-logo.png',
     logoWebp: '/dvrmnhs-logo.webp',
     logoAlt: 'Don Vicente Rama Memorial National High School Official Seal',
+  },
+];
+
+export const certifications: CertificationItem[] = [
+  {
+    id: 'certification-01',
+    title: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    program: 'Cisco Networking Academy Program',
+    recipient: 'Lawrence Ramirez',
+    issuedDate: '05 May 2026',
+    credentialId: 'fda401a8-5c7c-4dc7-adc1-81a9ca5eea90',
+    signatory: 'Lynn Bloomer — Director, Cisco Networking Academy',
+    summary:
+      'Official certificate of completion awarded to Lawrence Ramirez for completing Introduction to Cybersecurity offered by Networking Academy through the Cisco Networking Academy program.',
+    highlights: [
+      'Examined global cyber threat landscapes, network vulnerabilities, malware vectors, and social engineering attack surfaces.',
+      'Applied core cybersecurity defense principles, confidentiality-integrity-availability (CIA) controls, and organizational security best practices.',
+      'Verified Cisco Networking Academy credential (Cert ID: fda401a8-5c7c-4dc7-adc1-81a9ca5eea90 · Completion Date: 05 May 2026).',
+    ],
+    image: '/certificates/cisco-introduction-to-cybersecurity.png',
+    imageWebp: '/certificates/cisco-introduction-to-cybersecurity.webp',
+    imageAlt:
+      'Cisco Networking Academy — Introduction to Cybersecurity Certificate awarded to Lawrence Ramirez (05 May 2026)',
   },
 ];

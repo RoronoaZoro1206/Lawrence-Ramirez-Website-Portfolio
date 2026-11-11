@@ -3,6 +3,7 @@ import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import {
+  certifications,
   type EducationItem,
   education,
   experiences,
@@ -153,6 +154,39 @@ test('Education entries exclude mock placeholder records and contain verified CT
     highlights: ['Academic coursework'],
   };
   assert.equal(entryWithoutLogo.logo, undefined);
+});
+
+test('Certifications entries contain verified Cisco Networking Academy Introduction to Cybersecurity credential and certificate assets', () => {
+  assert.ok(certifications.length >= 1);
+
+  const cisco = certifications.find((c) => c.title === 'Introduction to Cybersecurity');
+  assert.ok(cisco, 'Cisco Introduction to Cybersecurity certification must exist');
+  assert.equal(cisco.issuer, 'Cisco Networking Academy');
+  assert.equal(cisco.recipient, 'Lawrence Ramirez');
+  assert.equal(cisco.issuedDate, '05 May 2026');
+  assert.equal(cisco.credentialId, 'fda401a8-5c7c-4dc7-adc1-81a9ca5eea90');
+  assert.ok(cisco.signatory?.includes('Lynn Bloomer'));
+  assert.equal(cisco.image, '/certificates/cisco-introduction-to-cybersecurity.png');
+  assert.equal(cisco.imageWebp, '/certificates/cisco-introduction-to-cybersecurity.webp');
+  assert.ok(cisco.imageAlt.includes('Introduction to Cybersecurity'));
+  assert.ok(cisco.highlights.length >= 3);
+
+  const certPngPath = resolve(
+    process.cwd(),
+    'public',
+    'certificates',
+    'cisco-introduction-to-cybersecurity.png',
+  );
+  const certWebpPath = resolve(
+    process.cwd(),
+    'public',
+    'certificates',
+    'cisco-introduction-to-cybersecurity.webp',
+  );
+  assert.equal(existsSync(certPngPath), true, 'Certificate PNG must exist');
+  assert.equal(existsSync(certWebpPath), true, 'Certificate WebP must exist');
+  assert.ok(statSync(certPngPath).size > 10000);
+  assert.ok(statSync(certWebpPath).size > 5000);
 });
 
 // =============================================================================
