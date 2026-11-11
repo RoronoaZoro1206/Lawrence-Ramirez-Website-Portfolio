@@ -1,8 +1,12 @@
-import { education } from '../data/portfolio';
+import { education, type EducationItem } from '../data/portfolio';
 import { Icon } from './Icon';
 import { SectionHeading } from './SectionHeading';
 
-export function Education() {
+type EducationProps = {
+  items?: EducationItem[];
+};
+
+export function Education({ items = education }: EducationProps) {
   return (
     <section
       id="education"
@@ -12,60 +16,116 @@ export function Education() {
       <SectionHeading
         id="education-heading"
         number="04"
-        label="EDUCATION & CREDENTIALS"
-        title="Academic foundation & continuing study."
-        description="Computing education, systems engineering coursework, and continuous technical specialization in web accessibility and application security."
+        label="EDUCATION & ACADEMIC RECORD"
+        title="Academic foundation & honors."
+        description="Secondary STEM education, academic distinction, and scientific research achievement."
       />
 
-      <div className="education-grid">
-        {education.map((item, index) => (
-          <div className="education-card" key={item.id}>
-            <div className="education-card-top">
-              <div className="education-meta-bar">
-                <span className="education-index-code">EDU-0{index + 1}</span>
-                <span className="project-meta-sep" aria-hidden="true">
-                  /
-                </span>
-                <span className="education-period">{item.period}</span>
-              </div>
-              {item.placeholder && (
-                <span
-                  className="placeholder-badge"
-                  title="Structured placeholder entry — exact institution and degree details will be updated"
-                >
-                  Details coming soon
-                </span>
-              )}
-            </div>
+      <div className={`education-grid${items.length === 1 ? ' education-grid--single' : ''}`}>
+        {items.map((item, index) => {
+          const logoSrc = item.logo?.trim();
+          const logoWebp = item.logoWebp?.trim();
+          const logoAlt = item.logoAlt?.trim() || `${item.institution} Official Seal`;
 
-            <h2 className="education-degree">{item.degree}</h2>
+          return (
+            <article className="education-card" key={item.id}>
+              <div className="education-card-top">
+                <div className="education-meta-bar">
+                  <span className="education-index-code">EDU-0{index + 1}</span>
+                  <span className="project-meta-sep" aria-hidden="true">
+                    /
+                  </span>
+                  <span className="education-period">{item.period}</span>
+                </div>
 
-            <p className="education-institution">
-              <Icon name="graduation-cap" size={15} />
-              <span>{item.institution}</span>
-              <span className="project-meta-sep" aria-hidden="true">
-                ·
-              </span>
-              <span>{item.location}</span>
-            </p>
-
-            <p className="education-summary">{item.summary}</p>
-
-            <div className="education-highlights">
-              <span className="highlights-label">ACADEMIC &amp; TECHNICAL FOCUS</span>
-              <ul className="highlights-list">
-                {item.highlights.map((highlight, idx) => (
-                  <li key={idx}>
-                    <span className="highlight-marker" aria-hidden="true">
-                      —
+                <div className="education-badges">
+                  {item.honors && (
+                    <span className="education-badge education-badge--honors">{item.honors}</span>
+                  )}
+                  {item.gpa && (
+                    <span className="education-badge education-badge--gpa">{item.gpa}</span>
+                  )}
+                  {item.placeholder && (
+                    <span
+                      className="placeholder-badge"
+                      title="Structured placeholder entry — exact institution and degree details will be updated"
+                    >
+                      Details coming soon
                     </span>
-                    <span>{highlight}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
+                  )}
+                </div>
+              </div>
+
+              <div className="education-identity">
+                {logoSrc && (
+                  <div className="education-logo-frame">
+                    <picture>
+                      {logoWebp && <source srcSet={logoWebp} type="image/webp" />}
+                      <img
+                        src={logoSrc}
+                        alt={logoAlt}
+                        width={72}
+                        height={72}
+                        loading="lazy"
+                        decoding="async"
+                        className="education-logo-img"
+                      />
+                    </picture>
+                  </div>
+                )}
+
+                <div className="education-title-group">
+                  <h2 className="education-degree">{item.institution}</h2>
+                  <p className="education-institution">
+                    <Icon name="graduation-cap" size={15} />
+                    <span>{item.degree}</span>
+                    <span className="project-meta-sep" aria-hidden="true">
+                      ·
+                    </span>
+                    <span>{item.location}</span>
+                  </p>
+                </div>
+              </div>
+
+              {(item.track || item.honors || item.gpa) && (
+                <dl className="education-specs">
+                  {item.track && (
+                    <div className="education-spec-cell">
+                      <dt>TRACK / STRAND</dt>
+                      <dd>{item.track}</dd>
+                    </div>
+                  )}
+                  {(item.honors || item.gpa) && (
+                    <div className="education-spec-cell">
+                      <dt>DISTINCTION &amp; AVERAGE</dt>
+                      <dd>
+                        {[item.honors ? `Graduated ${item.honors}` : null, item.gpa ?? null]
+                          .filter(Boolean)
+                          .join(' — ')}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+
+              <p className="education-summary">{item.summary}</p>
+
+              <div className="education-highlights">
+                <span className="highlights-label">KEY ACHIEVEMENTS &amp; HIGHLIGHTS</span>
+                <ul className="highlights-list">
+                  {item.highlights.map((highlight, idx) => (
+                    <li key={idx}>
+                      <span className="highlight-marker" aria-hidden="true">
+                        —
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

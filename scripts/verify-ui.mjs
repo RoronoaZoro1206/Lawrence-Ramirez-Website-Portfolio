@@ -104,6 +104,33 @@ try {
       assert.equal(await page.getByRole('article').count(), 5);
     }
 
+    if (sectionId === 'education') {
+      assert.equal(
+        await page.locator('section#education .placeholder-badge').count(),
+        0,
+        'Education tab must not contain mock placeholder badges',
+      );
+      const eduText = await page.locator('section#education').innerText();
+      assert.ok(eduText.includes('Don Vicente Rama Memorial National High School'));
+      assert.ok(eduText.includes('2017 – 2023'));
+      assert.ok(eduText.includes('STEM'));
+      assert.ok(eduText.includes('97.3'));
+      assert.ok(eduText.includes('High Honors'));
+      assert.ok(eduText.includes('Life Science Category Research Presentation'));
+      assert.ok(eduText.includes('Consistent Honor Student'));
+
+      const sealImg = page.locator('section#education img.education-logo-img');
+      assert.equal(await sealImg.count(), 1);
+      assert.equal(await sealImg.isVisible(), true);
+      assert.equal(
+        await sealImg.getAttribute('alt'),
+        'Don Vicente Rama Memorial National High School Official Seal',
+      );
+      const imgLoaded = await sealImg.evaluate((el) => el.complete && el.naturalWidth > 0);
+      assert.equal(imgLoaded, true, 'DVRMNHS seal image must load with naturalWidth > 0');
+      await page.screenshot({ path: 'artifacts/education-light.png', fullPage: true });
+    }
+
     const tabAxe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
       .analyze();
@@ -160,6 +187,15 @@ try {
     document.documentElement.getAttribute('data-theme'),
   );
   assert.notEqual(toggledTheme, initialTheme);
+  await page.screenshot({ path: 'artifacts/education-dark.png', fullPage: true });
+  const darkEduAxe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
+    .analyze();
+  report.accessibility.push({
+    width: 1440,
+    tab: 'education-dark',
+    violations: darkEduAxe.violations,
+  });
   await page.getByRole('navigation').getByRole('link', { name: 'Skills', exact: true }).click();
   assert.equal(await page.locator('section#skills').count(), 1);
   assert.equal(

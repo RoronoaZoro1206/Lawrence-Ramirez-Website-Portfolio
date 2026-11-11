@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
+import { existsSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import test from 'node:test';
-import { education, experiences, profile, projects, skillGroups } from '../src/data/portfolio.ts';
+import {
+  type EducationItem,
+  education,
+  experiences,
+  profile,
+  projects,
+  skillGroups,
+} from '../src/data/portfolio.ts';
 import {
   buildSafeMailtoUrl,
   EMAIL_MAX_LENGTH,
@@ -32,7 +41,7 @@ test('sections data: Home, Portfolio, Experience, Skills, Education, and Contact
   assert.equal(projects.length, 5);
   assert.ok(experiences.length >= 2);
   assert.equal(skillGroups.length, 5);
-  assert.ok(education.length >= 2);
+  assert.ok(education.length >= 1);
   assert.equal(profile.email, 'lawrenceramirez626@gmail.com');
   assert.ok(profile.socialLinks.length >= 6);
 });
@@ -55,7 +64,9 @@ test('Experience entries have required structure and honest placeholder flags', 
   }
 });
 
-test('Education entries have required structure and honest placeholder flags', () => {
+test('Education entries exclude mock placeholder records and contain verified DVRMNHS data and seal asset', () => {
+  assert.equal(education.length, 1, 'Mock education entries should be removed');
+
   for (const edu of education) {
     assert.ok(edu.id.startsWith('education-'));
     assert.ok(edu.degree.length > 0);
@@ -63,9 +74,48 @@ test('Education entries have required structure and honest placeholder flags', (
     assert.ok(edu.period.length > 0);
     assert.ok(edu.location.length > 0);
     assert.ok(edu.summary.length > 0);
-    assert.ok(edu.highlights.length > 0);
-    assert.equal(edu.placeholder, true, 'Placeholder education entries must set placeholder: true');
+    assert.ok(edu.highlights.length >= 3);
+    assert.notEqual(edu.placeholder, true, 'Mock placeholder education entries must be removed');
   }
+
+  const dvrmnhs = education.find(
+    (e) => e.institution === 'Don Vicente Rama Memorial National High School',
+  );
+  assert.ok(dvrmnhs, 'Don Vicente Rama Memorial National High School entry must exist');
+  assert.equal(dvrmnhs.period, '2017 – 2023');
+  assert.ok(dvrmnhs.location.includes('Cebu City, PH'));
+  assert.ok(dvrmnhs.location.includes('DepEd - Cebu City'));
+  assert.equal(dvrmnhs.track, 'STEM (Science, Technology, Engineering, and Mathematics)');
+  assert.equal(dvrmnhs.honors, 'With High Honors');
+  assert.equal(dvrmnhs.gpa, '97.3% General Average');
+  assert.equal(dvrmnhs.logo, '/dvrmnhs-logo.png');
+  assert.equal(dvrmnhs.logoWebp, '/dvrmnhs-logo.webp');
+  assert.equal(dvrmnhs.logoAlt, 'Don Vicente Rama Memorial National High School Official Seal');
+
+  const combinedHighlights = dvrmnhs.highlights.join(' | ');
+  assert.ok(combinedHighlights.includes('With High Honors'));
+  assert.ok(combinedHighlights.includes('97.3% General Average'));
+  assert.ok(combinedHighlights.includes('Life Science Category Research Presentation'));
+  assert.ok(combinedHighlights.includes('Consistent Honor Student'));
+
+  const pngPath = resolve(process.cwd(), 'public', 'dvrmnhs-logo.png');
+  const webpPath = resolve(process.cwd(), 'public', 'dvrmnhs-logo.webp');
+  assert.equal(existsSync(pngPath), true, 'public/dvrmnhs-logo.png must exist');
+  assert.equal(existsSync(webpPath), true, 'public/dvrmnhs-logo.webp must exist');
+  assert.ok(statSync(pngPath).size > 1000);
+  assert.ok(statSync(webpPath).size > 1000);
+
+  // Verify EducationItem contract supports entries without a logo cleanly
+  const entryWithoutLogo: EducationItem = {
+    id: 'education-no-logo',
+    degree: 'B.S. in Information Technology',
+    institution: 'University Example',
+    period: '2023 – Present',
+    location: 'Cebu City, PH',
+    summary: 'Undergraduate degree program.',
+    highlights: ['Academic coursework'],
+  };
+  assert.equal(entryWithoutLogo.logo, undefined);
 });
 
 // =============================================================================

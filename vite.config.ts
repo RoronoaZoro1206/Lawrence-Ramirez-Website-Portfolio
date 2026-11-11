@@ -10,9 +10,7 @@ const root = dirname(fileURLToPath(import.meta.url));
 // mirrored into `public/images/` so Vite serves them at `/images/...`.
 // (The shell is unavailable in some environments, so this runs at build/dev time.)
 function syncProjectImages() {
-  const pairs: Array<[string, string]> = [
-    ['images/NCIP.png', 'public/images/NCIP.png'],
-  ];
+  const pairs: Array<[string, string]> = [['images/NCIP.png', 'public/images/NCIP.png']];
   for (const [src, dest] of pairs) {
     const srcPath = resolve(root, src);
     const destPath = resolve(root, dest);

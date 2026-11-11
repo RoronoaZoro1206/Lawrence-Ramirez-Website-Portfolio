@@ -28,11 +28,17 @@ export type ExperienceItem = {
 export type EducationItem = {
   id: string;
   degree: string;
+  track?: string;
   institution: string;
   period: string;
   location: string;
+  honors?: string;
+  gpa?: string;
   summary: string;
   highlights: string[];
+  logo?: string;
+  logoWebp?: string;
+  logoAlt?: string;
   placeholder?: boolean;
 };
 
@@ -375,30 +381,22 @@ export const education: EducationItem[] = [
   {
     id: 'education-01',
     degree:
-      'Bachelor of Science in Computing / Information Technology (Program details coming soon)',
-    institution: 'University / Institution in Cebu, Philippines (Details coming soon)',
-    period: 'Timeline coming soon',
-    location: 'Cebu, Philippines',
+      'Senior & Junior High School — STEM (Science, Technology, Engineering, and Mathematics)',
+    track: 'STEM (Science, Technology, Engineering, and Mathematics)',
+    institution: 'Don Vicente Rama Memorial National High School',
+    period: '2017 – 2023',
+    location: 'Cebu City, PH (DepEd - Cebu City)',
+    honors: 'With High Honors',
+    gpa: '97.3% General Average',
     summary:
-      'Academic foundation in software engineering, relational database systems, algorithms, computer vision, and full-stack web development.',
+      'Completed Junior and Senior High School in the Science, Technology, Engineering, and Mathematics (STEM) strand under the Department of Education – Cebu City Division, graduating With High Honors with a 97.3% General Average.',
     highlights: [
-      'Applied coursework in full-stack software architecture, database management systems (PostgreSQL, MySQL, SQLite), and object-oriented programming.',
-      'Capstone and systems engineering focus on machine learning inference, hardware-software integration, and accessible user interface design.',
+      'Graduated With High Honors with a 97.3% General Average.',
+      '2nd Place — Life Science Category Research Presentation (STEM Research).',
+      'Consistent Honor Student throughout High School (2017 – 2023).',
     ],
-    placeholder: true,
-  },
-  {
-    id: 'education-02',
-    degree: 'Technical Certifications & Continuing Engineering Study',
-    institution: 'Professional & Self-Directed Engineering Specializations',
-    period: 'Ongoing',
-    location: 'Cebu, Philippines',
-    summary:
-      'Continuous specialization in modern web accessibility standards, application security hardening, and edge AI deployment.',
-    highlights: [
-      'WCAG 2.1 AA accessibility verification with Playwright and Axe-Core automated auditing.',
-      'OWASP Top 10 web application security hardening, cryptographic authentication, and strict type-safe API design.',
-    ],
-    placeholder: true,
+    logo: '/dvrmnhs-logo.png',
+    logoWebp: '/dvrmnhs-logo.webp',
+    logoAlt: 'Don Vicente Rama Memorial National High School Official Seal',
   },
 ];

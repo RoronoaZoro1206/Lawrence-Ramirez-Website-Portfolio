@@ -114,4 +114,3 @@ export function resolveTabFromLocation(loc?: {
 export function getTabHref(tab: TabId): `#${TabId}` {
   return `#${tab}`;
 }
-

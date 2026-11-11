@@ -270,4 +270,3 @@ export async function submitContactForm(
       'Your email client has been opened with a pre-filled draft. Press send in your mail app to complete delivery.',
   };
 }
-

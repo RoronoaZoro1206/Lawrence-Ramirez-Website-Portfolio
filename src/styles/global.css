@@ -1638,6 +1638,10 @@ h2,
   align-items: stretch;
 }
 
+.education-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .education-card {
   display: flex;
   flex-direction: column;
@@ -1655,13 +1659,14 @@ h2,
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .education-meta-bar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
@@ -1671,8 +1676,80 @@ h2,
   color: var(--color-muted);
 }
 
+.education-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.education-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+.education-badge--honors {
+  border-color: var(--color-accent);
+  background: var(--color-accent-wash);
+  color: var(--color-text);
+}
+
+.education-badge--honors .icon {
+  color: var(--color-accent);
+}
+
+.education-badge--gpa {
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+}
+
+.education-identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.education-logo-frame {
+  width: 76px;
+  height: 76px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
+}
+
+.education-logo-img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+}
+
+.education-title-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .education-degree {
-  font-size: clamp(18px, 1.8vw, 21px);
+  font-size: clamp(18px, 1.8vw, 22px);
   line-height: 1.3;
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -1694,8 +1771,43 @@ h2,
   color: var(--color-accent);
 }
 
+.education-specs {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.education-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+}
+
+.education-spec-cell dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.education-spec-cell dd {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 .education-summary {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 15px;
   line-height: 1.6;
   color: var(--color-muted);
@@ -2309,6 +2421,22 @@ h2,
   .contact-directory,
   .contact-form-card {
     padding: 20px;
+  }
+
+  .education-identity {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .education-logo-frame {
+    width: 64px;
+    height: 64px;
+    padding: 5px;
+  }
+
+  .education-specs {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .contact-spec-row {
