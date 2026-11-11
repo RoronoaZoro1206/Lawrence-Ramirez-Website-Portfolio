@@ -216,10 +216,6 @@ export const skillGroups = [
     ],
   },
   {
-    label: 'Databases',
-    items: ['PostgreSQL'],
-  },
-  {
     label: 'Methodologies & Concepts',
     items: [
       'Computer Vision',
@@ -235,5 +231,9 @@ export const skillGroups = [
       'Design Systems',
       'Tri-Tool AI Knowledge System',
     ],
+  },
+  {
+    label: 'Databases',
+    items: ['PostgreSQL', 'Firebase'],
   },
 ];
