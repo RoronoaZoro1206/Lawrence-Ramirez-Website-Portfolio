@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-12) - TAB-BASED SEPARATE PAGE ARCHITECTURE & CONTACT FORM VERIFIED
+CURRENT RESUME HERE (2026-11-12) - COMMIT 7160ac0 HERO PORTRAIT ASSETS RESTORED & TAB-BASED PAGES VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,6 +7,8 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
+- 2026-11-12: Restored Hero Portrait Assets (`FIG. 01 // ENGINEER PROFILE`) from Commit `7160ac0b69a255978e56a99987ab51a2cf20e078`:
+  - Restored `public/lawrence-profile.png` (`1024x1024`, `1,165,991` bytes), `public/lawrence-profile-original.png` (`1024x1024`, `1,165,991` bytes), `public/lawrence-profile-920.webp` (`920x920`, `55,102` bytes / `53.81 KiB`), `public/lawrence-profile-460.webp` (`460x460`, `14,298` bytes), and `public/lawrence-profile-100.webp` (`100x100`, `1,766` bytes) byte-for-byte from commit `7160ac0b69a255978e56a99987ab51a2cf20e078`.
 - 2026-11-12: Refactored Portfolio Website from Single-Page Scroll to Separate Tab-Based Pages (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`):
   - Created `src/lib/router.ts` (`TabId`, `TAB_IDS`, `TAB_ITEMS`, `isValidTabId`, `normalizeTabToken`, `resolveTabFromLocation`, `getTabHref`) to resolve and sanitize active tab state from URL hashes (`#home`, `#portfolio`, `#experience`, `#skills`, `#education`, `#contacts` + legacy aliases `#hero`, `#work`, `#about`, `#contact`), query strings (`?tab=...`), and pathnames (`/portfolio`, etc.), defaulting to `home` at `/`.
   - Refactored `src/App.tsx` to render only the currently selected tab's page component inside `<main id="main" tabIndex={-1} className="page-main">`, synchronizing transitions with the browser History API (`pushState`, `popstate`, `hashchange`) and resetting scroll position to `(0, 0)` on every tab switch.
