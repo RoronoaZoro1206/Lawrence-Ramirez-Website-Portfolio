@@ -38,12 +38,13 @@ export function About({
   onSkillClick?: (skill: string) => void;
 } = {}) {
   return (
-    <section id="about" className="about-section section container" aria-labelledby="about-title">
+    <section id="skills" className="about-section section container" aria-labelledby="skills-title">
+      <span id="about" className="section-anchor" aria-hidden="true" />
       <div className="about-copy">
         <p className="eyebrow">
-          <span className="section-number">02</span> / ENGINEERING PROFILE &amp; ARCHITECTURE
+          <span className="section-number">03</span> / SKILLS &amp; ARCHITECTURE
         </p>
-        <h2 id="about-title">
+        <h2 id="skills-title">
           Disciplined engineering.
           <br />
           <span className="muted-heading">Built for real-world reliability.</span>

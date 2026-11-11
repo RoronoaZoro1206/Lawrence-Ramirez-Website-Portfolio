@@ -13,6 +13,29 @@ export type Project = {
   sourceUrl?: string;
 };
 
+export type ExperienceItem = {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+  placeholder?: boolean;
+};
+
+export type EducationItem = {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  placeholder?: boolean;
+};
+
 export const profile = {
   name: 'Lawrence Ramirez',
   focus: 'Full-Stack Software Engineer & AI Systems Developer',
@@ -294,5 +317,88 @@ export const skillGroups = [
       'Data Visualization',
       'Design Systems',
     ],
+  },
+];
+
+export const experiences: ExperienceItem[] = [
+  {
+    id: 'experience-01',
+    role: 'Full-Stack Software Engineer & AI Systems Developer',
+    organization: 'Independent Software Engineering & Applied Research',
+    period: 'Timeline coming soon',
+    location: 'Cebu, Philippines',
+    summary:
+      'Architecting and delivering full-stack web platforms, edge computer vision pipelines, and hardware-integrated enterprise systems across agricultural quality control, biometric attendance, and civic administration.',
+    highlights: [
+      'Engineered BananaVision dual-stage YOLO26/PyTorch computer vision and Arduino DHT22 telemetry pipeline with FastAPI, PostgreSQL, and React 19.',
+      'Developed enterprise C# ASP.NET Core (.NET 8/9) biometric fingerprint verification and campus asset lifecycle tracking platforms with SignalR and Npgsql.',
+      'Delivered OWASP-hardened PHP 8 civic administration and regional scholarship registries with Leaflet.js GIS mapping and WCAG 2.1 AA accessibility.',
+    ],
+    technologies: [
+      'TypeScript',
+      'Python',
+      'C#',
+      'PHP',
+      'React 19',
+      'FastAPI',
+      'ASP.NET Core',
+      'PostgreSQL',
+    ],
+    placeholder: true,
+  },
+  {
+    id: 'experience-02',
+    role: 'Systems & Web Application Developer',
+    organization: 'Academic & Institutional Software Projects',
+    period: 'Timeline coming soon',
+    location: 'Cebu, Philippines',
+    summary:
+      'Designed relational database schemas, role-based access control workflows, and responsive operator interfaces for student government and regional public-sector operations.',
+    highlights: [
+      'Implemented PostgreSQL stored procedures, triggers, and multi-tier RBAC views for campus equipment borrowing and penalty computation.',
+      'Integrated native ZKTeco biometric scanner SDKs and automated spreadsheet/label reporting pipelines (EPPlus, PhpSpreadsheet, GDI/CUPS).',
+    ],
+    technologies: [
+      'C#',
+      'JavaScript',
+      'SQL',
+      'Entity Framework Core',
+      'Bootstrap 5',
+      'SignalR',
+      'ZKTeco SDK',
+    ],
+    placeholder: true,
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    id: 'education-01',
+    degree:
+      'Bachelor of Science in Computing / Information Technology (Program details coming soon)',
+    institution: 'University / Institution in Cebu, Philippines (Details coming soon)',
+    period: 'Timeline coming soon',
+    location: 'Cebu, Philippines',
+    summary:
+      'Academic foundation in software engineering, relational database systems, algorithms, computer vision, and full-stack web development.',
+    highlights: [
+      'Applied coursework in full-stack software architecture, database management systems (PostgreSQL, MySQL, SQLite), and object-oriented programming.',
+      'Capstone and systems engineering focus on machine learning inference, hardware-software integration, and accessible user interface design.',
+    ],
+    placeholder: true,
+  },
+  {
+    id: 'education-02',
+    degree: 'Technical Certifications & Continuing Engineering Study',
+    institution: 'Professional & Self-Directed Engineering Specializations',
+    period: 'Ongoing',
+    location: 'Cebu, Philippines',
+    summary:
+      'Continuous specialization in modern web accessibility standards, application security hardening, and edge AI deployment.',
+    highlights: [
+      'WCAG 2.1 AA accessibility verification with Playwright and Axe-Core automated auditing.',
+      'OWASP Top 10 web application security hardening, cryptographic authentication, and strict type-safe API design.',
+    ],
+    placeholder: true,
   },
 ];

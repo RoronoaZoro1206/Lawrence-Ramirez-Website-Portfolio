@@ -6,6 +6,7 @@ import {
   Briefcase,
   Check,
   CheckCircle2,
+  CircleAlert,
   Code2,
   Copy,
   Cpu,
@@ -14,11 +15,15 @@ import {
   Eye,
   Fingerprint,
   FolderGit2,
+  GraduationCap,
   Landmark,
   Layers,
+  LoaderCircle,
+  Mail,
   MapPin,
   Menu,
   Moon,
+  Send,
   ShieldCheck,
   Sparkles,
   SunMedium,
@@ -49,6 +54,11 @@ export type IconName =
   | 'landmark'
   | 'fingerprint'
   | 'briefcase'
+  | 'graduation-cap'
+  | 'send'
+  | 'alert-circle'
+  | 'loader'
+  | 'mail'
   | 'shield'
   | 'sparkles'
   | 'search'
@@ -152,6 +162,16 @@ export function Icon({
       return <Fingerprint {...commonProps} />;
     case 'briefcase':
       return <Briefcase {...commonProps} />;
+    case 'graduation-cap':
+      return <GraduationCap {...commonProps} />;
+    case 'send':
+      return <Send {...commonProps} />;
+    case 'alert-circle':
+      return <CircleAlert {...commonProps} />;
+    case 'loader':
+      return <LoaderCircle {...commonProps} />;
+    case 'mail':
+      return <Mail {...commonProps} />;
     case 'shield':
       return <ShieldCheck {...commonProps} />;
     case 'sparkles':
@@ -175,6 +195,7 @@ export {
   Briefcase,
   Check,
   CheckCircle2,
+  CircleAlert,
   Code2,
   Copy,
   Cpu,
@@ -183,11 +204,15 @@ export {
   Eye,
   Fingerprint,
   FolderGit2,
+  GraduationCap,
   Landmark,
   Layers,
+  LoaderCircle,
+  Mail,
   MapPin,
   Moon,
   Search,
+  Send,
   ShieldCheck,
   Sparkles,
   SunMedium,

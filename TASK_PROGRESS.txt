@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-11) - HERO PORTRAIT ANATOMICAL NECK & FORMAL TUXEDO CORRECTION VERIFIED
+CURRENT RESUME HERE (2026-11-12) - SIX STRUCTURED WEBSITE SECTIONS & VALIDATED CONTACT FORM VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,38 +7,34 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
-- 2026-11-11: Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Anatomical Neck & Formal Tuxedo Collar Correction:
-  - Corrected the anatomical neck length and eliminated the right-side neck bulge ("love-handle" outward curve above the right collar tip) in the formal tuxedo portrait while preserving 100% of the approved oval facial likeness, hairstyle, natural skin tone, and directional studio lighting.
-  - Raised and tailored the crisp white formal dress shirt collar and black silk bow tie (`45px` vertical compaction and `0.934` collar-to-jaw horizontal alignment) so the left and right collar tips meet the jawline symmetrically at `(390, 582)` and `(644, 582)` (`18px` above the chin bottom `y = 600`) with zero lateral neck bulging or collar gaping.
-  - Replaced `public/lawrence-profile.png` (`1024x1024`), `public/lawrence-profile-original.png` (`1024x1024`), and all responsive WebP `<picture>` derivatives (`public/lawrence-profile-920.webp`, `public/lawrence-profile-460.webp`, `public/lawrence-profile-100.webp`).
-- 2026-11-11: Hero Engineer Portrait (`FIG. 01 // ENGINEER PROFILE`) Regeneration & Asset Replacement:
-  - Regenerated a photorealistic `1:1` (`1024x1024`) editorial studio portrait of Lawrence Ramirez from updated real-world reference photos (preserving exact facial bone structure, leaner oval jawline, warm natural skin tone, lifted textured dark hair fringe with tapered sides, and tailored formal black tuxedo jacket with satin-trimmed peak lapels, crisp white dress shirt, and black silk bow tie against a `#141619` dark slate-charcoal studio backdrop, with glasses removed for clean unobstructed eye fidelity).
-  - Replaced `public/lawrence-profile.png` (`1024x1024`), `public/lawrence-profile-original.png` (`1024x1024`), and all responsive WebP `<picture>` derivatives (`public/lawrence-profile-920.webp`, `public/lawrence-profile-460.webp`, `public/lawrence-profile-100.webp`).
-- 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories:
-  - Audited manifest files (`package.json`, `requirements.txt`, `pyproject.toml`, `composer.json`, `.csproj`, `.ino`), database schemas (`.sql`, `.pgsql`, `.sqlite`, Alembic migrations), and source code across all 6 repositories.
-  - Removed unverified or filler items: `Firebase` (0 matches across all 5 project repositories), `TimescaleDB` (not used in `BananaVision` PostgreSQL 17 schema), `Tri-Tool AI Knowledge System` (internal AI assistant workflow jargon), `Hardware Integration` (redundant), `Inventory Tracking` (generic use-case filler), `Government Informatics` / `Civic Tech` (redundant with project category headers).
-  - Added omitted verified technologies and methodologies across `src/data/portfolio.ts`, `src/lib/pillars.ts`, `src/components/About.tsx`, `src/components/ProjectCard.tsx`, `src/components/TechMarquee.tsx`, and `index.html`:
-    - Languages: `C++ (Arduino)` (`BananaVision/arduino/dht22_sensor/dht22_sensor.ino`).
-    - Frameworks & Web Libraries: `Tailwind CSS`, `Bootstrap 5`, `Radix UI`, `SQLAlchemy`, `Npgsql`, `Pydantic`, `Alembic`, `BCrypt.Net`.
-    - AI, Vision, Hardware & Tooling: `PyTorch`, `OpenCV`, `PySerial`, `Leaflet.js`, `Recharts`, `Pytest`.
-    - Databases & Storage Engines: `SQLite` (`Cebu-City-Government-Replica-Website/includes/db.php` WAL fallback & `BananaVision` test isolation), `MySQL` (`Cebu-City-Government-Replica-Website/includes/db.php` `pdo_mysql`).
-    - Methodologies & Architecture: `Repository & Service Pattern`, `Stored Procedures & Triggers`, `Real-Time WebSockets`, `Geospatial Mapping (GIS)`, `OAuth 2.0 & Session Security`.
-  - Clearly differentiated **"Stack & Methodologies"** (`About.tsx` left-column architectural disciplines ledger + `ProjectCard.tsx` per-project stack & methodologies tags) from **"The toolkit"** (`About.tsx` right-column 5-group specification matrix).
-  - Added unit tests in `tests/portfolio.test.ts` verifying the exclusion of unverified/filler items and confirming that every item in "The toolkit" matches at least one featured project filter in `#work`.
+- 2026-11-12: Implemented Structured Website Sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Validated Contact Me Form:
+  - Organized `<main id="main">` in `src/App.tsx` and primary navigation in `src/components/Header.tsx` across 6 semantically marked-up sections with `aria-labelledby` bindings and backward-compatible anchor targets:
+    1. **Home (`#home`, legacy `#hero`)** — `src/components/Hero.tsx` (`00 / SOFTWARE ENGINEERING PORTFOLIO`).
+    2. **Portfolio (`#portfolio`, legacy `#work`)** — `src/components/Work.tsx` (`01 / PORTFOLIO // SELECTED WORK`).
+    3. **Experience (`#experience`)** — `src/components/Experience.tsx` (`02 / PROFESSIONAL EXPERIENCE`) rendering `experiences` from `src/data/portfolio.ts` with honest `Details coming soon` badges (`placeholder: true`) and interactive technology tags.
+    4. **Skills (`#skills`, legacy `#about`)** — `src/components/About.tsx` (`03 / SKILLS & ARCHITECTURE`) housing the Stack & Methodologies architectural ledger and 5-group "The toolkit" specification matrix.
+    5. **Education (`#education`)** — `src/components/Education.tsx` (`04 / EDUCATION & CREDENTIALS`) rendering `education` from `src/data/portfolio.ts` with honest `Details coming soon` badges (`placeholder: true`) and academic focus highlights.
+    6. **Contacts (`#contacts`, legacy `#contact`)** — `src/components/Contact.tsx` (`05 / CONTACTS & DISPATCH`) combining the direct electronic mail card, verified repository directory, and an interactive, accessible **Contact Me** form (`Full Name`, `Email Address`, optional `Subject`, `Message` with character counter).
+  - Created `src/lib/contact.ts` with pure validation (`validateContactForm`), CRLF/control-character sanitization (`sanitizeContactInput`), safe endpoint resolution (`resolveContactEndpoint` for `VITE_CONTACT_ENDPOINT`), injection-safe `mailto:` fallback (`buildSafeMailtoUrl`), and async submission handler (`submitContactForm`).
+  - Added 13 unit & integration tests in `tests/sections-and-contact.test.ts` and updated `scripts/verify-ui.mjs` to verify all 6 section landmarks, navigation links, and Contact Form validation in headless Chrome.
+- 2026-11-11: Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Studio Lighting Restoration & Tonal Harmonization.
+- 2026-11-11: Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Anatomical Neck & Formal Tuxedo Collar Correction.
+- 2026-11-11: Hero Engineer Portrait (`FIG. 01 // ENGINEER PROFILE`) Regeneration & Asset Replacement.
+- 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories.
 - 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
-LATEST VERIFIED (2026-11-11)
-- npm test: PASS (91/91 tests in tests/links.test.ts and tests/portfolio.test.ts).
+LATEST VERIFIED (2026-11-12)
+- npm test: PASS (104/104 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 29.72 kB CSS + 416.51 kB JS + images).
-- npm run format:check: PASS on all modified files (pre-existing vite.config.ts warning noted).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, anchor navigation, reduced motion, 0 Axe WCAG 2.1 AA violations).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 36.31 kB CSS + 435.58 kB JS + images).
+- npm run format:check: PASS on all modified/created files (pre-existing CRLF warnings on user-reverted `src/components/BackToTop.tsx` and `vite.config.ts` preserved).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, 6-section anchor navigation, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations).
 
 CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Await user review of the refined "Stack & Methodologies" and "The toolkit" inventory and explicit authorization before staging, committing, or deploying to Vercel.
+- Await user review of the 6 structured sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Contact Form, or real employment/degree details to replace the `placeholder: true` entries in `src/data/portfolio.ts`, before staging, committing, or deploying.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)

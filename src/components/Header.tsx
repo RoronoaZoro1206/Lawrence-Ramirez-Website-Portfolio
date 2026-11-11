@@ -3,32 +3,49 @@ import { profile } from '../data/portfolio';
 import { useTheme } from '../lib/theme';
 import { Icon } from './Icon';
 
+type SectionId = 'home' | 'portfolio' | 'experience' | 'skills' | 'education' | 'contacts';
+
+const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
+  { id: 'experience', label: 'Experience', href: '#experience' },
+  { id: 'skills', label: 'Skills', href: '#skills' },
+  { id: 'education', label: 'Education', href: '#education' },
+  { id: 'contacts', label: 'Contacts', href: '#contacts' },
+];
+
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<'home' | 'work' | 'about' | 'contact'>('home');
+  const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const contactEl = document.getElementById('contact');
-      const aboutEl = document.getElementById('about');
-      const workEl = document.getElementById('work');
+      const contactsEl = document.getElementById('contacts');
+      const educationEl = document.getElementById('education');
+      const skillsEl = document.getElementById('skills');
+      const experienceEl = document.getElementById('experience');
+      const portfolioEl = document.getElementById('portfolio');
 
       const windowHeight = window.innerHeight;
       const fullHeight = document.documentElement.scrollHeight;
 
       if (scrollY + windowHeight >= fullHeight - 120) {
-        setActiveSection('contact');
+        setActiveSection('contacts');
         return;
       }
 
-      if (contactEl && scrollY >= contactEl.offsetTop - 260) {
-        setActiveSection('contact');
-      } else if (aboutEl && scrollY >= aboutEl.offsetTop - 260) {
-        setActiveSection('about');
-      } else if (workEl && scrollY >= workEl.offsetTop - 260) {
-        setActiveSection('work');
+      if (contactsEl && scrollY >= contactsEl.offsetTop - 260) {
+        setActiveSection('contacts');
+      } else if (educationEl && scrollY >= educationEl.offsetTop - 260) {
+        setActiveSection('education');
+      } else if (skillsEl && scrollY >= skillsEl.offsetTop - 260) {
+        setActiveSection('skills');
+      } else if (experienceEl && scrollY >= experienceEl.offsetTop - 260) {
+        setActiveSection('experience');
+      } else if (portfolioEl && scrollY >= portfolioEl.offsetTop - 260) {
+        setActiveSection('portfolio');
       } else {
         setActiveSection('home');
       }
@@ -77,27 +94,22 @@ export function Header() {
           aria-label="Main navigation"
           className={mobileMenuOpen ? 'is-open' : ''}
         >
-          <a
-            href="#work"
-            className={activeSection === 'work' ? 'is-active' : ''}
-            onClick={handleNavClick}
-          >
-            Work
-          </a>
-          <a
-            href="#about"
-            className={activeSection === 'about' ? 'is-active' : ''}
-            onClick={handleNavClick}
-          >
-            About
-          </a>
-          <a
-            className={`nav-contact ${activeSection === 'contact' ? 'is-active' : ''}`}
-            href="#contact"
-            onClick={handleNavClick}
-          >
-            Let’s talk <Icon name="arrow-up-right" size={14} />
-          </a>
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            const isContacts = item.id === 'contacts';
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                className={`${isContacts ? 'nav-contact ' : ''}${isActive ? 'is-active' : ''}`.trim()}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={handleNavClick}
+              >
+                {item.label}
+                {isContacts && <Icon name="arrow-up-right" size={14} />}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="header-nav-group">

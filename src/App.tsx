@@ -4,7 +4,9 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Work } from './components/Work';
+import { Experience } from './components/Experience';
 import { About } from './components/About';
+import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
@@ -15,14 +17,14 @@ export default function App() {
 
   const handleSelectSkill = (skill: string) => {
     setSearchQuery(skill);
-    const workEl = document.getElementById('work');
-    if (workEl) {
-      workEl.scrollIntoView({ behavior: 'smooth' });
+    const portfolioEl = document.getElementById('portfolio') ?? document.getElementById('work');
+    if (portfolioEl) {
+      portfolioEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <div id="home">
+    <div id="top">
       <ScrollProgress />
       <a className="skip-link" href="#main">
         Skip to content
@@ -31,7 +33,9 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
+        <Experience onSkillClick={handleSelectSkill} />
         <About onSkillClick={handleSelectSkill} />
+        <Education />
         <Contact />
       </main>
       <Footer />

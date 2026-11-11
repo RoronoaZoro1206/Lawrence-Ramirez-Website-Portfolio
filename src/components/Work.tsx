@@ -99,10 +99,16 @@ export function Work({
   const activePillarInfo = searchQuery ? getPillar(searchQuery) : null;
 
   return (
-    <section id="work" className="work-section section container" aria-label="Selected work">
+    <section
+      id="portfolio"
+      className="work-section section container"
+      aria-labelledby="portfolio-heading"
+    >
+      <span id="work" className="section-anchor" aria-hidden="true" />
       <SectionHeading
+        id="portfolio-heading"
         number="01"
-        label="SELECTED WORK"
+        label="PORTFOLIO // SELECTED WORK"
         title="Engineered systems & case studies."
         description="Production software repositories spanning edge computer vision, biometric hardware integration, and public-sector web infrastructure."
       />

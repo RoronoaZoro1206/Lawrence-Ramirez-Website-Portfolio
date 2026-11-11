@@ -30,6 +30,20 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   assert.equal(await page.getByRole('article').count(), 5);
+  for (const sectionId of [
+    '#home',
+    '#portfolio',
+    '#experience',
+    '#skills',
+    '#education',
+    '#contacts',
+  ]) {
+    assert.equal(
+      await page.locator(`section${sectionId}`).count(),
+      1,
+      `Missing section${sectionId}`,
+    );
+  }
   assert.equal(await page.locator('a[href="#"], a[href^="javascript:"]').count(), 0);
   if ((await page.locator('a[href^="mailto:"]').count()) > 0) {
     const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute('href');
@@ -65,14 +79,21 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
   for (const [label, hash] of [
-    ['Work', '#work'],
-    ['About', '#about'],
-    ['Let’s talk', '#contact'],
+    ['Home', '#home'],
+    ['Portfolio', '#portfolio'],
+    ['Experience', '#experience'],
+    ['Skills', '#skills'],
+    ['Education', '#education'],
+    ['Contacts', '#contacts'],
   ]) {
     await page.getByRole('navigation').getByRole('link', { name: label, exact: true }).click();
     assert.equal(new URL(page.url()).hash, hash);
     report.navigation.push({ label, hash });
   }
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  assert.equal(await page.locator('#contact-name-error').isVisible(), true);
+  assert.equal(await page.locator('#contact-email-error').isVisible(), true);
+  assert.equal(await page.locator('#contact-message-error').isVisible(), true);
   await page.getByRole('link', { name: 'Back to top', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#home');
   await page.emulateMedia({ reducedMotion: 'reduce' });

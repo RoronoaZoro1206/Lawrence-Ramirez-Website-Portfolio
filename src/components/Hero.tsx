@@ -52,7 +52,8 @@ export function Hero() {
   const githubUrl = safeWebUrl(profile.socialLinks[0]?.url);
 
   return (
-    <section id="hero" className="hero container" aria-labelledby="hero-heading">
+    <section id="home" className="hero container" aria-labelledby="hero-heading">
+      <span id="hero" className="section-anchor" aria-hidden="true" />
       <div className="hero-copy">
         <p className="eyebrow">
           <span className="section-number">00</span> / SOFTWARE ENGINEERING PORTFOLIO
@@ -82,11 +83,11 @@ export function Hero() {
         </dl>
 
         <div className="hero-actions">
-          <a className="button button-primary" href="#work">
+          <a className="button button-primary" href="#portfolio">
             <span>Explore selected work</span>
             <Icon name="arrow-down" size={15} />
           </a>
-          <a className="button button-secondary" href="#contact">
+          <a className="button button-secondary" href="#contacts">
             <span>Get in touch</span>
             <Icon name="arrow-up-right" size={15} />
           </a>
@@ -113,7 +114,7 @@ export function Hero() {
           SYSTEMS ARCHIVE • {projects.length} ENGINEERED REPOSITORIES • EDGE AI, BIOMETRICS &amp;
           CIVIC TECH
         </span>
-        <a href="#work">
+        <a href="#portfolio">
           INDEX 01–0{projects.length} <Icon name="arrow-down" size={14} />
         </a>
       </div>

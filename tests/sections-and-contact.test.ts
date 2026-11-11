@@ -1,0 +1,307 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { education, experiences, profile, projects, skillGroups } from '../src/data/portfolio.ts';
+import {
+  buildSafeMailtoUrl,
+  EMAIL_MAX_LENGTH,
+  MESSAGE_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+  resolveContactEndpoint,
+  sanitizeContactInput,
+  SUBJECT_MAX_LENGTH,
+  submitContactForm,
+  validateContactForm,
+} from '../src/lib/contact.ts';
+
+// =============================================================================
+// SECTION DATA CONTRACTS (Home, Portfolio, Experience, Skills, Education, Contacts)
+// =============================================================================
+
+test('sections data: Home, Portfolio, Experience, Skills, Education, and Contacts data are populated', () => {
+  assert.ok(profile.name.length > 0);
+  assert.ok(profile.focus.length > 0);
+  assert.ok(profile.introduction.length > 0);
+  assert.equal(projects.length, 5);
+  assert.ok(experiences.length >= 2);
+  assert.equal(skillGroups.length, 5);
+  assert.ok(education.length >= 2);
+  assert.equal(profile.email, 'lawrenceramirez626@gmail.com');
+  assert.ok(profile.socialLinks.length >= 6);
+});
+
+test('Experience entries have required structure and honest placeholder flags', () => {
+  for (const exp of experiences) {
+    assert.ok(exp.id.startsWith('experience-'));
+    assert.ok(exp.role.length > 0);
+    assert.ok(exp.organization.length > 0);
+    assert.ok(exp.period.length > 0);
+    assert.ok(exp.location.length > 0);
+    assert.ok(exp.summary.length > 0);
+    assert.ok(exp.highlights.length > 0);
+    assert.ok(exp.technologies.length > 0);
+    assert.equal(
+      exp.placeholder,
+      true,
+      'Placeholder experience entries must set placeholder: true',
+    );
+  }
+});
+
+test('Education entries have required structure and honest placeholder flags', () => {
+  for (const edu of education) {
+    assert.ok(edu.id.startsWith('education-'));
+    assert.ok(edu.degree.length > 0);
+    assert.ok(edu.institution.length > 0);
+    assert.ok(edu.period.length > 0);
+    assert.ok(edu.location.length > 0);
+    assert.ok(edu.summary.length > 0);
+    assert.ok(edu.highlights.length > 0);
+    assert.equal(edu.placeholder, true, 'Placeholder education entries must set placeholder: true');
+  }
+});
+
+// =============================================================================
+// CONTACT FORM SANITIZATION & VALIDATION
+// =============================================================================
+
+test('sanitizeContactInput strips CRLF from single-line fields and normalizes message newlines', () => {
+  const result = sanitizeContactInput({
+    name: '  Jane\r\nDoe  ',
+    email: ' jane@example.com ',
+    subject: 'Hello\nWorld\tTest',
+    message: 'Line 1\r\nLine 2\u0000\u0007',
+  });
+
+  assert.equal(result.name, 'Jane Doe');
+  assert.equal(result.email, 'jane@example.com');
+  assert.equal(result.subject, 'Hello World Test');
+  assert.equal(result.message, 'Line 1\nLine 2');
+});
+
+test('validateContactForm rejects empty required fields', () => {
+  const result = validateContactForm({
+    name: '   ',
+    email: '',
+    subject: '',
+    message: '   ',
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.name);
+  assert.ok(result.errors.email);
+  assert.equal(result.errors.subject, undefined);
+  assert.ok(result.errors.message);
+});
+
+test('validateContactForm enforces length boundaries and email format', () => {
+  const shortResult = validateContactForm({
+    name: 'A',
+    email: 'not-an-email',
+    subject: 'x'.repeat(SUBJECT_MAX_LENGTH + 1),
+    message: 'Too short',
+  });
+
+  assert.equal(shortResult.valid, false);
+  assert.ok(shortResult.errors.name?.includes('at least'));
+  assert.ok(shortResult.errors.email?.includes('valid email'));
+  assert.ok(shortResult.errors.subject?.includes(`${SUBJECT_MAX_LENGTH}`));
+  assert.ok(shortResult.errors.message?.includes('at least'));
+
+  const longResult = validateContactForm({
+    name: 'N'.repeat(NAME_MAX_LENGTH + 1),
+    email: `${'a'.repeat(EMAIL_MAX_LENGTH)}@example.com`,
+    subject: 'Valid subject',
+    message: 'M'.repeat(MESSAGE_MAX_LENGTH + 1),
+  });
+
+  assert.equal(longResult.valid, false);
+  assert.ok(longResult.errors.name);
+  assert.ok(longResult.errors.email);
+  assert.equal(longResult.errors.subject, undefined);
+  assert.ok(longResult.errors.message);
+});
+
+test('validateContactForm rejects header-injection CRLF characters in name, email, and subject', () => {
+  const result = validateContactForm({
+    name: 'Attacker\r\nBcc: victim@example.com',
+    email: 'attacker@example.com\nCc: victim@example.com',
+    subject: 'Hello\r\nSubject: Injected',
+    message: 'This is a valid message body with enough characters.',
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.name);
+  assert.ok(result.errors.email);
+  assert.ok(result.errors.subject);
+  assert.equal(result.errors.message, undefined);
+});
+
+test('validateContactForm accepts valid input with or without optional subject', () => {
+  const withoutSubject = validateContactForm({
+    name: 'Lawrence Visitor',
+    email: 'visitor@example.com',
+    subject: '',
+    message: 'Hello Lawrence, I would love to discuss a full-stack role.',
+  });
+  assert.equal(withoutSubject.valid, true);
+  assert.deepEqual(withoutSubject.errors, {});
+
+  const withSubject = validateContactForm({
+    name: 'Lawrence Visitor',
+    email: 'visitor@example.com',
+    subject: 'Software Engineering Inquiry',
+    message: 'Hello Lawrence, I would love to discuss a full-stack role.',
+  });
+  assert.equal(withSubject.valid, true);
+  assert.deepEqual(withSubject.errors, {});
+});
+
+// =============================================================================
+// ENDPOINT & MAILTO SECURITY BOUNDARIES
+// =============================================================================
+
+test('resolveContactEndpoint allows safe relative paths and strict HTTPS URLs only', () => {
+  assert.equal(resolveContactEndpoint('/api/contact'), '/api/contact');
+  assert.equal(
+    resolveContactEndpoint('https://api.example.com/v1/contact'),
+    'https://api.example.com/v1/contact',
+  );
+  assert.equal(resolveContactEndpoint(''), undefined);
+  assert.equal(resolveContactEndpoint('//evil.example.com/contact'), undefined);
+  assert.equal(resolveContactEndpoint('/api/../secret'), undefined);
+  assert.equal(resolveContactEndpoint('http://api.example.com/contact'), undefined);
+  assert.equal(resolveContactEndpoint('javascript:alert(1)'), undefined);
+  assert.equal(resolveContactEndpoint('https://user:pass@example.com/contact'), undefined);
+});
+
+test('buildSafeMailtoUrl encodes subject and body and rejects invalid recipient', () => {
+  const url = buildSafeMailtoUrl('lawrenceramirez626@gmail.com', {
+    name: 'Jane Doe',
+    email: 'jane@example.com',
+    subject: '',
+    message: 'Interested in collaborating on a computer vision system.',
+  });
+
+  assert.ok(url?.startsWith('mailto:lawrenceramirez626@gmail.com?subject='));
+  assert.ok(url?.includes(encodeURIComponent('Portfolio Inquiry from Jane Doe')));
+  assert.ok(url?.includes(encodeURIComponent('Email: jane@example.com')));
+
+  const invalidRecipient = buildSafeMailtoUrl('invalid-email?bcc=evil@example.com', {
+    name: 'Jane Doe',
+    email: 'jane@example.com',
+    subject: 'Hi',
+    message: 'Interested in collaborating on a computer vision system.',
+  });
+  assert.equal(invalidRecipient, undefined);
+});
+
+// =============================================================================
+// ASYNC SUBMISSION FLOWS
+// =============================================================================
+
+test('submitContactForm returns validation_error on invalid payload without calling fetch or mailto', async () => {
+  let called = false;
+  const result = await submitContactForm(
+    { name: '', email: 'bad', subject: '', message: 'short' },
+    {
+      endpoint: 'https://api.example.com/contact',
+      fetchImpl: async () => {
+        called = true;
+        return new Response('{}', { status: 200 });
+      },
+      onMailtoFallback: () => {
+        called = true;
+      },
+    },
+  );
+
+  assert.equal(result.ok, false);
+  assert.equal(result.status, 'validation_error');
+  assert.equal(called, false);
+});
+
+test('submitContactForm POSTs JSON to configured HTTPS endpoint and handles success and failure', async () => {
+  let capturedBody = '';
+  const successResult = await submitContactForm(
+    {
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      subject: 'Analytical Engine Architecture',
+      message: 'We would like to discuss your distributed systems and edge AI portfolio.',
+    },
+    {
+      endpoint: 'https://api.example.com/contact',
+      fetchImpl: async (_input, init) => {
+        capturedBody = String(init?.body ?? '');
+        return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      },
+    },
+  );
+
+  assert.equal(successResult.ok, true);
+  if (successResult.ok) {
+    assert.equal(successResult.mode, 'endpoint');
+  }
+  const parsed = JSON.parse(capturedBody);
+  assert.equal(parsed.name, 'Ada Lovelace');
+  assert.equal(parsed.email, 'ada@example.com');
+  assert.equal(parsed.subject, 'Analytical Engine Architecture');
+
+  const serverErrorResult = await submitContactForm(
+    {
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      subject: 'Analytical Engine Architecture',
+      message: 'We would like to discuss your distributed systems and edge AI portfolio.',
+    },
+    {
+      endpoint: 'https://api.example.com/contact',
+      fetchImpl: async () => new Response('Server Error', { status: 503 }),
+    },
+  );
+  assert.equal(serverErrorResult.ok, false);
+  assert.equal(serverErrorResult.status, 'error');
+
+  const networkErrorResult = await submitContactForm(
+    {
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      subject: 'Analytical Engine Architecture',
+      message: 'We would like to discuss your distributed systems and edge AI portfolio.',
+    },
+    {
+      endpoint: 'https://api.example.com/contact',
+      fetchImpl: async () => {
+        throw new Error('Network unreachable');
+      },
+    },
+  );
+  assert.equal(networkErrorResult.ok, false);
+  assert.equal(networkErrorResult.status, 'error');
+});
+
+test('submitContactForm falls back to safe mailto draft when no endpoint is configured', async () => {
+  let dispatchedMailto = '';
+  const result = await submitContactForm(
+    {
+      name: 'Grace Hopper',
+      email: 'grace@example.com',
+      subject: '',
+      message: 'Reaching out regarding full-stack engineering opportunities in Cebu.',
+    },
+    {
+      endpoint: '',
+      recipientEmail: 'lawrenceramirez626@gmail.com',
+      onMailtoFallback: (url) => {
+        dispatchedMailto = url;
+      },
+    },
+  );
+
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.mode, 'mailto');
+    assert.ok(result.mailtoUrl?.startsWith('mailto:lawrenceramirez626@gmail.com?'));
+  }
+  assert.ok(dispatchedMailto.startsWith('mailto:lawrenceramirez626@gmail.com?'));
+});
