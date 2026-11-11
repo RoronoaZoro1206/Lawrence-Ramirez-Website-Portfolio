@@ -20,36 +20,27 @@ const report = {
   widths: [],
   accessibility: [],
   navigation: [],
+  isolatedTabsVerified: false,
+  ctaNavigationVerified: false,
+  historyNavigationVerified: false,
+  themePersistenceVerified: false,
   reducedMotion: false,
   zoomReflow: false,
 };
 await mkdir('artifacts', { recursive: true });
 try {
+  // 1. Default root load -> Home tab isolated
   const response = await page.goto(baseURL);
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { level: 1 }).waitFor();
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
-  assert.equal(await page.getByRole('article').count(), 5);
-  for (const sectionId of [
-    '#home',
-    '#portfolio',
-    '#experience',
-    '#skills',
-    '#education',
-    '#contacts',
-  ]) {
-    assert.equal(
-      await page.locator(`section${sectionId}`).count(),
-      1,
-      `Missing section${sectionId}`,
-    );
-  }
+  assert.equal(await page.locator('main > section').count(), 1);
+  assert.equal(await page.locator('section#home').count(), 1);
+  assert.equal(await page.locator('section#portfolio').count(), 0);
+  assert.equal(await page.locator('section#education').count(), 0);
   assert.equal(await page.locator('a[href="#"], a[href^="javascript:"]').count(), 0);
-  if ((await page.locator('a[href^="mailto:"]').count()) > 0) {
-    const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute('href');
-    assert.match(mailto, /^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/);
-  }
 
+  // 2. Responsive widths & Axe accessibility across Home and tabs
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     const geometry = await page.evaluate(() => ({
@@ -63,14 +54,26 @@ try {
     report.widths.push({ width, ...geometry });
     if ([375, 1440].includes(width)) {
       await page.screenshot({ path: `artifacts/portfolio-${width}.png`, fullPage: true });
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(300);
       const accessibility = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
         .analyze();
-      report.accessibility.push({ width, violations: accessibility.violations });
+      report.accessibility.push({ width, tab: 'home', violations: accessibility.violations });
     }
   }
 
+  // 3. Mobile menu closes upon tab selection at 375px
+  await page.setViewportSize({ width: 375, height: 1000 });
+  const menuBtn = page.locator('.mobile-menu-toggle');
+  await menuBtn.click();
+  assert.equal(await menuBtn.getAttribute('aria-expanded'), 'true');
+  await page.getByRole('navigation').getByRole('link', { name: 'Education', exact: true }).click();
+  assert.equal(await menuBtn.getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.locator('section#education').count(), 1);
+  assert.equal(await page.locator('section#home').count(), 0);
+
+  // 4. Desktop keyboard skip link & isolated tab-page navigation
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(baseURL);
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.bringToFront();
@@ -78,24 +81,94 @@ try {
   assert.equal(await page.locator(':focus').innerText(), 'Skip to content');
   await page.keyboard.press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
-  for (const [label, hash] of [
-    ['Home', '#home'],
-    ['Portfolio', '#portfolio'],
-    ['Experience', '#experience'],
-    ['Skills', '#skills'],
-    ['Education', '#education'],
-    ['Contacts', '#contacts'],
+
+  for (const [label, hash, sectionId] of [
+    ['Portfolio', '#portfolio', 'portfolio'],
+    ['Experience', '#experience', 'experience'],
+    ['Skills', '#skills', 'skills'],
+    ['Education', '#education', 'education'],
+    ['Contacts', '#contacts', 'contacts'],
+    ['Home', '#home', 'home'],
   ]) {
-    await page.getByRole('navigation').getByRole('link', { name: label, exact: true }).click();
+    const navLink = page.getByRole('navigation').getByRole('link', { name: label, exact: true });
+    await navLink.click();
     assert.equal(new URL(page.url()).hash, hash);
+    assert.equal(await navLink.getAttribute('aria-current'), 'page');
+    assert.equal(await page.locator('main > section').count(), 1);
+    assert.equal(await page.locator(`section#${sectionId}`).count(), 1);
+    assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    assert.equal(scrollY, 0, `Expected scrollY=0 after switching to ${label}`);
+
+    if (sectionId === 'portfolio') {
+      assert.equal(await page.getByRole('article').count(), 5);
+    }
+
+    const tabAxe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
+      .analyze();
+    report.accessibility.push({ width: 1440, tab: sectionId, violations: tabAxe.violations });
     report.navigation.push({ label, hash });
+  }
+  report.isolatedTabsVerified = true;
+
+  // 5. Internal CTA navigation (Home -> Portfolio, Brand logo -> Home, Home -> Contacts)
+  await page.getByRole('link', { name: 'Explore selected work' }).click();
+  assert.equal(new URL(page.url()).hash, '#portfolio');
+  assert.equal(await page.locator('section#portfolio').count(), 1);
+  assert.equal(await page.locator('section#home').count(), 0);
+
+  await page.locator('.wordmark').click();
+  assert.equal(new URL(page.url()).hash, '#home');
+  assert.equal(await page.locator('section#home').count(), 1);
+
+  await page.getByRole('link', { name: 'Get in touch' }).click();
+  assert.equal(new URL(page.url()).hash, '#contacts');
+  assert.equal(await page.locator('section#contacts').count(), 1);
+  report.ctaNavigationVerified = true;
+
+  // 6. Contact Me form validation and mailto safety inside Contacts tab
+  if ((await page.locator('a[href^="mailto:"]').count()) > 0) {
+    const mailto = await page.locator('a[href^="mailto:"]').first().getAttribute('href');
+    assert.match(mailto, /^mailto:[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/);
   }
   await page.getByRole('button', { name: 'Send message', exact: true }).click();
   assert.equal(await page.locator('#contact-name-error').isVisible(), true);
   assert.equal(await page.locator('#contact-email-error').isVisible(), true);
   assert.equal(await page.locator('#contact-message-error').isVisible(), true);
-  await page.getByRole('link', { name: 'Back to top', exact: true }).click();
+
+  // 7. Browser Back / Forward navigation & direct URL hash load
+  await page.goBack();
   assert.equal(new URL(page.url()).hash, '#home');
+  assert.equal(await page.locator('section#home').count(), 1);
+  await page.goForward();
+  assert.equal(new URL(page.url()).hash, '#contacts');
+  assert.equal(await page.locator('section#contacts').count(), 1);
+
+  await page.goto(`${baseURL}/#education`);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  assert.equal(await page.locator('section#education').count(), 1);
+  assert.equal(await page.locator('section#home').count(), 0);
+  report.historyNavigationVerified = true;
+
+  // 8. Theme toggle persistence across tab switches
+  const initialTheme = await page.evaluate(() =>
+    document.documentElement.getAttribute('data-theme'),
+  );
+  await page.locator('.theme-toggle').click();
+  const toggledTheme = await page.evaluate(() =>
+    document.documentElement.getAttribute('data-theme'),
+  );
+  assert.notEqual(toggledTheme, initialTheme);
+  await page.getByRole('navigation').getByRole('link', { name: 'Skills', exact: true }).click();
+  assert.equal(await page.locator('section#skills').count(), 1);
+  assert.equal(
+    await page.evaluate(() => document.documentElement.getAttribute('data-theme')),
+    toggledTheme,
+  );
+  report.themePersistenceVerified = true;
+
+  // 9. Reduced motion & 200% CSS zoom reflow
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(
     await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
@@ -114,6 +187,7 @@ try {
   await page.evaluate(() => {
     document.documentElement.style.zoom = '';
   });
+
   assert.deepEqual(errors, []);
   await writeFile('artifacts/ui-verification.json', JSON.stringify(report, null, 2));
   const violations = report.accessibility.flatMap((result) => result.violations);
@@ -131,7 +205,7 @@ try {
     ),
   );
   console.log(
-    'PASS: 5 responsive widths, 200% CSS zoom, desktop/mobile accessibility, keyboard skip link, navigation, reduced motion, no browser errors.',
+    'PASS: 6 isolated tab pages, 5 responsive widths, 200% CSS zoom, desktop/mobile accessibility across all tabs, CTA & history navigation, theme persistence, Contact form validation, reduced motion, no browser errors.',
   );
 } finally {
   await writeFile('artifacts/ui-verification.json', JSON.stringify(report, null, 2));

@@ -17,7 +17,7 @@ export function SectionHeading({
         <p className="eyebrow">
           <span className="section-number">{number}</span> / {label}
         </p>
-        <h2 id={id}>{title}</h2>
+        <h1 id={id}>{title}</h1>
       </div>
       {description && <p className="section-description">{description}</p>}
     </div>

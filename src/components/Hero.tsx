@@ -1,5 +1,7 @@
+import type { MouseEvent } from 'react';
 import { profile, projects } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
+import type { TabId } from '../lib/router';
 import { Icon } from './Icon';
 
 function HeroPortrait() {
@@ -48,8 +50,19 @@ function HeroPortrait() {
   );
 }
 
-export function Hero() {
+export function Hero({
+  onNavigate,
+}: {
+  onNavigate?: (tab: TabId) => void;
+} = {}) {
   const githubUrl = safeWebUrl(profile.socialLinks[0]?.url);
+
+  const handleTabLinkClick = (e: MouseEvent<HTMLAnchorElement>, tab: TabId) => {
+    if (onNavigate && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onNavigate(tab);
+    }
+  };
 
   return (
     <section id="home" className="hero container" aria-labelledby="hero-heading">
@@ -83,11 +96,19 @@ export function Hero() {
         </dl>
 
         <div className="hero-actions">
-          <a className="button button-primary" href="#portfolio">
+          <a
+            className="button button-primary"
+            href="#portfolio"
+            onClick={(e) => handleTabLinkClick(e, 'portfolio')}
+          >
             <span>Explore selected work</span>
-            <Icon name="arrow-down" size={15} />
+            <Icon name="arrow-up-right" size={15} />
           </a>
-          <a className="button button-secondary" href="#contacts">
+          <a
+            className="button button-secondary"
+            href="#contacts"
+            onClick={(e) => handleTabLinkClick(e, 'contacts')}
+          >
             <span>Get in touch</span>
             <Icon name="arrow-up-right" size={15} />
           </a>
@@ -114,8 +135,8 @@ export function Hero() {
           SYSTEMS ARCHIVE • {projects.length} ENGINEERED REPOSITORIES • EDGE AI, BIOMETRICS &amp;
           CIVIC TECH
         </span>
-        <a href="#portfolio">
-          INDEX 01–0{projects.length} <Icon name="arrow-down" size={14} />
+        <a href="#portfolio" onClick={(e) => handleTabLinkClick(e, 'portfolio')}>
+          INDEX 01–0{projects.length} <Icon name="arrow-up-right" size={14} />
         </a>
       </div>
     </section>

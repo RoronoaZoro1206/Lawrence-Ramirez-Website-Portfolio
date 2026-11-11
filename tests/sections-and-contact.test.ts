@@ -12,6 +12,14 @@ import {
   submitContactForm,
   validateContactForm,
 } from '../src/lib/contact.ts';
+import {
+  getTabHref,
+  isValidTabId,
+  normalizeTabToken,
+  resolveTabFromLocation,
+  TAB_IDS,
+  TAB_ITEMS,
+} from '../src/lib/router.ts';
 
 // =============================================================================
 // SECTION DATA CONTRACTS (Home, Portfolio, Experience, Skills, Education, Contacts)
@@ -304,4 +312,74 @@ test('submitContactForm falls back to safe mailto draft when no endpoint is conf
     assert.ok(result.mailtoUrl?.startsWith('mailto:lawrenceramirez626@gmail.com?'));
   }
   assert.ok(dispatchedMailto.startsWith('mailto:lawrenceramirez626@gmail.com?'));
+});
+
+// =============================================================================
+// TAB-BASED PAGE ROUTER & URL/HISTORY RESOLUTION
+// =============================================================================
+
+test('TAB_ITEMS defines all six isolated tab pages in navigation order', () => {
+  assert.deepEqual(TAB_IDS, ['home', 'portfolio', 'experience', 'skills', 'education', 'contacts']);
+  assert.deepEqual(
+    TAB_ITEMS.map((item) => item.label),
+    ['Home', 'Portfolio', 'Experience', 'Skills', 'Education', 'Contacts'],
+  );
+  for (const item of TAB_ITEMS) {
+    assert.equal(isValidTabId(item.id), true);
+    assert.equal(getTabHref(item.id), `#${item.id}`);
+  }
+  assert.equal(isValidTabId('unknown'), false);
+});
+
+test('normalizeTabToken resolves canonical tab names, legacy aliases, and rejects unsafe inputs', () => {
+  assert.equal(normalizeTabToken('home'), 'home');
+  assert.equal(normalizeTabToken('#portfolio'), 'portfolio');
+  assert.equal(normalizeTabToken('/experience/'), 'experience');
+  assert.equal(normalizeTabToken('SKILLS'), 'skills');
+  assert.equal(normalizeTabToken('#education'), 'education');
+  assert.equal(normalizeTabToken('contacts'), 'contacts');
+
+  // Legacy anchor aliases
+  assert.equal(normalizeTabToken('#hero'), 'home');
+  assert.equal(normalizeTabToken('#work'), 'portfolio');
+  assert.equal(normalizeTabToken('#about'), 'skills');
+  assert.equal(normalizeTabToken('#contact'), 'contacts');
+
+  // Invalid or unsafe inputs
+  assert.equal(normalizeTabToken(''), undefined);
+  assert.equal(normalizeTabToken(null), undefined);
+  assert.equal(normalizeTabToken('javascript:alert(1)'), undefined);
+  assert.equal(normalizeTabToken('education\r\n'), undefined);
+  assert.equal(normalizeTabToken('nonexistent-tab'), undefined);
+});
+
+test('resolveTabFromLocation defaults to home and resolves hash, query, and pathname routes', () => {
+  assert.equal(resolveTabFromLocation({ pathname: '/', hash: '', search: '' }), 'home');
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/', hash: '#education', search: '' }),
+    'education',
+  );
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/', hash: '#portfolio', search: '' }),
+    'portfolio',
+  );
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/', hash: '#experience', search: '' }),
+    'experience',
+  );
+  assert.equal(resolveTabFromLocation({ pathname: '/', hash: '#skills', search: '' }), 'skills');
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/', hash: '#contacts', search: '' }),
+    'contacts',
+  );
+  assert.equal(resolveTabFromLocation({ pathname: '/', hash: '#work', search: '' }), 'portfolio');
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/', hash: '', search: '?tab=education' }),
+    'education',
+  );
+  assert.equal(resolveTabFromLocation({ pathname: '/contacts', hash: '', search: '' }), 'contacts');
+  assert.equal(
+    resolveTabFromLocation({ pathname: '/unknown', hash: '#invalid', search: '?tab=bad' }),
+    'home',
+  );
 });

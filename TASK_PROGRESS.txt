@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-12) - SIX STRUCTURED WEBSITE SECTIONS & VALIDATED CONTACT FORM VERIFIED
+CURRENT RESUME HERE (2026-11-12) - TAB-BASED SEPARATE PAGE ARCHITECTURE & CONTACT FORM VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,16 +7,14 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
-- 2026-11-12: Implemented Structured Website Sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Validated Contact Me Form:
-  - Organized `<main id="main">` in `src/App.tsx` and primary navigation in `src/components/Header.tsx` across 6 semantically marked-up sections with `aria-labelledby` bindings and backward-compatible anchor targets:
-    1. **Home (`#home`, legacy `#hero`)** — `src/components/Hero.tsx` (`00 / SOFTWARE ENGINEERING PORTFOLIO`).
-    2. **Portfolio (`#portfolio`, legacy `#work`)** — `src/components/Work.tsx` (`01 / PORTFOLIO // SELECTED WORK`).
-    3. **Experience (`#experience`)** — `src/components/Experience.tsx` (`02 / PROFESSIONAL EXPERIENCE`) rendering `experiences` from `src/data/portfolio.ts` with honest `Details coming soon` badges (`placeholder: true`) and interactive technology tags.
-    4. **Skills (`#skills`, legacy `#about`)** — `src/components/About.tsx` (`03 / SKILLS & ARCHITECTURE`) housing the Stack & Methodologies architectural ledger and 5-group "The toolkit" specification matrix.
-    5. **Education (`#education`)** — `src/components/Education.tsx` (`04 / EDUCATION & CREDENTIALS`) rendering `education` from `src/data/portfolio.ts` with honest `Details coming soon` badges (`placeholder: true`) and academic focus highlights.
-    6. **Contacts (`#contacts`, legacy `#contact`)** — `src/components/Contact.tsx` (`05 / CONTACTS & DISPATCH`) combining the direct electronic mail card, verified repository directory, and an interactive, accessible **Contact Me** form (`Full Name`, `Email Address`, optional `Subject`, `Message` with character counter).
-  - Created `src/lib/contact.ts` with pure validation (`validateContactForm`), CRLF/control-character sanitization (`sanitizeContactInput`), safe endpoint resolution (`resolveContactEndpoint` for `VITE_CONTACT_ENDPOINT`), injection-safe `mailto:` fallback (`buildSafeMailtoUrl`), and async submission handler (`submitContactForm`).
-  - Added 13 unit & integration tests in `tests/sections-and-contact.test.ts` and updated `scripts/verify-ui.mjs` to verify all 6 section landmarks, navigation links, and Contact Form validation in headless Chrome.
+- 2026-11-12: Refactored Portfolio Website from Single-Page Scroll to Separate Tab-Based Pages (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`):
+  - Created `src/lib/router.ts` (`TabId`, `TAB_IDS`, `TAB_ITEMS`, `isValidTabId`, `normalizeTabToken`, `resolveTabFromLocation`, `getTabHref`) to resolve and sanitize active tab state from URL hashes (`#home`, `#portfolio`, `#experience`, `#skills`, `#education`, `#contacts` + legacy aliases `#hero`, `#work`, `#about`, `#contact`), query strings (`?tab=...`), and pathnames (`/portfolio`, etc.), defaulting to `home` at `/`.
+  - Refactored `src/App.tsx` to render only the currently selected tab's page component inside `<main id="main" tabIndex={-1} className="page-main">`, synchronizing transitions with the browser History API (`pushState`, `popstate`, `hashchange`) and resetting scroll position to `(0, 0)` on every tab switch.
+  - Updated `src/components/Header.tsx` to remove the vertical scroll-spy listener, bind active tab styling (`aria-current="page"` and `.is-active` bold text with blue bottom underline bar) strictly to `activeTab`, navigate to `home` when clicking the `Lawrence Ramirez.` wordmark, and close the mobile menu upon tab selection.
+  - Updated internal CTAs in `src/components/Hero.tsx` (`Explore selected work` -> `portfolio`, `Get in touch` -> `contacts`, `INDEX 01–05` -> `portfolio`) and interactive technology tags in `src/components/Experience.tsx` and `src/components/About.tsx` to switch directly to the `portfolio` tab with the selected filter applied.
+  - Aligned per-page heading hierarchy (`<h1>` -> `<h2>` -> `<h3>`) across `src/components/SectionHeading.tsx`, `src/components/ProjectCard.tsx`, `src/components/Experience.tsx`, `src/components/About.tsx`, `src/components/Education.tsx`, `src/components/Contact.tsx`, and `src/styles/global.css` so each isolated tab page passes Axe WCAG 2.1 AA and `best-practice` (`page-has-heading-one`, `heading-order`) checks with 0 violations.
+  - Expanded `tests/sections-and-contact.test.ts` (107 total unit tests) and `scripts/verify-ui.mjs` to verify isolated tab rendering, navbar tab switching, CTA navigation, browser Back/Forward history, direct URL hash loading, mobile menu closing, theme toggle persistence across tab switches, and Contact Me form validation.
+- 2026-11-12: Implemented Structured Website Sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Validated Contact Me Form (`src/lib/contact.ts`, `src/components/Contact.tsx`, `src/components/Experience.tsx`, `src/components/Education.tsx`).
 - 2026-11-11: Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Studio Lighting Restoration & Tonal Harmonization.
 - 2026-11-11: Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Anatomical Neck & Formal Tuxedo Collar Correction.
 - 2026-11-11: Hero Engineer Portrait (`FIG. 01 // ENGINEER PROFILE`) Regeneration & Asset Replacement.
@@ -24,17 +22,17 @@ DONE
 - 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
 LATEST VERIFIED (2026-11-12)
-- npm test: PASS (104/104 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
+- npm test: PASS (107/107 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 36.31 kB CSS + 435.58 kB JS + images).
-- npm run format:check: PASS on all modified/created files (pre-existing CRLF warnings on user-reverted `src/components/BackToTop.tsx` and `vite.config.ts` preserved).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, 6-section anchor navigation, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 36.70 kB CSS + 436.75 kB JS + images).
+- npx prettier --check on all modified/created files: PASS (pre-existing CRLF warnings on user-reverted `src/components/BackToTop.tsx` and `vite.config.ts` preserved).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (6 isolated tab pages, 5 responsive widths 320px–1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, CTA & browser Back/Forward history navigation, mobile menu close on select, theme persistence across tabs, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations across all 6 tabs).
 
 CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Await user review of the 6 structured sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Contact Form, or real employment/degree details to replace the `placeholder: true` entries in `src/data/portfolio.ts`, before staging, committing, or deploying.
+- Await user review of the tab-based page navigation (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) and Contact Form, or real employment/degree details to replace the `placeholder: true` entries in `src/data/portfolio.ts`, before staging, committing, or deploying.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)

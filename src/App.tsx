@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from './components/Header';
@@ -11,32 +11,62 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { ScrollProgress } from './components/ScrollProgress';
+import { getTabHref, resolveTabFromLocation, type TabId } from './lib/router';
 
 export default function App() {
+  const [activeTab, setActiveTab] = useState<TabId>(() => resolveTabFromLocation());
   const [searchQuery, setSearchQuery] = useState('');
 
-  const handleSelectSkill = (skill: string) => {
-    setSearchQuery(skill);
-    const portfolioEl = document.getElementById('portfolio') ?? document.getElementById('work');
-    if (portfolioEl) {
-      portfolioEl.scrollIntoView({ behavior: 'smooth' });
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const nextTab = resolveTabFromLocation();
+      setActiveTab(nextTab);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
+  }, []);
+
+  const handleSelectTab = useCallback((nextTab: TabId) => {
+    const targetHash = getTabHref(nextTab);
+    if (typeof window !== 'undefined') {
+      if (window.location.hash !== targetHash) {
+        window.history.pushState({ tab: nextTab }, '', targetHash);
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
-  };
+    setActiveTab(nextTab);
+  }, []);
+
+  const handleSelectSkill = useCallback(
+    (skill: string) => {
+      setSearchQuery(skill);
+      handleSelectTab('portfolio');
+    },
+    [handleSelectTab],
+  );
 
   return (
-    <div id="top">
+    <div id="top" className="app-shell">
       <ScrollProgress />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
-        <Experience onSkillClick={handleSelectSkill} />
-        <About onSkillClick={handleSelectSkill} />
-        <Education />
-        <Contact />
+      <Header activeTab={activeTab} onSelectTab={handleSelectTab} />
+      <main id="main" tabIndex={-1} className="page-main">
+        {activeTab === 'home' && <Hero onNavigate={handleSelectTab} />}
+        {activeTab === 'portfolio' && (
+          <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
+        )}
+        {activeTab === 'experience' && <Experience onSkillClick={handleSelectSkill} />}
+        {activeTab === 'skills' && <About onSkillClick={handleSelectSkill} />}
+        {activeTab === 'education' && <Education />}
+        {activeTab === 'contacts' && <Contact />}
       </main>
       <Footer />
       <BackToTop />

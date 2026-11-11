@@ -99,6 +99,20 @@ p {
   margin-inline: auto;
 }
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1 0 auto;
+}
+
+.page-main > .section:last-child {
+  border-bottom: none;
+}
+
 .icon {
   width: 18px;
   height: 18px;
@@ -272,8 +286,6 @@ nav a.is-active::after {
 
 nav .nav-contact {
   gap: 6px;
-  color: var(--color-text);
-  font-weight: 500;
 }
 
 nav .nav-contact .icon {
@@ -357,13 +369,16 @@ nav .nav-contact:hover .icon {
   border-bottom: 1px solid var(--color-border);
 }
 
-h2 {
+h2,
+.section-heading h1,
+.about-copy h1 {
   font-size: clamp(30px, 3.4vw, 44px);
   line-height: 1.12;
   letter-spacing: -0.03em;
   font-weight: 600;
 }
 
+.section-heading h1,
 .section-heading h2 {
   margin-top: 12px;
 }
@@ -985,6 +1000,7 @@ h2 {
   min-width: 0;
 }
 
+.project-info h2,
 .project-info h3 {
   font-size: clamp(21px, 2.1vw, 26px);
   line-height: 1.22;
@@ -992,6 +1008,7 @@ h2 {
   font-weight: 600;
 }
 
+.project-info h2 a,
 .project-info h3 a {
   display: inline-flex;
   align-items: baseline;
@@ -1001,6 +1018,7 @@ h2 {
   transition: color 180ms var(--ease-out-expo);
 }
 
+.project-info h2 a:hover,
 .project-info h3 a:hover {
   color: var(--color-accent);
 }
@@ -1013,6 +1031,7 @@ h2 {
     color 180ms var(--ease-out-expo);
 }
 
+.project-info h2 a:hover .project-title-arrow,
 .project-info h3 a:hover .project-title-arrow {
   color: var(--color-accent);
   transform: translate(2px, -2px);
@@ -1235,6 +1254,7 @@ h2 {
   min-width: 0;
 }
 
+.about-copy h1,
 .about-copy h2 {
   margin: 14px 0 24px;
 }
@@ -1298,6 +1318,7 @@ h2 {
   line-height: 1.4;
 }
 
+.ledger-body h2,
 .ledger-body h3 {
   font-size: 15px;
   font-weight: 600;
@@ -1391,6 +1412,7 @@ h2 {
   margin-bottom: 4px;
 }
 
+.skills-heading h2,
 .skills-heading h3 {
   font-weight: 600;
   font-size: 22px;
@@ -1428,6 +1450,7 @@ h2 {
   color: var(--color-accent);
 }
 
+.skill-group h3,
 .skill-group h4 {
   font-family: var(--font-display);
   font-weight: 600;
@@ -1570,6 +1593,7 @@ h2 {
   min-width: 0;
 }
 
+.experience-header h2,
 .experience-header h3 {
   font-size: clamp(20px, 2vw, 24px);
   line-height: 1.25;
@@ -1702,6 +1726,7 @@ h2 {
   min-width: 0;
 }
 
+.contact-lead h1,
 .contact-lead h2 {
   font-size: clamp(36px, 4.5vw, 60px);
   margin-top: 14px;
@@ -1709,6 +1734,7 @@ h2 {
   letter-spacing: -0.035em;
 }
 
+.contact-lead h1 span,
 .contact-lead h2 span {
   color: var(--color-muted);
   font-weight: 500;

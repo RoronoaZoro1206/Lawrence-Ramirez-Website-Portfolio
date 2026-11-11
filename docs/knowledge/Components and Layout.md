@@ -4,26 +4,28 @@ Structure, hierarchy, and responsibilities of presentation components in `src/co
 
 ## 1. Component Hierarchy
 ```text
-App (div#top)
+App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ├── ScrollProgress (2px top reading progress bar)
 ├── Skip Link (a.skip-link -> #main)
-├── Header (Wordmark, Mobile Menu Toggle, Nav links: Home, Portfolio, Experience, Skills, Education, Contacts, ThemeToggle)
-├── main#main (Skip-target landmark)
-│   ├── Hero#home (Eyebrow 00, H1, Focus, Introduction, Metadata Strip, Actions, HeroPortrait)
-│   ├── Work#portfolio (SectionHeading 01, Domain/Pillar/Search Controls, 5 Case-Study Split Rows)
-│   ├── Experience#experience (SectionHeading 02, Chronological Experience Ledger with honest placeholder badges)
-│   ├── About#skills (Eyebrow 03, Engineering Profile, Architectural Domains Ledger, Signature, Specification Matrix)
-│   ├── Education#education (SectionHeading 04, Academic & Credentials Grid with honest placeholder badges)
-│   └── Contact#contacts (Eyebrow 05, Lead Dispatch, Availability Specs, Direct Email Card, Repository Directory, Validated Contact Me Form)
+├── Header (Persistent Wordmark, Mobile Menu Toggle, Tab links: Home, Portfolio, Experience, Skills, Education, Contacts, ThemeToggle)
+├── main#main.page-main (Renders ONLY the active tab's section view at any time)
+│   ├── [activeTab === 'home']       Hero#home (Eyebrow 00, H1, Focus, Introduction, Metadata Strip, Actions, HeroPortrait)
+│   ├── [activeTab === 'portfolio']  Work#portfolio (SectionHeading 01 H1, Domain/Pillar/Search Controls, 5 Case-Study Split Rows H2)
+│   ├── [activeTab === 'experience'] Experience#experience (SectionHeading 02 H1, Chronological Experience Ledger H2 with honest placeholder badges)
+│   ├── [activeTab === 'skills']     About#skills (Eyebrow 03, H1, Engineering Profile, Architectural Domains Ledger H2, Signature, Specification Matrix H2/H3)
+│   ├── [activeTab === 'education']  Education#education (SectionHeading 04 H1, Academic & Credentials Grid H2 with honest placeholder badges)
+│   └── [activeTab === 'contacts']   Contact#contacts (Eyebrow 05, H1, Lead Dispatch, Availability Specs, Direct Email Card, Repository Directory, Validated Contact Me Form H2)
 ├── Footer (Identity, Role, Monospace Stack & Location Metadata)
 └── BackToTop (Fixed bottom-right structural anchor button)
 ```
 
 ## 2. Component Descriptions
 
-### `Header.tsx`
-- Renders a clean, sticky structural top bar (`min-height: 68px`, `1px solid var(--color-border)`) with the brand wordmark (`Lawrence Ramirez.`) and desktop monospace role label (`FULL-STACK & AI SYSTEMS`).
-- Houses the single `<nav id="primary-navigation" aria-label="Main navigation">` landmark linking to all 6 sections (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) with scroll-spy `aria-current="location"` highlighting, an accessible mobile menu drawer toggle (`.mobile-menu-toggle` with `aria-expanded`, `aria-controls="primary-navigation"`, and `Escape` key dismissal on viewports `<= 820px`), and the theme toggle button (`.theme-toggle`).
+### `Header.tsx` & `src/lib/router.ts`
+- Renders a persistent, sticky structural top bar (`min-height: 68px`, `1px solid var(--color-border)`) with the brand wordmark (`Lawrence Ramirez.`, which navigates back to the `Home` tab) and desktop monospace role label (`FULL-STACK & AI SYSTEMS`).
+- Houses the `<nav id="primary-navigation" aria-label="Main navigation">` landmark with all 6 tab items (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts ↗`).
+- Active tab state (`aria-current="page"` and `.is-active` bold text + blue bottom indicator bar) is bound strictly to `activeTab` (`TabId`) with no vertical scroll-spy coupling.
+- Synchronized with browser History API (`pushState`, `popstate`, `hashchange`) via `src/lib/router.ts`, supporting direct loads via hash (`#education`), query (`?tab=education`), or path (`/education`), defaulting to `home` on `/`, and resetting window scroll to `(0, 0)` on every tab transition.
 
 ### `Hero.tsx` (`#home`, legacy anchor `#hero`)
 - Grounded, asymmetric two-column editorial layout (`1.3fr 0.9fr` on desktop; single-column stack on tablet/mobile).

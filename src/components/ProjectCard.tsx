@@ -121,7 +121,7 @@ export function ProjectCard({
       </div>
 
       <div className="project-info">
-        <h3 id={`${project.id}-title`}>
+        <h2 id={`${project.id}-title`}>
           {destination ? (
             <a href={destination} target="_blank" rel="noopener noreferrer">
               <span>{project.title}</span>
@@ -130,7 +130,7 @@ export function ProjectCard({
           ) : (
             project.title
           )}
-        </h3>
+        </h2>
 
         <p className="project-description">{project.description}</p>
 

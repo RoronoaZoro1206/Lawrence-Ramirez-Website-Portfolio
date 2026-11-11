@@ -152,5 +152,13 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   3. **Accessible, Validated Contact Me Form & Configurable Transport (`src/lib/contact.ts`, `Contact.tsx`):** Implemented `validateContactForm`, `sanitizeContactInput`, `resolveContactEndpoint`, `buildSafeMailtoUrl`, and `submitContactForm` supporting optional JSON `POST` delivery to `import.meta.env.VITE_CONTACT_ENDPOINT` (accepting only safe same-origin `/...` paths or `safeWebUrl`-validated HTTPS URLs) and falling back cleanly to an injection-safe `mailto:` draft to `lawrenceramirez626@gmail.com`.
 - **Rationale:** Delivers complete, navigable portfolio architecture across all 6 core sections and an interactive Contact Me form while upholding strict security sanitization, zero external dependencies, and WCAG 2.1 AA accessibility across all responsive viewports.
 
+## 2026-11-12: Refactor from Single-Page Vertical Scroll to Isolated Tab-Based Pages
+- **Decision:**
+  1. **Isolated Tab-Page Rendering (`src/lib/router.ts`, `src/App.tsx`):** Decoupled the stacked single-page layout so `<main id="main" className="page-main">` renders only the currently active tab (`home`, `portfolio`, `experience`, `skills`, `education`, or `contacts`).
+  2. **History API & Direct URL Resolution (`src/lib/router.ts`, `src/components/Header.tsx`):** Removed the vertical `scroll` listener in `Header.tsx` and bound the active tab indicator (`aria-current="page"` and `.is-active` bold text + blue bottom bar) strictly to `activeTab`. Synchronized tab switches with `window.history.pushState`, `popstate`, and `hashchange`, resetting window scroll position to `(0, 0)` on each transition and defaulting `/` to `home`.
+  3. **Cross-Tab CTA Wiring & Per-Page Heading Hierarchy (`Hero.tsx`, `SectionHeading.tsx`, `ProjectCard.tsx`, `Experience.tsx`, `About.tsx`, `Education.tsx`, `Contact.tsx`):** Wired internal CTAs (`Explore selected work`, `Get in touch`, `INDEX 01–05`, brand wordmark, and interactive skill tags in `Experience`/`Skills`) to switch tabs directly, and structured each isolated tab page with a single `<h1>` and sequential `<h2>` (`<h3>`) subheadings so every tab passes Axe WCAG 2.1 AA and `best-practice` audits with 0 violations.
+- **Rationale:** Eliminates unwanted vertical stacking where selecting a navbar tab scrolled past other sections, giving each of the 6 navigation tabs (`Home`, `Portfolio`, `Experience`, `Skills`, `Education`, `Contacts`) its own clean, dedicated page view while preserving the persistent header, theme toggle state, and Contact Me form.
+
+
 
 

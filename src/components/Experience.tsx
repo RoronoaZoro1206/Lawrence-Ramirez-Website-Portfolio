@@ -45,7 +45,7 @@ export function Experience({
 
             <div className="experience-content-col">
               <div className="experience-header">
-                <h3>{item.role}</h3>
+                <h2>{item.role}</h2>
                 <p className="experience-org">
                   <Icon name="briefcase" size={14} />
                   <span>{item.organization}</span>
@@ -98,4 +98,3 @@ export function Experience({
     </section>
   );
 }
-

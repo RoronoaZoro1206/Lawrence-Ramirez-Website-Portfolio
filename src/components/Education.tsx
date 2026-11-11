@@ -38,7 +38,7 @@ export function Education() {
               )}
             </div>
 
-            <h3 className="education-degree">{item.degree}</h3>
+            <h2 className="education-degree">{item.degree}</h2>
 
             <p className="education-institution">
               <Icon name="graduation-cap" size={15} />
@@ -70,4 +70,3 @@ export function Education() {
     </section>
   );
 }
-

@@ -144,11 +144,11 @@ export function Contact() {
           <p className="eyebrow">
             <span className="section-number">05</span> / CONTACTS &amp; DISPATCH
           </p>
-          <h2 id="contact-title">
+          <h1 id="contact-title">
             Start a
             <br />
             <span>conversation.</span>
-          </h2>
+          </h1>
           <p className="contact-description">{profile.contact}</p>
 
           <dl className="contact-spec-list">
@@ -223,9 +223,9 @@ export function Contact() {
             <div className="contact-form-header">
               <div>
                 <span className="contact-card-label">DIRECT MESSAGE DISPATCH // CONTACT ME</span>
-                <h3 id="contact-form-heading" className="contact-form-title">
+                <h2 id="contact-form-heading" className="contact-form-title">
                   Send a message
-                </h3>
+                </h2>
               </div>
               <Icon name="mail" size={18} className="contact-form-icon" />
             </div>

@@ -44,11 +44,11 @@ export function About({
         <p className="eyebrow">
           <span className="section-number">03</span> / SKILLS &amp; ARCHITECTURE
         </p>
-        <h2 id="skills-title">
+        <h1 id="skills-title">
           Disciplined engineering.
           <br />
           <span className="muted-heading">Built for real-world reliability.</span>
-        </h2>
+        </h1>
         <p>{profile.about}</p>
         <p>{profile.approach}</p>
 
@@ -63,7 +63,7 @@ export function About({
                 <span className="ledger-scope">{entry.scope}</span>
               </div>
               <div className="ledger-body">
-                <h3>{entry.role}</h3>
+                <h2>{entry.role}</h2>
                 <p>{entry.summary}</p>
               </div>
             </div>
@@ -97,13 +97,14 @@ export function About({
         <div className="skills-heading">
           <div>
             <span className="skills-eyebrow">SPECIFICATION MATRIX</span>
-            <h3>The toolkit</h3>
+            <h2>The toolkit</h2>
           </div>
           <Icon name="terminal" size={18} />
         </div>
         <p className="skills-intro">
           Languages, frameworks, AI/vision libraries, databases, and engineering methodologies
-          verified across six production repositories. Select any item to filter projects above.
+          verified across six production repositories. Select any item to open and filter matching
+          projects in Portfolio.
         </p>
 
         <div className="skill-groups-table">
@@ -111,7 +112,7 @@ export function About({
             <div className="skill-group" key={group.label}>
               <div className="skill-group-header">
                 <span className="skill-group-index">0{idx + 1}</span>
-                <h4>{group.label}</h4>
+                <h3>{group.label}</h3>
                 <span className="skill-group-count">{group.items.length}</span>
               </div>
               <ul className="tags skill-tags">

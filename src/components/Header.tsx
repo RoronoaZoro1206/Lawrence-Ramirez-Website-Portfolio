@@ -1,60 +1,18 @@
-import { useEffect, useState } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { profile } from '../data/portfolio';
+import { TAB_ITEMS, type TabId } from '../lib/router';
 import { useTheme } from '../lib/theme';
 import { Icon } from './Icon';
 
-type SectionId = 'home' | 'portfolio' | 'experience' | 'skills' | 'education' | 'contacts';
-
-const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
-  { id: 'experience', label: 'Experience', href: '#experience' },
-  { id: 'skills', label: 'Skills', href: '#skills' },
-  { id: 'education', label: 'Education', href: '#education' },
-  { id: 'contacts', label: 'Contacts', href: '#contacts' },
-];
-
-export function Header() {
+export function Header({
+  activeTab = 'home',
+  onSelectTab,
+}: {
+  activeTab?: TabId;
+  onSelectTab?: (tab: TabId) => void;
+}) {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<SectionId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const contactsEl = document.getElementById('contacts');
-      const educationEl = document.getElementById('education');
-      const skillsEl = document.getElementById('skills');
-      const experienceEl = document.getElementById('experience');
-      const portfolioEl = document.getElementById('portfolio');
-
-      const windowHeight = window.innerHeight;
-      const fullHeight = document.documentElement.scrollHeight;
-
-      if (scrollY + windowHeight >= fullHeight - 120) {
-        setActiveSection('contacts');
-        return;
-      }
-
-      if (contactsEl && scrollY >= contactsEl.offsetTop - 260) {
-        setActiveSection('contacts');
-      } else if (educationEl && scrollY >= educationEl.offsetTop - 260) {
-        setActiveSection('education');
-      } else if (skillsEl && scrollY >= skillsEl.offsetTop - 260) {
-        setActiveSection('skills');
-      } else if (experienceEl && scrollY >= experienceEl.offsetTop - 260) {
-        setActiveSection('experience');
-      } else if (portfolioEl && scrollY >= portfolioEl.offsetTop - 260) {
-        setActiveSection('portfolio');
-      } else {
-        setActiveSection('home');
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -67,7 +25,11 @@ export function Header() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  const handleNavClick = () => {
+  const handleTabClick = (e: MouseEvent<HTMLAnchorElement>, tab: TabId) => {
+    if (onSelectTab && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onSelectTab(tab);
+    }
     setMobileMenuOpen(false);
   };
 
@@ -79,7 +41,7 @@ export function Header() {
             className="wordmark"
             href="#home"
             aria-label={`${profile.name} — back to introduction`}
-            onClick={handleNavClick}
+            onClick={(e) => handleTabClick(e, 'home')}
           >
             {profile.name}
             <span className="brand-period">.</span>
@@ -94,16 +56,16 @@ export function Header() {
           aria-label="Main navigation"
           className={mobileMenuOpen ? 'is-open' : ''}
         >
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
+          {TAB_ITEMS.map((item) => {
+            const isActive = activeTab === item.id;
             const isContacts = item.id === 'contacts';
             return (
               <a
                 key={item.id}
                 href={item.href}
                 className={`${isContacts ? 'nav-contact ' : ''}${isActive ? 'is-active' : ''}`.trim()}
-                aria-current={isActive ? 'location' : undefined}
-                onClick={handleNavClick}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={(e) => handleTabClick(e, item.id)}
               >
                 {item.label}
                 {isContacts && <Icon name="arrow-up-right" size={14} />}
