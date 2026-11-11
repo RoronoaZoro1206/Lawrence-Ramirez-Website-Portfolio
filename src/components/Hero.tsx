@@ -23,7 +23,7 @@ function HeroPortrait() {
             />
             <img
               src="/lawrence-profile.png"
-              alt="Lawrence Ramirez — Full-Stack & AI Systems Software Engineer"
+              alt="Lawrence Ramirez — Full-Stack Software Engineer & AI Systems Developer"
               className="portrait-image"
               width="460"
               height="460"

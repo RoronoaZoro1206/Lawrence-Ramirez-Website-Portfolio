@@ -26,7 +26,7 @@ App
 ### `Hero.tsx`
 - Grounded, asymmetric two-column editorial layout (`1.3fr 0.9fr` on desktop; single-column stack on tablet/mobile).
 - Left column (`.hero-copy`): Monospace index eyebrow (`00 / SOFTWARE ENGINEERING PORTFOLIO`), solid high-contrast `<h1>` (`Code. Craft. Curiosity.`), developer focus, narrative introduction (`62ch` measure), 3-column hairline metadata strip (`LOCATION`, `CORE ARCHITECTURE`, `STATUS`), and direct primary/secondary CTAs (`Explore selected work`, `Get in touch`, `GitHub`).
-- Right column (`HeroPortrait`): Structural `<figure>` framing Lawrence Ramirez's responsive `<picture>` portrait (`/lawrence-profile-460.webp`, `/lawrence-profile-920.webp`, `/lawrence-profile.png`) with a monospace header bar (`FIG. 01 // ENGINEER PROFILE`) and a two-cell `<figcaption>` specification footer (`5 Production Builds`, `WCAG 2.1 AA · OWASP`).
+- Right column (`HeroPortrait`): Structural `<figure>` framing Lawrence Ramirez's responsive `<picture>` editorial studio portrait (`/lawrence-profile-460.webp`, `/lawrence-profile-920.webp`, `/lawrence-profile.png` — `1:1` head-and-shoulders studio portrait in a matte-black mandarin-collar button-down shirt against a `#141619` dark slate-charcoal backdrop, with `alt="Lawrence Ramirez — Full-Stack Software Engineer & AI Systems Developer"`, `loading="eager"`, `fetchPriority="high"`) inside a monospace header bar (`FIG. 01 // ENGINEER PROFILE`, `CEBU, PH`) and a two-cell `<figcaption>` specification footer (`5 Production Builds`, `WCAG 2.1 AA · OWASP`).
 - Bottom hairline ledger bar (`.hero-bottom`) summarizing the 5 engineered repositories with a direct `INDEX 01–05` anchor link to `#work`.
 
 ### `Work.tsx` & `ProjectCard.tsx`
