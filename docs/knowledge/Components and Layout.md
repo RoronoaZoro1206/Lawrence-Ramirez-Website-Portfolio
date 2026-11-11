@@ -42,12 +42,12 @@ App
   - **Keyword Search Input**: Instant client-side filtering across title, description, category, highlights, and technology tags.
 - Each `ProjectCard` (`<article className="project-card project-row">`) uses an asymmetric 2-column split row (`minmax(280px, 0.92fr) 1.28fr` on desktop):
   - **Visual Column (`.project-visual-col`)**: Monospace index (`01`–`05`) + category header above a crisp `16:9` bordered preview image container (`.project-media`).
-  - **Content Column (`.project-info`)**: Linked project title with directional arrow nudge, problem & architecture narrative (`65ch`), hairline-separated `Engineering Contributions` list with em-dash markers, scannable uniform monospace `Technical Stack` tags, and unambiguous `Source repository` + `Copy URL` actions.
+  - **Content Column (`.project-info`)**: Linked project title with directional arrow nudge, problem & architecture narrative (`65ch`), hairline-separated `Engineering Contributions` list with em-dash markers, scannable uniform monospace `Stack & Methodologies` tags, and unambiguous `Source repository` + `Copy URL` actions.
 
 ### `About.tsx`
 - Two-column editorial layout (`1.15fr 0.95fr` on desktop):
-  - **Left Column (`.about-copy`)**: Eyebrow (`02 / ENGINEERING PROFILE & ARCHITECTURE`), heading (`Disciplined engineering. Built for real-world reliability.`), biographical narrative, a structured 3-row **Engineering Domains & Architectural Focus Ledger** (`.engineering-ledger` covering `01 · EDGE AI & TELEMETRY`, `02 · ENTERPRISE & BIOMETRICS`, and `03 · CIVIC & PUBLIC SECTOR`), and a clean signature block with avatar and Cebu, Philippines location.
-  - **Right Column (`.skills-panel`)**: Structured **Specification Matrix** organizing `skillGroups` (`Programming Languages`, `Frameworks & Libraries`, `Methodologies & Concepts`, `Databases`) into numbered hairline rows (`01`–`04`) with item counts and interactive monospace tags that filter `#work` on click.
+  - **Left Column (`.about-copy`)**: Eyebrow (`02 / ENGINEERING PROFILE & ARCHITECTURE`), heading (`Disciplined engineering. Built for real-world reliability.`), biographical narrative, a structured 4-row **Stack & Methodologies // Architectural Disciplines Ledger** (`.engineering-ledger` covering `01 · EDGE AI & TELEMETRY`, `02 · ENTERPRISE & BIOMETRICS`, `03 · CIVIC, GIS & RELATIONAL`, and `04 · FRONTEND & SECURITY`), and a clean signature block with avatar and Cebu, Philippines location.
+  - **Right Column (`.skills-panel`)**: Structured **The toolkit** specification matrix organizing `skillGroups` (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`, `Methodologies & Architecture`) into numbered hairline rows (`01`–`05`) with item counts and interactive monospace tags that filter `#work` on click.
 
 ### `Contact.tsx`
 - Two-column asymmetric dispatch layout (`.contact-grid`):

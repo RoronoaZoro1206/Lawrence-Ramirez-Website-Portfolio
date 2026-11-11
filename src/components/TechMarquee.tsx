@@ -8,13 +8,13 @@ interface MarqueeItem {
 }
 
 const MARQUEE_ITEMS: MarqueeItem[] = [
-  { icon: 'eye', text: 'YOLO26 Edge Computer Vision', tag: 'AI/ML' },
-  { icon: 'database', text: 'TimescaleDB Hypertables', tag: 'Telemetry' },
-  { icon: 'shield', text: 'OWASP Top 10 Hardened', tag: 'Security' },
+  { icon: 'eye', text: 'YOLO26 & OpenCV Computer Vision', tag: 'AI/ML' },
+  { icon: 'database', text: 'PostgreSQL, SQLite & MySQL Persistence', tag: 'Database' },
+  { icon: 'shield', text: 'OWASP Top 10 & BCrypt Hardened', tag: 'Security' },
   { icon: 'fingerprint', text: 'ZKTeco Biometric SDK Integration', tag: 'Hardware' },
-  { icon: 'terminal', text: 'ASP.NET Core & SignalR Real-Time', tag: 'Backend' },
-  { icon: 'layers', text: 'React 19 & Strict TypeScript', tag: 'Frontend' },
-  { icon: 'sparkles', text: 'IoT Microcontroller Telemetry', tag: 'Embedded' },
+  { icon: 'terminal', text: 'ASP.NET Core, FastAPI & SignalR', tag: 'Backend' },
+  { icon: 'layers', text: 'React 19, TypeScript & Tailwind CSS', tag: 'Frontend' },
+  { icon: 'cpu', text: 'Arduino C++ & PySerial Telemetry', tag: 'Embedded' },
   { icon: 'check', text: 'WCAG 2.1 AA Accessible Systems', tag: 'Standards' },
 ];
 

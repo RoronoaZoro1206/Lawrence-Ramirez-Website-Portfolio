@@ -152,7 +152,7 @@ export function ProjectCard({
 
         <div className="project-tags-section">
           <span className="tags-label" id={`tags-label-${project.id}`}>
-            Technical Stack
+            Stack &amp; Methodologies
           </span>
           <ul className="tags" aria-labelledby={`tags-label-${project.id}`}>
             {project.technologies.map((tag, i) => {

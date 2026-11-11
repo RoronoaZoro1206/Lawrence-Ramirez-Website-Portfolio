@@ -20,7 +20,21 @@ export function getPillar(tag: string): PillarInfo {
   const t = tag.toLowerCase().trim();
 
   // 1. Programming Languages
-  if (['typescript', 'javascript', 'python', 'c#', 'php', 'sql', 'html5', 'css3'].includes(t)) {
+  if (
+    [
+      'typescript',
+      'javascript',
+      'python',
+      'c#',
+      'php',
+      'sql',
+      'c++ (arduino)',
+      'c++',
+      'arduino',
+      'html5',
+      'css3',
+    ].includes(t)
+  ) {
     return {
       category: 'language',
       label: 'Programming Language',
@@ -30,7 +44,7 @@ export function getPillar(tag: string): PillarInfo {
   }
 
   // 3. Databases
-  if (['postgresql', 'timescaledb', 'sqlite', 'firebase'].includes(t)) {
+  if (['postgresql', 'sqlite', 'mysql'].includes(t)) {
     return {
       category: 'database',
       label: 'Database',
@@ -47,20 +61,20 @@ export function getPillar(tag: string): PillarInfo {
       'iot & hardware telemetry',
       'biometrics',
       'biometric identification',
-      'hardware integration',
-      'civic tech',
       'rbac',
       'role-based access control (rbac)',
+      'repository & service pattern',
+      'stored procedures & triggers',
+      'real-time websockets',
+      'websockets',
+      'geospatial mapping (gis)',
+      'oauth 2.0 & session security',
       'wcag 2.1 aa',
       'web accessibility (wcag 2.1 aa)',
       'owasp security',
       'owasp security hardening',
-      'inventory tracking',
-      'government informatics',
       'data visualization',
       'design systems',
-      'tri-tool ai knowledge system',
-      'rest & websocket apis',
     ].includes(t)
   ) {
     return {

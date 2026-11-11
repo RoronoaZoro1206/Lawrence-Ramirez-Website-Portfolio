@@ -5,23 +5,30 @@ const ENGINEERING_LEDGER = [
   {
     code: '01 · EDGE AI & TELEMETRY',
     role: 'Computer Vision & IoT Systems',
-    scope: 'Python · FastAPI · YOLO26 · Arduino',
+    scope: 'Python · FastAPI · YOLO26 · PyTorch · OpenCV · C++ (Arduino)',
     summary:
-      'Engineered real-time agricultural defect detection and spoilage regression pipelines connected to environmental microcontroller sensors and automated thermal receipt dispatch.',
+      'Engineered dual-stage YOLO26/OpenCV defect detection and Scikit-Learn spoilage regression pipelines connected to Arduino DHT22 serial sensors and Windows GDI / macOS CUPS label printing.',
   },
   {
     code: '02 · ENTERPRISE & BIOMETRICS',
     role: 'Hardware SDK & Real-Time Operations',
-    scope: 'C# · .NET 8/9 · ZKTeco SDK · SignalR',
+    scope: 'C# · ASP.NET Core (.NET 8/9) · ZKTeco SDK · SignalR · Npgsql',
     summary:
-      'Built low-latency biometric fingerprint verification and campus asset lifecycle platforms with hot-plug scanner integration, live WebSocket feedback, and multi-tier RBAC audit trails.',
+      'Built low-latency biometric fingerprint verification and campus asset lifecycle platforms using Repository & Service patterns, PostgreSQL stored procedures/triggers, and live SignalR hubs.',
   },
   {
-    code: '03 · CIVIC & PUBLIC SECTOR',
-    role: 'Accessible Web & Relational Platforms',
-    scope: 'PHP · TypeScript · PostgreSQL · WCAG 2.1 AA',
+    code: '03 · CIVIC, GIS & RELATIONAL',
+    role: 'Public-Sector Web, Mapping & Persistence',
+    scope: 'PHP 8 · PostgreSQL · SQLite · MySQL · Leaflet.js · OAuth 2.0',
     summary:
-      'Architected municipal citizen portals and regional scholarship registries with normalized relational schemas, OWASP Top 10 security hardening, and verified accessibility compliance.',
+      'Architected municipal citizen portals and regional Indigenous Peoples scholarship registries with multi-driver PDO persistence, Leaflet.js geospatial heatmaps, and Google OAuth 2.0 authentication.',
+  },
+  {
+    code: '04 · FRONTEND & SECURITY',
+    role: 'Accessible Design Systems & Defense-in-Depth',
+    scope: 'React 19 · TypeScript · Tailwind CSS · WCAG 2.1 AA · OWASP',
+    summary:
+      'Implemented token-driven editorial and dashboard interfaces verified with Playwright and Axe-Core, hardened with CSRF/XSS defenses, BCrypt hashing, rate limiting, and strict URL sanitization.',
   },
 ];
 
@@ -44,9 +51,9 @@ export function About({
         <p>{profile.about}</p>
         <p>{profile.approach}</p>
 
-        <div className="engineering-ledger" aria-label="Core engineering domains and impact">
+        <div className="engineering-ledger" aria-label="Stack and methodologies across domains">
           <div className="ledger-header">
-            <span>ENGINEERING DOMAINS &amp; ARCHITECTURAL FOCUS</span>
+            <span>STACK &amp; METHODOLOGIES // ARCHITECTURAL DISCIPLINES</span>
           </div>
           {ENGINEERING_LEDGER.map((entry) => (
             <div className="ledger-row" key={entry.code}>
@@ -89,13 +96,13 @@ export function About({
         <div className="skills-heading">
           <div>
             <span className="skills-eyebrow">SPECIFICATION MATRIX</span>
-            <h3>Technical stack</h3>
+            <h3>The toolkit</h3>
           </div>
           <Icon name="terminal" size={18} />
         </div>
         <p className="skills-intro">
-          Languages, frameworks, data stores, and engineering practices verified across production
-          repositories. Select any item to filter projects above.
+          Languages, frameworks, AI/vision libraries, databases, and engineering methodologies
+          verified across six production repositories. Select any item to filter projects above.
         </p>
 
         <div className="skill-groups-table">

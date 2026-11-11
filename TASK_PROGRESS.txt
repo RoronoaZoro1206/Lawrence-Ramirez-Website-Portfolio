@@ -1,36 +1,37 @@
-CURRENT RESUME HERE (2026-11-11) - PORTFOLIO UI/UX REDESIGN COMPLETE
+CURRENT RESUME HERE (2026-11-11) - CROSS-REPOSITORY STACK & TOOLKIT AUDIT COMPLETE
 
 AUTHORIZED SCOPE
-- Website Portfolio static Vite + React 19 + TypeScript site.
+- Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
 - Work on existing master branch only; no deploy/stage/commit without authorization.
-- Preserve warm editorial / architectural dark UI, security sanitization (src/lib/links.ts), local system fonts, no external CDNs.
+- Reference repositories (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Fingerprint-Scanner-Attendance`, `Equipment-Borrowing-Tracker-System-for-SSG`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`) are strictly read-only.
+- Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
-- 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface:
-  - Root-cause UI audit completed across tokens, global styles, and all section components.
-  - Replaced multi-stop cyan/indigo/pink gradients, glowing shadows (`--color-glow`), floating particles/geometry, continuous marquee ticker, floating HUD rail, simulated macOS window chrome, bobbing glassmorphic portrait badges, 3D mouse-tilt distortion, cursor radial spotlights, and `opacity: 0` scroll-gating.
-  - Implemented 3-tier typographic hierarchy (`--font-display`, `--font-body`, `--font-mono`) and restrained dual-mode color tokens in `src/styles/tokens.css` (Light: `#f8f7f4` warm paper, `#ffffff` surface, `#111113` ink, `#1d4ed8` cobalt; Dark: `#09090b` carbon, `#111114` surface, `#18181c` hover, `#f4f4f5` foreground, `#60a5fa`/`#2563eb` cobalt) with crisp `1px` structural hairlines.
-  - Redesigned `Header.tsx` with clean structural top bar, active section indicators, theme toggle, and accessible mobile navigation drawer (`.mobile-menu-toggle` with `aria-expanded`, `aria-controls`, `Escape` dismissal).
-  - Redesigned `Hero.tsx` with asymmetric editorial layout, 3-column metadata strip (`LOCATION`, `CORE ARCHITECTURE`, `STATUS`), primary/secondary CTAs, and architectural `<figure>` portrait specification frame. Fixed stale `6 REPOSITORIES` label to dynamic `{projects.length}` (`5`).
-  - Redesigned `Work.tsx` and `ProjectCard.tsx` into an editorial case-study split-row ledger (`.projects-ledger` / `.project-row`) with 16:9 preview frames, structured `Engineering Contributions`, uniform monospace technical stack tags, and unambiguous repository/copy actions.
-  - Redesigned `About.tsx` with a chronological/domain `Engineering Domains & Architectural Focus` ledger and a numbered `Specification Matrix` for technical skills (`Programming Languages`, `Frameworks & Libraries`, `Methodologies & Concepts`, `Databases` including `PostgreSQL` and `Firebase`).
-  - Redesigned `Contact.tsx`, `Footer.tsx`, and `BackToTop.tsx` with clean hairline alignment, direct copyable email card, and 2-column verified repository directory.
-  - Updated `scripts/verify-ui.mjs` article count assertion from `6` to `5` to match the 2026-11-07 removal of `project-06`.
-  - Synchronized Obsidian vault notes (`Design System.md`, `Components and Layout.md`, `Development Decisions.md`), Graphify knowledge graph (`graphify-out/`), and ICM memory (`.icm/memories.db`).
+- 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories:
+  - Audited manifest files (`package.json`, `requirements.txt`, `pyproject.toml`, `composer.json`, `.csproj`, `.ino`), database schemas (`.sql`, `.pgsql`, `.sqlite`, Alembic migrations), and source code across all 6 repositories.
+  - Removed unverified or filler items: `Firebase` (0 matches across all 5 project repositories), `TimescaleDB` (not used in `BananaVision` PostgreSQL 17 schema), `Tri-Tool AI Knowledge System` (internal AI assistant workflow jargon), `Hardware Integration` (redundant), `Inventory Tracking` (generic use-case filler), `Government Informatics` / `Civic Tech` (redundant with project category headers).
+  - Added omitted verified technologies and methodologies across `src/data/portfolio.ts`, `src/lib/pillars.ts`, `src/components/About.tsx`, `src/components/ProjectCard.tsx`, `src/components/TechMarquee.tsx`, and `index.html`:
+    - Languages: `C++ (Arduino)` (`BananaVision/arduino/dht22_sensor/dht22_sensor.ino`).
+    - Frameworks & Web Libraries: `Tailwind CSS`, `Bootstrap 5`, `Radix UI`, `SQLAlchemy`, `Npgsql`, `Pydantic`, `Alembic`, `BCrypt.Net`.
+    - AI, Vision, Hardware & Tooling: `PyTorch`, `OpenCV`, `PySerial`, `Leaflet.js`, `Recharts`, `Pytest`.
+    - Databases & Storage Engines: `SQLite` (`Cebu-City-Government-Replica-Website/includes/db.php` WAL fallback & `BananaVision` test isolation), `MySQL` (`Cebu-City-Government-Replica-Website/includes/db.php` `pdo_mysql`).
+    - Methodologies & Architecture: `Repository & Service Pattern`, `Stored Procedures & Triggers`, `Real-Time WebSockets`, `Geospatial Mapping (GIS)`, `OAuth 2.0 & Session Security`.
+  - Clearly differentiated **"Stack & Methodologies"** (`About.tsx` left-column architectural disciplines ledger + `ProjectCard.tsx` per-project stack & methodologies tags) from **"The toolkit"** (`About.tsx` right-column 5-group specification matrix).
+  - Added unit tests in `tests/portfolio.test.ts` verifying the exclusion of unverified/filler items and confirming that every item in "The toolkit" matches at least one featured project filter in `#work`.
+- 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
 LATEST VERIFIED (2026-11-11)
-- npm test: PASS (89/89 tests in tests/links.test.ts and tests/portfolio.test.ts).
+- npm test: PASS (91/91 tests in tests/links.test.ts and tests/portfolio.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 29.72 kB CSS + hashed JS + images).
-- npm run format:check: PASS (all matched files use Prettier code style).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, anchor navigation, reduced motion, 0 Light Mode Axe WCAG 2.1 AA violations at 375px and 1440px).
-- Extended Playwright verification: PASS (all 5 project images loaded with naturalWidth > 0, 0 Dark Mode Axe WCAG 2.1 AA violations at 375px and 1440px, mobile menu drawer toggle verified at 375px, interactive skill tag filtering verified).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 29.72 kB CSS + 416.51 kB JS + images).
+- npm run format:check: PASS on all modified files (pre-existing vite.config.ts warning noted).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (320px, 375px, 768px, 1024px, 1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, anchor navigation, reduced motion, 0 Axe WCAG 2.1 AA violations).
 
 CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Await user review of the redesigned editorial UI/UX and explicit authorization before staging, committing, or deploying to Vercel.
+- Await user review of the refined "Stack & Methodologies" and "The toolkit" inventory and explicit authorization before staging, committing, or deploying to Vercel.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
