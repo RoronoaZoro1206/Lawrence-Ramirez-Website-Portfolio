@@ -64,8 +64,8 @@ test('Experience entries have required structure and honest placeholder flags', 
   }
 });
 
-test('Education entries exclude mock placeholder records and contain verified DVRMNHS data and seal asset', () => {
-  assert.equal(education.length, 1, 'Mock education entries should be removed');
+test('Education entries exclude mock placeholder records and contain verified CTU and DVRMNHS data and seal assets in reverse-chronological order', () => {
+  assert.equal(education.length, 2, 'Education should contain CTU and DVRMNHS records');
 
   for (const edu of education) {
     assert.ok(edu.id.startsWith('education-'));
@@ -78,10 +78,38 @@ test('Education entries exclude mock placeholder records and contain verified DV
     assert.notEqual(edu.placeholder, true, 'Mock placeholder education entries must be removed');
   }
 
-  const dvrmnhs = education.find(
-    (e) => e.institution === 'Don Vicente Rama Memorial National High School',
+  // 1. Cebu Technological University - Main Campus (first entry, 2023 – 2027)
+  const ctu = education[0];
+  assert.equal(ctu.institution, 'Cebu Technological University - Main Campus');
+  assert.equal(ctu.period, '2023 – 2027');
+  assert.equal(ctu.location, 'Cebu City, Philippines');
+  assert.ok(ctu.degree.includes('Bachelor of Science in Information Technology'));
+  assert.equal(ctu.honors, 'CHED TDP-TES Scholar');
+  assert.equal(ctu.gpa, '1.48 Current GWA');
+  assert.ok(ctu.scholarship?.includes('CHED TDP-TES Scholar'));
+  assert.equal(ctu.logo, '/ctu-logo.png');
+  assert.equal(ctu.logoWebp, '/ctu-logo.webp');
+  assert.equal(ctu.logoAlt, 'Cebu Technological University Official Seal');
+
+  const ctuHighlights = ctu.highlights.join(' | ');
+  assert.ok(ctuHighlights.includes('1.48'));
+  assert.ok(ctuHighlights.includes('CHED TDP-TES'));
+  assert.ok(
+    ctuHighlights.includes('production software systems and AI builds showcased in this portfolio'),
   );
-  assert.ok(dvrmnhs, 'Don Vicente Rama Memorial National High School entry must exist');
+
+  const ctuPngPath = resolve(process.cwd(), 'public', 'ctu-logo.png');
+  const ctuWebpPath = resolve(process.cwd(), 'public', 'ctu-logo.webp');
+  const ctuJpgPath = resolve(process.cwd(), 'public', 'ctu-logo.jpg');
+  assert.equal(existsSync(ctuPngPath), true, 'public/ctu-logo.png must exist');
+  assert.equal(existsSync(ctuWebpPath), true, 'public/ctu-logo.webp must exist');
+  assert.equal(existsSync(ctuJpgPath), true, 'public/ctu-logo.jpg must exist');
+  assert.ok(statSync(ctuPngPath).size > 1000);
+  assert.ok(statSync(ctuWebpPath).size > 1000);
+
+  // 2. Don Vicente Rama Memorial National High School (second entry, 2017 – 2023)
+  const dvrmnhs = education[1];
+  assert.equal(dvrmnhs.institution, 'Don Vicente Rama Memorial National High School');
   assert.equal(dvrmnhs.period, '2017 – 2023');
   assert.ok(dvrmnhs.location.includes('Cebu City, PH'));
   assert.ok(dvrmnhs.location.includes('DepEd - Cebu City'));

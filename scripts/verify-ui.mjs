@@ -111,6 +111,15 @@ try {
         'Education tab must not contain mock placeholder badges',
       );
       const eduText = await page.locator('section#education').innerText();
+      // Cebu Technological University - Main Campus assertions
+      assert.ok(eduText.includes('Cebu Technological University - Main Campus'));
+      assert.ok(eduText.includes('2023 – 2027'));
+      assert.ok(eduText.includes('1.48'));
+      assert.ok(eduText.includes('CHED TDP-TES Scholar'));
+      assert.ok(
+        eduText.includes('production software systems and AI builds showcased in this portfolio'),
+      );
+      // Don Vicente Rama Memorial National High School assertions
       assert.ok(eduText.includes('Don Vicente Rama Memorial National High School'));
       assert.ok(eduText.includes('2017 – 2023'));
       assert.ok(eduText.includes('STEM'));
@@ -124,15 +133,32 @@ try {
       assert.ok(eduText.includes('Life Science Category Research Presentation'));
       assert.ok(eduText.includes('Consistent Honor Student'));
 
-      const sealImg = page.locator('section#education img.education-logo-img');
-      assert.equal(await sealImg.count(), 1);
-      assert.equal(await sealImg.isVisible(), true);
+      const sealImgs = page.locator('section#education img.education-logo-img');
+      assert.equal(await sealImgs.count(), 2);
+
+      const ctuSeal = sealImgs.nth(0);
+      assert.equal(await ctuSeal.isVisible(), true);
       assert.equal(
-        await sealImg.getAttribute('alt'),
+        await ctuSeal.getAttribute('alt'),
+        'Cebu Technological University Official Seal',
+      );
+      assert.equal(
+        await ctuSeal.evaluate((el) => el.complete && el.naturalWidth > 0),
+        true,
+        'CTU seal image must load with naturalWidth > 0',
+      );
+
+      const dvrmnhsSeal = sealImgs.nth(1);
+      assert.equal(await dvrmnhsSeal.isVisible(), true);
+      assert.equal(
+        await dvrmnhsSeal.getAttribute('alt'),
         'Don Vicente Rama Memorial National High School Official Seal',
       );
-      const imgLoaded = await sealImg.evaluate((el) => el.complete && el.naturalWidth > 0);
-      assert.equal(imgLoaded, true, 'DVRMNHS seal image must load with naturalWidth > 0');
+      assert.equal(
+        await dvrmnhsSeal.evaluate((el) => el.complete && el.naturalWidth > 0),
+        true,
+        'DVRMNHS seal image must load with naturalWidth > 0',
+      );
       await page.screenshot({ path: 'artifacts/education-light.png', fullPage: true });
     }
 

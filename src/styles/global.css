@@ -1633,13 +1633,9 @@ h2,
 
 .education-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: stretch;
-}
-
-.education-grid--single {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .education-card {

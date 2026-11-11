@@ -13,7 +13,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 │   ├── [activeTab === 'portfolio']  Work#portfolio (SectionHeading 01 H1, Domain/Pillar/Search Controls, 5 Case-Study Split Rows H2)
 │   ├── [activeTab === 'experience'] Experience#experience (SectionHeading 02 H1, Chronological Experience Ledger H2 with honest placeholder badges)
 │   ├── [activeTab === 'skills']     About#skills (Eyebrow 03, H1, Engineering Profile, Architectural Domains Ledger H2, Signature, Specification Matrix H2/H3)
-│   ├── [activeTab === 'education']  Education#education (SectionHeading 04 H1, Academic & Credentials Grid H2 with Official DVRMNHS Seal & STEM Honors Record)
+│   ├── [activeTab === 'education']  Education#education (SectionHeading 04 H1, Reverse-Chronological Academic Ledger H2: CTU Main Campus & DVRMNHS with Official Seals)
 │   └── [activeTab === 'contacts']   Contact#contacts (Eyebrow 05, H1, Lead Dispatch, Availability Specs, Direct Email Card, Repository Directory, Validated Contact Me Form H2)
 ├── Footer (Identity, Role, Monospace Stack & Location Metadata)
 └── BackToTop (Fixed bottom-right structural anchor button)
@@ -57,7 +57,9 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 
 ### `Education.tsx` (`#education`)
 - Renders `<section id="education" aria-labelledby="education-heading">` (`04 / EDUCATION & ACADEMIC RECORD`).
-- Displays `education` from `src/data/portfolio.ts` in a responsive `.education-grid` (`.education-grid--single` when 1 entry is present) with the verified **Don Vicente Rama Memorial National High School (2017 – 2023)** STEM (Senior High School) & SPFL — Special Program in Foreign Language: Spanish Language (`2017 – 2020` Junior High School) academic record, `With High Honors`, `SHS: 97.3% General Average`, and `JHS: 96.5% General Average` badges, optional 1:1 school seal `<picture>` (`/dvrmnhs-logo.webp` and `/dvrmnhs-logo.png`, `alt="Don Vicente Rama Memorial National High School Official Seal"`, `width={72}`, `height={72}`, `loading="lazy"`), structured `TRACK / STRAND (SHS)`, `SPECIAL PROGRAM (JHS · 2017 – 2020)`, and `DISTINCTION & AVERAGE` specification cells, and key academic achievements. Entries without a `logo` omit the seal frame cleanly without broken image placeholders.
+- Displays `education` from `src/data/portfolio.ts` in a reverse-chronological full-width `.education-grid` stack:
+  1. **Cebu Technological University - Main Campus (`2023 – 2027`)**: `Bachelor of Science in Information Technology (BSIT)` under the `College of Computer, Information and Communications Technology`, `CHED TDP-TES Scholar` and `1.48 Current GWA` badges, official 1:1 transparent university seal (`/ctu-logo.webp`, `/ctu-logo.png`, `alt="Cebu Technological University Official Seal"`, `width={72}`, `height={72}`, `loading="lazy"`), structured `PROGRAM & COLLEGE`, `SCHOLARSHIP DISTINCTION`, and `ACADEMIC STANDING & GWA` specification cells, and highlights noting that all production software systems and AI builds showcased in the portfolio were architected, developed, and shipped here.
+  2. **Don Vicente Rama Memorial National High School (`2017 – 2023`)**: STEM (Senior High School) & SPFL — Special Program in Foreign Language: Spanish Language (`2017 – 2020` Junior High School) academic record, `With High Honors`, `SHS: 97.3% General Average`, and `JHS: 96.5% General Average` badges, official 1:1 school seal (`/dvrmnhs-logo.webp`, `/dvrmnhs-logo.png`, `alt="Don Vicente Rama Memorial National High School Official Seal"`), structured `TRACK / STRAND (SHS)`, `SPECIAL PROGRAM (JHS · 2017 – 2020)`, and `DISTINCTION & AVERAGE` specification cells, and key academic achievements.
 
 ### `Contact.tsx` (`#contacts`, legacy anchor `#contact`)
 - Two-column asymmetric dispatch layout (`.contact-grid`) under `05 / CONTACTS & DISPATCH`:

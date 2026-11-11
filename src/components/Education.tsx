@@ -18,10 +18,10 @@ export function Education({ items = education }: EducationProps) {
         number="04"
         label="EDUCATION & ACADEMIC RECORD"
         title="Academic foundation & honors."
-        description="Secondary STEM education, academic distinction, and scientific research achievement."
+        description="Undergraduate Information Technology engineering, scholarship distinction, and secondary STEM & foreign language honors."
       />
 
-      <div className={`education-grid${items.length === 1 ? ' education-grid--single' : ''}`}>
+      <div className="education-grid">
         {items.map((item, index) => {
           const logoSrc = item.logo?.trim();
           const logoWebp = item.logoWebp?.trim();
@@ -94,12 +94,23 @@ export function Education({ items = education }: EducationProps) {
                 </div>
               </div>
 
-              {(item.track || item.specialProgram || item.honors || item.gpa) && (
+              {(item.track ||
+                item.scholarship ||
+                item.specialProgram ||
+                item.honors ||
+                item.gpa ||
+                item.jhsGpa) && (
                 <dl className="education-specs">
                   {item.track && (
                     <div className="education-spec-cell">
-                      <dt>TRACK / STRAND (SHS)</dt>
+                      <dt>{item.specialProgram ? 'TRACK / STRAND (SHS)' : 'PROGRAM & COLLEGE'}</dt>
                       <dd>{item.track}</dd>
+                    </div>
+                  )}
+                  {item.scholarship && (
+                    <div className="education-spec-cell">
+                      <dt>SCHOLARSHIP DISTINCTION</dt>
+                      <dd>{item.scholarship}</dd>
                     </div>
                   )}
                   {item.specialProgram && (
@@ -110,15 +121,24 @@ export function Education({ items = education }: EducationProps) {
                   )}
                   {(item.honors || item.gpa || item.jhsGpa) && (
                     <div className="education-spec-cell">
-                      <dt>DISTINCTION &amp; AVERAGE</dt>
+                      <dt>
+                        {item.scholarship ? 'ACADEMIC STANDING & GWA' : 'DISTINCTION & AVERAGE'}
+                      </dt>
                       <dd>
-                        {[
-                          item.honors ? `Graduated ${item.honors}` : null,
-                          item.gpa ? (item.jhsGpa ? `${item.gpa} (SHS)` : item.gpa) : null,
-                          item.jhsGpa ?? null,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
+                        {item.scholarship
+                          ? [
+                              item.gpa ? `${item.gpa} (General Weighted Average)` : null,
+                              item.honors ? `${item.honors} (${item.period})` : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')
+                          : [
+                              item.honors ? `Graduated ${item.honors}` : null,
+                              item.gpa ? (item.jhsGpa ? `${item.gpa} (SHS)` : item.gpa) : null,
+                              item.jhsGpa ?? null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
                       </dd>
                     </div>
                   )}

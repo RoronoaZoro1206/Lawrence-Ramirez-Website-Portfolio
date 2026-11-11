@@ -30,6 +30,7 @@ export type EducationItem = {
   degree: string;
   track?: string;
   specialProgram?: string;
+  scholarship?: string;
   institution: string;
   period: string;
   location: string;
@@ -382,6 +383,29 @@ export const experiences: ExperienceItem[] = [
 export const education: EducationItem[] = [
   {
     id: 'education-01',
+    degree: 'Bachelor of Science in Information Technology (BSIT)',
+    track:
+      'Bachelor of Science in Information Technology (BSIT) · College of Computer, Information and Communications Technology',
+    scholarship:
+      'CHED TDP-TES Scholar — Commission on Higher Education (Tulong Dunong Program / Tertiary Education Subsidy)',
+    institution: 'Cebu Technological University - Main Campus',
+    period: '2023 – 2027',
+    location: 'Cebu City, Philippines',
+    honors: 'CHED TDP-TES Scholar',
+    gpa: '1.48 Current GWA',
+    summary:
+      'Pursuing a Bachelor of Science in Information Technology at Cebu Technological University - Main Campus as a CHED TDP-TES Scholar while maintaining a 1.48 Current GWA (General Weighted Average). Serves as the primary academic and engineering ground where all production software systems and AI builds showcased in this portfolio were architected, developed, and shipped.',
+    highlights: [
+      'Maintaining a 1.48 Current GWA (General Weighted Average) across software engineering, database systems, and computing coursework (2023 – 2027).',
+      'Awardee and active grantee of the CHED TDP-TES Scholarship (Commission on Higher Education – Tulong Dunong Program / Tertiary Education Subsidy).',
+      'Primary academic and engineering ground where all production software systems and AI builds showcased in this portfolio were architected, developed, and shipped.',
+    ],
+    logo: '/ctu-logo.png',
+    logoWebp: '/ctu-logo.webp',
+    logoAlt: 'Cebu Technological University Official Seal',
+  },
+  {
+    id: 'education-02',
     degree: 'Senior High School (STEM) & Junior High School (SPFL — Spanish Language)',
     track: 'STEM (Science, Technology, Engineering, and Mathematics)',
     specialProgram:
