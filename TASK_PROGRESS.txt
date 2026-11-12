@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-12) - CTU MAIN CAMPUS & DVRMNHS EDUCATION RECORDS & OFFICIAL SEALS VERIFIED
+CURRENT RESUME HERE (2026-11-12) - HERO PORTRAIT EDGE DE-FRINGING, CISCO CYBERSECURITY CERTIFICATION & CTU/DVRMNHS EDUCATION VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,6 +7,10 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
+- 2026-11-12: Diagnosed and Fixed White Edge/Fringe Artifacts on Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Across All 5 Responsive Assets (`public/lawrence-profile-original.png`, `public/lawrence-profile.png`, `public/lawrence-profile-920.webp`, `public/lawrence-profile-460.webp`, `public/lawrence-profile-100.webp`):
+  - Diagnosed the root cause across git history (`06f84fe`, `39f2850`, `2c969b1`, `7160ac0`): semi-transparent boundary pixels from the original bright-background segmentation in `06f84fe` retained premultiplied white/gray RGB values (`RGB ≈ 105–215`) when composited over the `#141619` studio backdrop, and the `45px` upward tuxedo shift in `7160ac0` left a 2–3px serrated seam at `x = 718..755, y = 668..678` and a protruding collar sliver at `x = 384..392, y = 562..585`.
+  - Applied 2D Euclidean distance-field (`distance_transform_edt`) and normalized Gaussian convolution color decontamination strictly to the `1.62%` outer silhouette perimeter (hair/temples, left/right ear rims & earlobes, left/right jaw/neck edges, and right shoulder slope) with `0.0000` interior facial pixel modification.
+  - Regenerated all 5 synchronized PNG/WebP variants in `public/` and verified at 100%–200% zoom.
 - 2026-11-12: Added Cisco Networking Academy — Introduction to Cybersecurity Certification & Interactive Preview Modal (`src/data/portfolio.ts`, `src/components/Education.tsx`, `src/styles/global.css`, `public/certificates/cisco-introduction-to-cybersecurity.png`, `public/certificates/cisco-introduction-to-cybersecurity.webp`, `public/certificates/cisco-introduction-to-cybersecurity.pdf`):
   - Added `CertificationItem` and `export const certifications: CertificationItem[]` in `src/data/portfolio.ts` for **Introduction to Cybersecurity** (`issuer: 'Cisco Networking Academy'`, `recipient: 'Lawrence Ramirez'`, `issuedDate: '05 May 2026'`, `credentialId: 'fda401a8-5c7c-4dc7-adc1-81a9ca5eea90'`, `signatory: 'Lynn Bloomer — Director, Cisco Networking Academy'`).
   - Rendered the uploaded PDF certificate into `2000x1355` PNG and WebP assets under `public/certificates/` and added the `04.1 / VERIFIED TECHNICAL CERTIFICATIONS` subsection in `src/components/Education.tsx` with a 2-column `.certification-card`, `Copy ID` button, and accessible full-resolution certificate inspection modal.
@@ -38,17 +42,17 @@ DONE
 - 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
 LATEST VERIFIED (2026-11-12)
-- npm test: PASS (107/107 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
+- npm test: PASS (108/108 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 38.69 kB CSS + 437.64 kB JS + images).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 43.25 kB CSS + 447.37 kB JS + images).
 - npm run format:check: PASS (All matched files use Prettier code style).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (6 isolated tab pages, verified DVRMNHS education record & official seal image in Light & Dark mode, 5 responsive widths 320px–1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, CTA & browser Back/Forward history navigation, mobile menu close on select, theme persistence across tabs, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations across all tabs).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (6 isolated tab pages, verified CTU & DVRMNHS education records + seals, Cisco Introduction to Cybersecurity certification + preview modal, de-fringed hero portrait assets, 5 responsive widths 320px–1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, CTA & browser Back/Forward history navigation, mobile menu close on select, theme persistence across tabs, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations across all tabs).
 
 CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Await user review of the updated `Education` tab (`Don Vicente Rama Memorial National High School` entry and official school seal), or additional university/experience entries to add to `src/data/portfolio.ts`, before staging, committing, or deploying.
+- Await user review of the de-fringed `FIG. 01 // ENGINEER PROFILE` hero portrait assets, the updated `Education` tab (`Cebu Technological University - Main Campus`, `Don Vicente Rama Memorial National High School`, and `Cisco Networking Academy — Introduction to Cybersecurity` certification), or further portfolio updates before staging, committing, or deploying.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
