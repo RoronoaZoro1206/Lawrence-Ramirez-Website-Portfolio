@@ -186,3 +186,15 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   2. **Back-to-top keeps the tab URL (`src/components/BackToTop.tsx`):** Removed the `pushState('#home')` call; the link `href` now follows `activeTab` via `getTabHref()`.
   3. **Secret scanning on pull requests (`.github/workflows/ci.yml`):** Granted the `secret-scan` job `pull-requests: read` because `gitleaks-action` lists the pull request's commits.
 - **Rationale:** After the tab refactor, `#main` was parsed as an unknown tab route, so activating the skip link on any non-Home tab sent keyboard users back to Home, and Back-to-top rewrote the URL to `#home` while another tab stayed visible (a reload or shared link then opened Home). The Gitleaks job failed with HTTP 403 on every pull request, which kept all Dependabot PRs red. See [[Testing and Accessibility]] and [[Components and Layout]].
+
+## 2026-11-13: Portfolio Improvement Pass (Performance, Accessibility, Sharing, Resilience)
+- **Decision:**
+  1. **WebP screenshots:** Added 1280px WebP copies of the five project screenshots (5.05 MB of PNG down to 281 KB in total) served through `<picture>` with the PNG as fallback; only the first card loads eagerly.
+  2. **Tab pages behave like pages:** Per-tab document titles (`getTabDocumentTitle`), and tab switches use `behavior: 'instant'` because the global `scroll-behavior: smooth` otherwise animated a long scroll through the new page.
+  3. **Certificate modal focus:** Focus moves to Close on open, is trapped while open, and returns to the trigger on close.
+  4. **Back-to-top landmark:** Moved inside `<main>`; it was page content outside any landmark whenever visible. Changed `.page-main > .section:last-child` to `:last-of-type` so the final section still drops its bottom border.
+  5. **ErrorBoundary:** A render error in one tab no longer blanks the whole site.
+  6. **ScrollProgress without `motion`:** Rewritten with `requestAnimationFrame` and a CSS transition plus a small `usePrefersReducedMotion` hook; the production JS bundle fell from about 447 kB to 307 kB (140 kB to 94 kB gzip). The `motion` package stays installed because the retained, unused legacy components still import it.
+  7. **Absolute sharing URLs:** A Vite `transformIndexHtml` plugin uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL` to make `og:image` / `twitter:image` absolute and add `og:url` and a canonical link; `public/robots.txt` added.
+- **Rationale:** Faster loads on mobile data, correct browser-tab and history titles, WCAG 2.1 AA focus handling for the modal, and link previews that show the portrait on social platforms. See [[Architecture]], [[Components and Layout]] and [[Testing and Accessibility]].
+

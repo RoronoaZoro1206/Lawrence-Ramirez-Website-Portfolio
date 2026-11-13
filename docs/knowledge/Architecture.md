@@ -12,11 +12,12 @@ System architecture, stack choices, build pipeline, and security boundaries for 
 ## 2. Directory Structure
 ```text
 src/
-  components/       Presentation components (Header, Hero, Work, ProjectCard, About, Contact, Footer)
+  components/       Presentation components (Header, Hero, Work, ProjectCard, Experience, About, Education, Contact, Footer, BackToTop, ScrollProgress, ErrorBoundary)
   data/             Typed content records (portfolio.ts)
-  lib/              Validation and utility functions (links.ts)
+  lib/              links.ts (destination sanitizer), router.ts (tab routing and titles), contact.ts (form validation),
+                    theme.ts, pillars.ts, motion.ts (reduced-motion hook), social-meta.ts (build-time sharing URLs)
   styles/           Design tokens (tokens.css) and global stylesheets (global.css)
-  App.tsx           Single-page composition and skip link
+  App.tsx           Tab-page composition, skip link, error boundary, document title
   main.tsx          React root entry point and stylesheet imports
 docs/
   design/           Static preview diagrams (portfolio-layout.svg)
@@ -26,6 +27,11 @@ scripts/
   verify-ui.mjs     Automated Playwright browser & accessibility verification suite
 tests/
   links.test.ts     URL and email destination security tests
+  portfolio.test.ts Project and toolkit data contracts
+  sections-and-contact.test.ts  Section data, contact form, router, screenshot and social-meta tests
+public/
+  images/           Project screenshots: PNG originals plus 1280px WebP copies served via <picture>
+  robots.txt        Allows indexing of the whole site
 ```
 
 ## 3. Data Flow & Content Decoupling
@@ -39,4 +45,5 @@ All user-facing text, projects, and personal data reside in [[Components and Lay
 - **Protocol Validation (`src/lib/links.ts`):** Only absolute `https://` URLs are permitted. Relative paths, `javascript:`, `data:`, `file:`, and credentials (`user:pass@host`) produce `undefined` and disable clickable links.
 - **Email Injection Protection:** Email links (`mailto:`) validate email syntax and strictly reject carriage returns (`\r`) or line feeds (`\n`) to prevent mail header injection.
 - **Reverse Tabnabbing:** All external links (`target="_blank"`) enforce `rel="noopener noreferrer"`.
-- **Search Engine Indexing:** `index.html` includes `<meta name="robots" content="noindex, nofollow" />` while in placeholder development status.
+- **Search Engine Indexing:** The site is indexable: `index.html` has no `noindex` directive and `public/robots.txt` allows all paths.
+- **Build-Time Social Meta (`src/lib/social-meta.ts`, `vite.config.ts`):** On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` (a bare hostname) is validated as a plain public hostname and used to make `og:image` / `twitter:image` absolute and to add `og:url` plus a canonical link. Local builds without that variable leave `index.html` unchanged.

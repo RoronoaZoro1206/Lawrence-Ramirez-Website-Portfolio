@@ -39,6 +39,8 @@ The project uses Playwright with `@axe-core/playwright` to conduct automated end
 - **Zero Horizontal Overflow:** Asserts `document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1` across all 5 widths.
 - **Accessibility Violations:** Audits against WCAG 2.0 A/AA, WCAG 2.1 AA, and Best Practices tags via axe-core. Target is **0 violations**.
 - **Keyboard Skip Link Navigation:** Pressing `Tab` from document root focuses the hidden "Skip to content" link, and pressing `Enter` moves active focus to `#main`. Verified on a non-Home tab (`#portfolio`) too: the skip link and Back-to-top button keep the active tab and its URL hash.
-- **Anchor Navigation:** Validates anchor navigation to `#work`, `#about`, `#contact`, and back to top `#home`.
+- **Tab Navigation:** Each tab gets its own document title, starts at the top instantly even when switched from a scrolled position, and Portfolio screenshots load as WebP.
+- **Certificate Modal Focus:** Opening the modal focuses its Close button, Tab and Shift+Tab stay inside, and Escape returns focus to the Inspect button.
+- **Landmarks:** The Back-to-top button is audited while visible and must sit inside a landmark (axe `region`).
 - **CSS Zoom Reflow:** Simulates 200% zoom and verifies no horizontal scrollbar or broken layouts emerge.
 - **Reduced Motion Compliance:** Simulates `prefers-reduced-motion: reduce` and verifies `scrollBehavior` switches to `auto`.

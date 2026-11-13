@@ -10,8 +10,15 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollProgress } from './components/ScrollProgress';
-import { getTabHref, isInPageAnchorHash, resolveTabFromLocation, type TabId } from './lib/router';
+import {
+  getTabDocumentTitle,
+  getTabHref,
+  isInPageAnchorHash,
+  resolveTabFromLocation,
+  type TabId,
+} from './lib/router';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(() => resolveTabFromLocation());
@@ -24,7 +31,7 @@ export default function App() {
       if (isInPageAnchorHash(window.location.hash)) return;
       const nextTab = resolveTabFromLocation();
       setActiveTab(nextTab);
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
 
     window.addEventListener('popstate', syncFromLocation);
@@ -35,13 +42,17 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.title = getTabDocumentTitle(activeTab);
+  }, [activeTab]);
+
   const handleSelectTab = useCallback((nextTab: TabId) => {
     const targetHash = getTabHref(nextTab);
     if (typeof window !== 'undefined') {
       if (window.location.hash !== targetHash) {
         window.history.pushState({ tab: nextTab }, '', targetHash);
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
     setActiveTab(nextTab);
   }, []);
@@ -68,17 +79,20 @@ export default function App() {
       </a>
       <Header activeTab={activeTab} onSelectTab={handleSelectTab} />
       <main id="main" ref={mainRef} tabIndex={-1} className="page-main">
-        {activeTab === 'home' && <Hero onNavigate={handleSelectTab} />}
-        {activeTab === 'portfolio' && (
-          <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
-        )}
-        {activeTab === 'experience' && <Experience onSkillClick={handleSelectSkill} />}
-        {activeTab === 'skills' && <About onSkillClick={handleSelectSkill} />}
-        {activeTab === 'education' && <Education />}
-        {activeTab === 'contacts' && <Contact />}
+        <ErrorBoundary resetKey={activeTab}>
+          {activeTab === 'home' && <Hero onNavigate={handleSelectTab} />}
+          {activeTab === 'portfolio' && (
+            <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
+          )}
+          {activeTab === 'experience' && <Experience onSkillClick={handleSelectSkill} />}
+          {activeTab === 'skills' && <About onSkillClick={handleSelectSkill} />}
+          {activeTab === 'education' && <Education />}
+          {activeTab === 'contacts' && <Contact />}
+        </ErrorBoundary>
+        {/* Inside <main> so the fixed button belongs to a landmark when it is visible. */}
+        <BackToTop activeTab={activeTab} />
       </main>
       <Footer />
-      <BackToTop activeTab={activeTab} />
       <Analytics />
       <SpeedInsights />
     </div>

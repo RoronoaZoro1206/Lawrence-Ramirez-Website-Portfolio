@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   certifications,
   type CertificationItem,
@@ -17,15 +17,44 @@ export function Education({ items = education, certs = certifications }: Educati
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
   const [copiedCertId, setCopiedCertId] = useState<string | null>(null);
 
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // While the certificate modal is open: move focus in, keep Tab inside, restore focus on close.
   useEffect(() => {
     if (!activeCert) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setActiveCert(null);
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focusable = Array.from(
+        modalRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (e.shiftKey && (active === first || !modalRef.current.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (active === last || !modalRef.current.contains(active))) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocused?.focus();
+    };
   }, [activeCert]);
 
   const handleCopyCertId = async (credentialId: string) => {
@@ -343,7 +372,11 @@ export function Education({ items = education, certs = certifications }: Educati
           aria-labelledby="certificate-modal-title"
           onClick={() => setActiveCert(null)}
         >
-          <div className="certificate-modal-dialog" onClick={(e) => e.stopPropagation()}>
+          <div
+            ref={modalRef}
+            className="certificate-modal-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="certificate-modal-header">
               <div className="certificate-modal-meta">
                 <span className="education-index-code">{activeCert.issuer}</span>
@@ -352,6 +385,7 @@ export function Education({ items = education, certs = certifications }: Educati
                 </h2>
               </div>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="certificate-modal-close"
                 onClick={() => setActiveCert(null)}

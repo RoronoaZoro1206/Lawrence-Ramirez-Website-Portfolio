@@ -108,12 +108,16 @@ export function ProjectCard({
 
         <div className={`project-media media-${project.artwork}`}>
           {project.image ? (
-            <img
-              src={project.image}
-              alt={project.imageAlt || project.title}
-              className="project-image"
-              loading="eager"
-            />
+            <picture>
+              {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
+              <img
+                src={project.image}
+                alt={project.imageAlt || project.title}
+                className="project-image"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </picture>
           ) : (
             <ProjectArtwork kind={project.artwork} />
           )}

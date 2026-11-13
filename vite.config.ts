@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { absolutizeSocialMeta } from './src/lib/social-meta.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -24,7 +25,15 @@ function syncProjectImages() {
 syncProjectImages();
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // Vercel exposes the production domain (without protocol) at build time.
+      name: 'absolute-social-meta',
+      transformIndexHtml: (html) =>
+        absolutizeSocialMeta(html, process.env.VERCEL_PROJECT_PRODUCTION_URL),
+    },
+  ],
   server: {
     host: '0.0.0.0',
     port: 3000,

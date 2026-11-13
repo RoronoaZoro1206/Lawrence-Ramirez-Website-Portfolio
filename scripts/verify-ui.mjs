@@ -107,6 +107,17 @@ try {
   assert.equal(new URL(page.url()).hash, '#portfolio', 'Back to top must not rewrite the tab URL');
   assert.equal(await page.locator('section#portfolio').count(), 1);
 
+  // 4b. Switching tabs from a scrolled position must start the new page at the top immediately
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForFunction(() => window.scrollY > 240);
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  assert.equal(await page.locator('section#experience').count(), 1);
+  assert.equal(
+    await page.evaluate(() => window.scrollY),
+    0,
+    'Tab switches must jump to the top instantly instead of smooth-scrolling through the new page',
+  );
+
   for (const [label, hash, sectionId] of [
     ['Portfolio', '#portfolio', 'portfolio'],
     ['Experience', '#experience', 'experience'],
@@ -124,9 +135,27 @@ try {
     assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
     const scrollY = await page.evaluate(() => window.scrollY);
     assert.equal(scrollY, 0, `Expected scrollY=0 after switching to ${label}`);
+    assert.equal(
+      await page.title(),
+      sectionId === 'home'
+        ? 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer'
+        : `${label} — Lawrence Ramirez`,
+      `Expected a dedicated document title on the ${label} tab`,
+    );
 
     if (sectionId === 'portfolio') {
       assert.equal(await page.getByRole('article').count(), 5);
+      const projectImages = page.locator('section#portfolio img.project-image');
+      assert.equal(await projectImages.count(), 5);
+      await page.waitForFunction(() =>
+        [...document.querySelectorAll('img.project-image')].every(
+          (img) => img.complete && img.naturalWidth > 0,
+        ),
+      );
+      const sources = await projectImages.evaluateAll((imgs) => imgs.map((img) => img.currentSrc));
+      for (const src of sources) {
+        assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
+      }
     }
 
     if (sectionId === 'education') {
@@ -200,6 +229,36 @@ try {
         'Cisco certificate preview image must load with naturalWidth > 0',
       );
       await page.screenshot({ path: 'artifacts/education-light.png', fullPage: true });
+
+      // Certificate modal: focus moves in, stays in, and returns to the trigger on close
+      const inspectBtn = page.getByRole('button', { name: /Inspect full certificate/i }).first();
+      await inspectBtn.click();
+      const certDialog = page.getByRole('dialog');
+      await certDialog.waitFor();
+      assert.equal(
+        await page.evaluate(() => document.activeElement?.className),
+        'certificate-modal-close',
+        'Opening the certificate modal must move focus to its Close button',
+      );
+      await page.keyboard.press('Tab');
+      assert.equal(
+        await page.evaluate(() => !!document.activeElement?.closest('.certificate-modal-dialog')),
+        true,
+        'Tab must keep focus inside the certificate modal',
+      );
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(
+        await page.evaluate(() => !!document.activeElement?.closest('.certificate-modal-dialog')),
+        true,
+        'Shift+Tab must keep focus inside the certificate modal',
+      );
+      await page.keyboard.press('Escape');
+      await certDialog.waitFor({ state: 'detached' });
+      assert.equal(
+        await inspectBtn.evaluate((el) => el === document.activeElement),
+        true,
+        'Closing the certificate modal must return focus to the Inspect button',
+      );
     }
 
     const tabAxe = await new AxeBuilder({ page })

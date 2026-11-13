@@ -7,6 +7,7 @@ export type Project = {
   highlights: string[];
   artwork: 'interface' | 'structure' | 'systems';
   image?: string;
+  imageWebp?: string;
   imageAlt?: string;
   placeholder?: boolean;
   url?: string;
@@ -127,6 +128,7 @@ export const projects: Project[] = [
     ],
     artwork: 'interface',
     image: '/images/BananaVision.png',
+    imageWebp: '/images/BananaVision.webp',
     imageAlt: 'BananaVision banana classification and spoilage prediction system',
     url: 'https://github.com/BlackShark404/BananaVision',
     sourceUrl: 'https://github.com/BlackShark404/BananaVision',
@@ -160,6 +162,7 @@ export const projects: Project[] = [
     ],
     artwork: 'structure',
     image: '/images/CebuCityReplica.png',
+    imageWebp: '/images/CebuCityReplica.webp',
     imageAlt: 'Cebu City Government Portal Replica',
     url: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Cebu-City-Government-Replica-Website',
@@ -194,6 +197,7 @@ export const projects: Project[] = [
     ],
     artwork: 'systems',
     image: '/images/FingerprintAttendanceSystem.png',
+    imageWebp: '/images/FingerprintAttendanceSystem.webp',
     imageAlt: 'Biometric Fingerprint Attendance & Verification System',
     url: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Fingerprint-Scanner-Attendance',
@@ -229,6 +233,7 @@ export const projects: Project[] = [
     ],
     artwork: 'structure',
     image: '/images/CtuSupremeShareSSG.png',
+    imageWebp: '/images/CtuSupremeShareSSG.webp',
     imageAlt: 'SupremeShare — SSG Equipment Borrowing Tracker System',
     url: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
     sourceUrl: 'https://github.com/RoronoaZoro1206/Equipment-Borrowing-Tracker-System-for-SSG',
@@ -260,6 +265,7 @@ export const projects: Project[] = [
     ],
     artwork: 'interface',
     image: '/images/NCIP.png',
+    imageWebp: '/images/NCIP.webp',
     imageAlt: 'NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker',
     url: 'https://github.com/RoronoaZoro1206/NCIP-REGION7-Indigenous-People-Information-and-Tracker',
     sourceUrl:

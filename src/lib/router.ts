@@ -111,6 +111,15 @@ export function resolveTabFromLocation(loc?: {
   return 'home';
 }
 
+const HOME_DOCUMENT_TITLE = 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer';
+
+/** Each isolated tab page gets its own document title (browser tab, history, screen readers). */
+export function getTabDocumentTitle(tab: TabId): string {
+  if (tab === 'home') return HOME_DOCUMENT_TITLE;
+  const label = TAB_ITEMS.find((item) => item.id === tab)?.label ?? tab;
+  return `${label} — Lawrence Ramirez`;
+}
+
 /**
  * True when a URL hash targets an in-page anchor (e.g. the `#main` skip-link target)
  * rather than a tab route. Such fragments must never change or reset the active tab.

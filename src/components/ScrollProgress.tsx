@@ -1,20 +1,49 @@
-import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { usePrefersReducedMotion } from '../lib/motion';
 
 /**
  * Top viewport scroll progress indicator.
- * Smooth spring-interpolated progress via motion/react.
+ * Updated once per animation frame from the scroll position; smoothing is a CSS transition.
  * Suppressed under prefers-reduced-motion.
  */
 export function ScrollProgress() {
-  const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 280,
-    damping: 30,
-    restDelta: 0.001,
-  });
+  const shouldReduceMotion = usePrefersReducedMotion();
+  const barRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [shouldReduceMotion]);
 
   if (shouldReduceMotion) return null;
 
-  return <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />;
+  return (
+    <div
+      ref={barRef}
+      className="scroll-progress-bar"
+      style={{ transform: 'scaleX(0)' }}
+      aria-hidden="true"
+    />
+  );
 }

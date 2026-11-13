@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useReducedMotion } from 'motion/react';
+import { usePrefersReducedMotion } from '../lib/motion';
 import { getTabHref, type TabId } from '../lib/router';
 import { Icon } from './Icon';
 
 export function BackToTop({ activeTab = 'home' }: { activeTab?: TabId }) {
   const [isVisible, setIsVisible] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const onScroll = () => {

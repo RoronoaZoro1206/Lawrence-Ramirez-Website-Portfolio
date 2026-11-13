@@ -22,7 +22,9 @@ import {
   submitContactForm,
   validateContactForm,
 } from '../src/lib/contact.ts';
+import { absolutizeSocialMeta, resolveProductionOrigin } from '../src/lib/social-meta.ts';
 import {
+  getTabDocumentTitle,
   getTabHref,
   isInPageAnchorHash,
   isValidTabId,
@@ -522,4 +524,78 @@ test('isInPageAnchorHash separates in-page anchors from tab routes so they never
   assert.equal(isInPageAnchorHash('#'), false);
   assert.equal(isInPageAnchorHash(undefined), false);
   assert.equal(isInPageAnchorHash(null), false);
+});
+
+test('getTabDocumentTitle gives every tab page its own document title', () => {
+  assert.equal(
+    getTabDocumentTitle('home'),
+    'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer',
+  );
+  assert.equal(getTabDocumentTitle('portfolio'), 'Portfolio — Lawrence Ramirez');
+  assert.equal(getTabDocumentTitle('experience'), 'Experience — Lawrence Ramirez');
+  assert.equal(getTabDocumentTitle('skills'), 'Skills — Lawrence Ramirez');
+  assert.equal(getTabDocumentTitle('education'), 'Education — Lawrence Ramirez');
+  assert.equal(getTabDocumentTitle('contacts'), 'Contacts — Lawrence Ramirez');
+  assert.equal(new Set(TAB_IDS.map(getTabDocumentTitle)).size, TAB_IDS.length);
+});
+
+test('project screenshots ship an optimized WebP next to the PNG fallback', () => {
+  for (const project of projects) {
+    assert.ok(project.image, `${project.id} must keep its PNG fallback`);
+    assert.ok(project.imageWebp, `${project.id} must reference a WebP screenshot`);
+    assert.match(project.imageWebp, /^\/images\/[A-Za-z0-9-]+\.webp$/);
+    const pngPath = resolve(process.cwd(), 'public', project.image.replace(/^\//, ''));
+    const webpPath = resolve(process.cwd(), 'public', project.imageWebp.replace(/^\//, ''));
+    assert.equal(existsSync(webpPath), true, `${project.imageWebp} must exist in public/`);
+    assert.ok(
+      statSync(webpPath).size < statSync(pngPath).size,
+      `${project.imageWebp} must be smaller than its PNG fallback`,
+    );
+    assert.ok(statSync(webpPath).size < 200 * 1024, `${project.imageWebp} must stay under 200 KiB`);
+  }
+});
+
+const SOCIAL_HTML = [
+  '<head>',
+  '<meta property="og:image" content="/lawrence-profile.png" />',
+  '<meta name="twitter:image" content="/lawrence-profile.png" />',
+  '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />',
+  '</head>',
+].join('\n');
+
+test('resolveProductionOrigin accepts plain hostnames only', () => {
+  assert.equal(resolveProductionOrigin('my-site.com'), 'https://my-site.com');
+  assert.equal(
+    resolveProductionOrigin('Lawrence-Portfolio.vercel.app'),
+    'https://lawrence-portfolio.vercel.app',
+  );
+  assert.equal(resolveProductionOrigin(undefined), undefined);
+  assert.equal(resolveProductionOrigin(''), undefined);
+  assert.equal(resolveProductionOrigin('https://my-site.com'), undefined);
+  assert.equal(resolveProductionOrigin('my-site.com/path'), undefined);
+  assert.equal(resolveProductionOrigin('user:pass@my-site.com'), undefined);
+  assert.equal(resolveProductionOrigin('my-site.com" onload="x'), undefined);
+  assert.equal(resolveProductionOrigin('localhost'), undefined);
+});
+
+test('absolutizeSocialMeta makes sharing images absolute and adds canonical tags only for a valid production host', () => {
+  const html = absolutizeSocialMeta(SOCIAL_HTML, 'my-site.com');
+  assert.ok(
+    html.includes(
+      '<meta property="og:image" content="https://my-site.com/lawrence-profile.png" />',
+    ),
+  );
+  assert.ok(
+    html.includes(
+      '<meta name="twitter:image" content="https://my-site.com/lawrence-profile.png" />',
+    ),
+  );
+  assert.ok(html.includes('<meta property="og:url" content="https://my-site.com/" />'));
+  assert.ok(html.includes('<link rel="canonical" href="https://my-site.com/" />'));
+  // Non-social relative references stay untouched
+  assert.ok(html.includes('href="/favicon.svg"'));
+
+  // Without a valid host (local builds) the document is returned unchanged
+  assert.equal(absolutizeSocialMeta(SOCIAL_HTML, undefined), SOCIAL_HTML);
+  assert.equal(absolutizeSocialMeta(SOCIAL_HTML, 'javascript:alert(1)'), SOCIAL_HTML);
 });

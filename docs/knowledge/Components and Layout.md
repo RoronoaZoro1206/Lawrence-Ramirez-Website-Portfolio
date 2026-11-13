@@ -8,15 +8,15 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ├── ScrollProgress (2px top reading progress bar)
 ├── Skip Link (a.skip-link -> #main)
 ├── Header (Persistent Wordmark, Mobile Menu Toggle, Tab links: Home, Portfolio, Experience, Skills, Education, Contacts, ThemeToggle)
-├── main#main.page-main (Renders ONLY the active tab's section view at any time)
+├── main#main.page-main (Renders ONLY the active tab's section view, wrapped in ErrorBoundary keyed by the active tab)
 │   ├── [activeTab === 'home']       Hero#home (Eyebrow 00, H1, Focus, Introduction, Metadata Strip, Actions, HeroPortrait)
 │   ├── [activeTab === 'portfolio']  Work#portfolio (SectionHeading 01 H1, Domain/Pillar/Search Controls, 5 Case-Study Split Rows H2)
 │   ├── [activeTab === 'experience'] Experience#experience (SectionHeading 02 H1, Chronological Experience Ledger H2 with honest placeholder badges)
 │   ├── [activeTab === 'skills']     About#skills (Eyebrow 03, H1, Engineering Profile, Architectural Domains Ledger H2, Signature, Specification Matrix H2/H3)
 │   ├── [activeTab === 'education']  Education#education (SectionHeading 04 H1, Reverse-Chronological Academic Ledger H2: CTU Main Campus & DVRMNHS with Official Seals)
-│   └── [activeTab === 'contacts']   Contact#contacts (Eyebrow 05, H1, Lead Dispatch, Availability Specs, Direct Email Card, Repository Directory, Validated Contact Me Form H2)
-├── Footer (Identity, Role, Monospace Stack & Location Metadata)
-└── BackToTop (Fixed bottom-right structural anchor button)
+│   ├── [activeTab === 'contacts']   Contact#contacts (Eyebrow 05, H1, Lead Dispatch, Availability Specs, Direct Email Card, Repository Directory, Validated Contact Me Form H2)
+│   └── BackToTop (Fixed bottom-right button; inside <main> so it belongs to a landmark when visible)
+└── Footer (Identity, Role, Monospace Stack & Location Metadata)
 ```
 
 ## 2. Component Descriptions
@@ -45,6 +45,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
   - **4-Pillar Filter Bar** (`role="tablist"`): All Pillars, Languages, Frameworks & Libraries, Databases, Methodologies & Concepts.
   - **Keyword Search Input**: Instant client-side filtering across title, description, category, highlights, and technology tags.
 - Each `ProjectCard` (`<article className="project-card project-row">`) uses an asymmetric 2-column split row (`minmax(280px, 0.92fr) 1.28fr` on desktop).
+- Screenshots render through `<picture>`: a 1280px WebP (`imageWebp`, about 22–95 KiB) with the original PNG (`image`, up to 1.5 MB) as fallback. The first card loads eagerly; the rest load lazily.
 
 ### `Experience.tsx` (`#experience`)
 - Renders `<section id="experience" aria-labelledby="experience-heading">` (`02 / PROFESSIONAL EXPERIENCE`).
@@ -61,7 +62,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
   1. **Cebu Technological University - Main Campus (`2023 – 2027`)**: `Bachelor of Science in Information Technology (BSIT)` under the `College of Computer, Information and Communications Technology`, `CHED TDP-TES Scholar` and `1.48 Current GWA` badges, official 1:1 transparent university seal (`/ctu-logo.webp`, `/ctu-logo.png`, `alt="Cebu Technological University Official Seal"`, `width={72}`, `height={72}`, `loading="lazy"`), structured `PROGRAM & COLLEGE`, `SCHOLARSHIP DISTINCTION`, and `ACADEMIC STANDING & GWA` specification cells, and highlights noting that all production software systems and AI builds showcased in the portfolio were architected, developed, and shipped here.
   2. **Don Vicente Rama Memorial National High School (`2017 – 2023`)**: STEM (Senior High School) & SPFL — Special Program in Foreign Language: Spanish Language (`2017 – 2020` Junior High School) academic record, `With High Honors`, `SHS: 97.3% General Average`, and `JHS: 96.5% General Average` badges, official 1:1 school seal (`/dvrmnhs-logo.webp`, `/dvrmnhs-logo.png`, `alt="Don Vicente Rama Memorial National High School Official Seal"`), structured `TRACK / STRAND (SHS)`, `SPECIAL PROGRAM (JHS · 2017 – 2020)`, and `DISTINCTION & AVERAGE` specification cells, and key academic achievements.
 - Renders a dedicated **Certifications & Professional Credentials** subsection (`.certifications-subsection`, `04.1 / VERIFIED TECHNICAL CERTIFICATIONS`) displaying `certifications` from `src/data/portfolio.ts`:
-  - **Cisco Networking Academy — Introduction to Cybersecurity (`05 May 2026`, `Cert ID: fda401a8-5c7c-4dc7-adc1-81a9ca5eea90`, signed by `Lynn Bloomer, Director`)** in a 2-column split card (`.certification-card`) with an interactive `<picture>` preview (`/certificates/cisco-introduction-to-cybersecurity.webp` and `.png`), a `Copy ID` button, and an accessible full-resolution certificate inspection modal (`role="dialog"`, `aria-modal="true"`).
+  - **Cisco Networking Academy — Introduction to Cybersecurity (`05 May 2026`, `Cert ID: fda401a8-5c7c-4dc7-adc1-81a9ca5eea90`, signed by `Lynn Bloomer, Director`)** in a 2-column split card (`.certification-card`) with an interactive `<picture>` preview (`/certificates/cisco-introduction-to-cybersecurity.webp` and `.png`), a `Copy ID` button, and an accessible full-resolution certificate inspection modal (`role="dialog"`, `aria-modal="true"`). Opening it moves focus to its Close button, Tab and Shift+Tab stay inside it, and closing it (Escape, backdrop or Close) returns focus to the Inspect button.
 
 ### `Contact.tsx` (`#contacts`, legacy anchor `#contact`)
 - Two-column asymmetric dispatch layout (`.contact-grid`) under `05 / CONTACTS & DISPATCH`:
@@ -70,11 +71,14 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 
 ### `Footer.tsx` & `BackToTop.tsx` & `ScrollProgress.tsx`
 - `Footer.tsx`: Structural footer displaying developer name, role, and monospace build metadata (`REACT 19 · TYPESCRIPT · CEBU, PHILIPPINES`).
-- `BackToTop.tsx`: Clean structural button fixed at bottom-right (`40x40px`, `1px solid var(--color-border)`) appearing after `240px` scroll, smoothly returning to the top of the current tab page (`href` follows `activeTab`; it never rewrites the tab URL).
-- `ScrollProgress.tsx`: Subtle `2px` solid `--color-accent` reading progress bar at the top of the viewport, disabled under `prefers-reduced-motion`.
+- `BackToTop.tsx`: Clean structural button fixed at bottom-right (`40x40px`, `1px solid var(--color-border)`) appearing after `240px` scroll, smoothly returning to the top of the current tab page (`href` follows `activeTab`; it never rewrites the tab URL). Rendered as the last child of `<main>`, which is why the last-section border rule uses `.page-main > .section:last-of-type`.
+- `ScrollProgress.tsx`: Subtle `2px` solid `--color-accent` reading progress bar at the top of the viewport, disabled under `prefers-reduced-motion`. Updated once per animation frame from the scroll position with a short CSS transition (no animation library).
+- `ErrorBoundary.tsx`: Wraps the active tab page. If a page throws while rendering, it shows a styled `ERR / PAGE UNAVAILABLE` fallback with a Reload button while the header, navigation and footer stay usable; switching tabs (`resetKey`) clears the error.
 
 ### Theme & Utilities (`src/lib/theme.ts`, `src/lib/links.ts`, `src/lib/contact.ts`, `src/lib/pillars.ts`, `Icon.tsx`)
 - `theme.ts`: Custom hook `useTheme()` managing system preference detection, manual toggle, `data-theme` attribute synchronization, `meta[name="theme-color"]` updates (`#f8f7f4` light / `#09090b` dark), and `localStorage` persistence.
 - `links.ts`: Strict URL and email sanitizer enforcing absolute HTTPS destinations and RFC-compliant `mailto:` syntax.
 - `contact.ts`: Validation, CRLF/control-character sanitization, endpoint resolution (`VITE_CONTACT_ENDPOINT`), and `mailto:` fallback dispatch for the Contact Me form.
 - `pillars.ts`: Maps technology tags into the 4 core engineering pillars (`language`, `framework`, `database`, `concept`).
+- `router.ts`: Resolves the active tab from hash, query or path; `getTabDocumentTitle()` gives each tab its own document title (`Portfolio — Lawrence Ramirez`, …); `isInPageAnchorHash()` keeps in-page anchors such as `#main` from changing tabs.
+- `motion.ts`: `usePrefersReducedMotion()` reads `prefers-reduced-motion` via `useSyncExternalStore`, replacing the `motion` library in the live components.
