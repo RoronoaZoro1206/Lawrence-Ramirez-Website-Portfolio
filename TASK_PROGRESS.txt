@@ -7,9 +7,9 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
-- 2026-11-13: Applied Dependabot updates #1, #4, #5 directly on `master` (authored by the owner; the PR #1 branch had been rebased onto the rewritten-away commit `cc6d328`, so it was not merged as-is):
+- 2026-11-13: Applied Dependabot updates #1, #4, #5 and then #6, #7 directly on `master` (authored by the owner; the PR #1 branch had been rebased onto the rewritten-away commit `cc6d328`, so it was not merged as-is):
   - CI: `actions/checkout` v4 -> v7, `actions/setup-node` v4 -> v7, `gitleaks/gitleaks-action` v2 -> v3 (v2 runs on the retired Node 20 runtime). PR #1's own CI run on these versions passed Build & Test and Secret Scanning.
-  - npm: `@vercel/speed-insights` 2.1.0, `lucide-react` 1.69.0, `motion` 14.9.1, `@axe-core/playwright` 4.14.0, `@playwright/test` 1.65.0, `@vitejs/plugin-react` 6.2.1, `vite` 8.3.6 (exact versions from the PRs). `npm audit`: 0 vulnerabilities.
+  - npm: `@vercel/speed-insights` 2.1.0, `lucide-react` 1.69.0, `motion` 14.9.1, `@axe-core/playwright` 4.14.0, `@playwright/test` 1.65.0, `@vitejs/plugin-react` 6.2.1, `vite` 8.3.6 (exact versions from the PRs). Follow-up PRs #6/#7: `vite` 8.3.7, `@vitejs/plugin-react` 6.3.0, `lucide-react` 1.71.0, `motion` 14.12.0. `npm audit`: 0 vulnerabilities. Dependabot auto-closed #1, #4, #5 after the push; CI on master passed with checkout v7, setup-node v7 and gitleaks v3.
 - 2026-11-13: Portfolio Improvement Pass (`master` commits `7160663` + review follow-up):
   - WebP project screenshots (`public/images/*.webp` at the PNGs' full resolution; 5.05 MB of PNG -> 429 KB) via `<picture>` in `src/components/ProjectCard.tsx`; first card eager, others lazy.
   - Per-tab document titles (`getTabDocumentTitle` in `src/lib/router.ts`); tab switches jump to the top with `behavior: 'instant'` (global smooth scrolling had animated a long scroll through the new page).
@@ -74,7 +74,7 @@ CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- All work is on `master`; Dependabot PRs #1, #4, #5 should auto-close once Dependabot sees the updated versions (close them manually if they linger).
+- All work is on `master`; no Dependabot PRs pending after #6/#7 auto-close (close them manually if they linger).
 - Still awaiting owner input: real Experience timeline (remove `placeholder: true`).
 
 ---

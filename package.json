@@ -20,8 +20,8 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
-    "lucide-react": "^1.69.0",
-    "motion": "^14.9.1",
+    "lucide-react": "^1.71.0",
+    "motion": "^14.12.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -31,9 +31,9 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.2.1",
+    "@vitejs/plugin-react": "^6.3.0",
     "prettier": "3.9.10",
     "typescript": "~5.9.3",
-    "vite": "^8.3.6"
+    "vite": "^8.3.7"
   }
 }
