@@ -7,6 +7,9 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
+- 2026-11-13: Applied Dependabot updates #1, #4, #5 directly on `master` (authored by the owner; the PR #1 branch had been rebased onto the rewritten-away commit `cc6d328`, so it was not merged as-is):
+  - CI: `actions/checkout` v4 -> v7, `actions/setup-node` v4 -> v7, `gitleaks/gitleaks-action` v2 -> v3 (v2 runs on the retired Node 20 runtime). PR #1's own CI run on these versions passed Build & Test and Secret Scanning.
+  - npm: `@vercel/speed-insights` 2.1.0, `lucide-react` 1.69.0, `motion` 14.9.1, `@axe-core/playwright` 4.14.0, `@playwright/test` 1.65.0, `@vitejs/plugin-react` 6.2.1, `vite` 8.3.6 (exact versions from the PRs). `npm audit`: 0 vulnerabilities.
 - 2026-11-13: Portfolio Improvement Pass (`master` commits `7160663` + review follow-up):
   - WebP project screenshots (`public/images/*.webp` at the PNGs' full resolution; 5.05 MB of PNG -> 429 KB) via `<picture>` in `src/components/ProjectCard.tsx`; first card eager, others lazy.
   - Per-tab document titles (`getTabDocumentTitle` in `src/lib/router.ts`); tab switches jump to the top with `behavior: 'instant'` (global smooth scrolling had animated a long scroll through the new page).
@@ -60,9 +63,9 @@ DONE
 LATEST VERIFIED (2026-11-13, improvement pass)
 - npm test: PASS (115/115).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (index.html + 43.46 kB CSS + 308.16 kB JS).
+- npm run build: PASS (index.html + 43.46 kB CSS + 308.23 kB JS) on the updated dependencies.
 - npm run format:check: PASS.
-- npm run test:ui (production preview, Linux Chromium): PASS, 0 Axe WCAG 2.1 AA / best-practice violations across all tabs.
+- npm run test:ui (production preview, Linux Chromium, Playwright 1.65 + axe 4.14): PASS, 0 Axe WCAG 2.1 AA / best-practice violations across all tabs.
 - `graphify update .`: ran in the cloud container (636 nodes, 843 edges); `graphify-out/` is gitignored so it is not committed.
 
 CLEANUP / LIMITS
@@ -71,9 +74,7 @@ CLEANUP / LIMITS
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Local `master` holds the rewritten skip-link commit `54f098e` (no Claude co-author trailer) plus the improvement-pass commits; publishing needs a force-push replacing `cc6d328` on GitHub, which requires the owner's explicit confirmation.
-- Optional cleanup on GitHub (owner confirmation needed): delete branch `claude/wonderful-wright-octac7` (holds a Claude-authored copy of the skip-link fix).
-- Run `graphify update .` and the ICM store locally after pulling.
+- All work is on `master`; Dependabot PRs #1, #4, #5 should auto-close once Dependabot sees the updated versions (close them manually if they linger).
 - Still awaiting owner input: real Experience timeline (remove `placeholder: true`).
 
 ---
