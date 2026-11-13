@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-12) - HERO PORTRAIT EDGE DE-FRINGING, CISCO CYBERSECURITY CERTIFICATION & CTU/DVRMNHS EDUCATION VERIFIED
+CURRENT RESUME HERE (2026-11-13) - SITE HEALTH CHECK: SKIP-LINK / BACK-TO-TOP TAB FIXES & PR SECRET-SCAN PERMISSION VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,6 +7,12 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
+- 2026-11-13: Site Health Check (cloud session on branch `claude/wonderful-wright-octac7`; `master` untouched):
+  - Fixed `Skip to content` resetting any non-Home tab to Home: `src/App.tsx` now focuses `<main>` via a ref without changing the hash, and `isInPageAnchorHash()` in `src/lib/router.ts` makes `hashchange`/`popstate` ignore non-tab fragments.
+  - Fixed `src/components/BackToTop.tsx` rewriting the URL to `#home` while another tab stayed visible; its `href` now follows `activeTab`.
+  - Fixed `.github/workflows/ci.yml` `secret-scan` job failing with HTTP 403 on every pull request (added `pull-requests: read`); this is what keeps Dependabot PRs #1, #4, #5 red.
+  - Added regression coverage: `isInPageAnchorHash` unit test (109 total) and step 4a in `scripts/verify-ui.mjs` (skip link + back-to-top on `#portfolio`), confirmed failing on the unfixed build.
+  - Corrected stale `README.md` statements (port 3000, Node >= 22.12, Vercel hosting, contact form, analytics) and synced `docs/knowledge/` notes.
 - 2026-11-12: Diagnosed and Fixed White Edge/Fringe Artifacts on Hero Portrait (`FIG. 01 // ENGINEER PROFILE`) Across All 5 Responsive Assets (`public/lawrence-profile-original.png`, `public/lawrence-profile.png`, `public/lawrence-profile-920.webp`, `public/lawrence-profile-460.webp`, `public/lawrence-profile-100.webp`):
   - Diagnosed the root cause across git history (`06f84fe`, `39f2850`, `2c969b1`, `7160ac0`): semi-transparent boundary pixels from the original bright-background segmentation in `06f84fe` retained premultiplied white/gray RGB values (`RGB ≈ 105–215`) when composited over the `#141619` studio backdrop, and the `45px` upward tuxedo shift in `7160ac0` left a 2–3px serrated seam at `x = 718..755, y = 668..678` and a protruding collar sliver at `x = 384..392, y = 562..585`.
   - Applied 2D Euclidean distance-field (`distance_transform_edt`) and normalized Gaussian convolution color decontamination strictly to the `1.62%` outer silhouette perimeter (hair/temples, left/right ear rims & earlobes, left/right jaw/neck edges, and right shoulder slope) with `0.0000` interior facial pixel modification.
@@ -41,18 +47,22 @@ DONE
 - 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories.
 - 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
-LATEST VERIFIED (2026-11-12)
-- npm test: PASS (108/108 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
+LATEST VERIFIED (2026-11-13)
+- npm test: PASS (109/109 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 43.25 kB CSS + 447.37 kB JS + images).
+- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 43.25 kB CSS + 447.50 kB JS + images).
 - npm run format:check: PASS (All matched files use Prettier code style).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview): PASS (6 isolated tab pages, verified CTU & DVRMNHS education records + seals, Cisco Introduction to Cybersecurity certification + preview modal, de-fringed hero portrait assets, 5 responsive widths 320px–1440px zero overflow, 200% CSS zoom reflow, keyboard skip link, CTA & browser Back/Forward history navigation, mobile menu close on select, theme persistence across tabs, Contact Form validation, reduced motion, 0 Axe WCAG 2.1 AA violations across all tabs).
+- npm run test:ui (`scripts/verify-ui.mjs` against production preview, Linux Chromium): PASS (all prior checks plus skip link and back-to-top staying on the active tab; 0 Axe WCAG 2.1 AA violations across all tabs).
+- `graphify update .`: ran in the cloud container (619 nodes, 803 edges, 81 communities) but `graphify-out/` is gitignored, so that output was not kept. ICM memory storage: not run (see CLEANUP / LIMITS).
 
 CLEANUP / LIMITS
+- Cloud session limits (2026-11-13): the `icm` CLI is not installed in the cloud container and `graphify-out/` is gitignored, so the ICM memory store and the local graph refresh must be run on the local machine after pulling.
+- Open content gaps needing owner input: both Experience entries are still `placeholder: true` with `Timeline coming soon`; `og:image` / `twitter:image` in `index.html` are relative (`/lawrence-profile.png`) and need the production domain to become absolute URLs.
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Await user review of the de-fringed `FIG. 01 // ENGINEER PROFILE` hero portrait assets, the updated `Education` tab (`Cebu Technological University - Main Campus`, `Don Vicente Rama Memorial National High School`, and `Cisco Networking Academy — Introduction to Cybersecurity` certification), or further portfolio updates before staging, committing, or deploying.
+- Review branch `claude/wonderful-wright-octac7` (skip-link / back-to-top fixes, CI secret-scan permission, README sync) and merge it into `master` when approved; then re-run Dependabot PRs #1, #4, #5 and run `graphify update .` plus the ICM store locally.
+- Still awaiting owner input: real Experience timeline (remove `placeholder: true`) and the production domain for absolute social-sharing image URLs.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)

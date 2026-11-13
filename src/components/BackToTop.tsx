@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { getTabHref, type TabId } from '../lib/router';
 import { Icon } from './Icon';
 
-export function BackToTop() {
+export function BackToTop({ activeTab = 'home' }: { activeTab?: TabId }) {
   const [isVisible, setIsVisible] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -23,14 +24,11 @@ export function BackToTop() {
       top: 0,
       behavior: shouldReduceMotion ? 'auto' : 'smooth',
     });
-    if (window.location.hash !== '#home') {
-      window.history.pushState(null, '', '#home');
-    }
   };
 
   return (
     <a
-      href="#home"
+      href={getTabHref(activeTab)}
       onClick={handleClick}
       className={`back-to-top-button ${isVisible ? 'is-visible' : ''}`}
       aria-label="Back to top"
