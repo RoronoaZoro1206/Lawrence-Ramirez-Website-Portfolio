@@ -70,7 +70,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 
 ### `Footer.tsx` & `BackToTop.tsx` & `ScrollProgress.tsx`
 - `Footer.tsx`: Structural footer displaying developer name, role, and monospace build metadata (`REACT 19 · TYPESCRIPT · CEBU, PHILIPPINES`).
-- `BackToTop.tsx`: Clean structural button fixed at bottom-right (`40x40px`, `1px solid var(--color-border)`) appearing after `240px` scroll, smoothly returning to `#home`.
+- `BackToTop.tsx`: Clean structural button fixed at bottom-right (`40x40px`, `1px solid var(--color-border)`) appearing after `240px` scroll, smoothly returning to the top of the current tab page (`href` follows `activeTab`; it never rewrites the tab URL).
 - `ScrollProgress.tsx`: Subtle `2px` solid `--color-accent` reading progress bar at the top of the viewport, disabled under `prefers-reduced-motion`.
 
 ### Theme & Utilities (`src/lib/theme.ts`, `src/lib/links.ts`, `src/lib/contact.ts`, `src/lib/pillars.ts`, `Icon.tsx`)

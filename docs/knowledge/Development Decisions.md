@@ -180,4 +180,9 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   3. **Synchronized Multi-Resolution Asset Regeneration (`public/`):** Regenerated `public/lawrence-profile-original.png` (`1024x1024`), `public/lawrence-profile.png` (`1024x1024`), `public/lawrence-profile-920.webp` (`920x920`), `public/lawrence-profile-460.webp` (`460x460`), and `public/lawrence-profile-100.webp` (`100x100`) using Lanczos resampling.
 - **Rationale:** Eliminates all bright cutout halos, white hair ends, and ear/neck/shoulder edge artifacts at 100%–200% zoom while preserving the exact `7160ac0` facial identity, balanced studio lighting, and formal tuxedo attire.
 
-
+## 2026-11-13: In-Page Anchors Must Not Reset the Active Tab (Skip Link & Back-to-Top) & PR Secret-Scan Permission
+- **Decision:**
+  1. **Skip link keeps the current tab (`src/App.tsx`, `src/lib/router.ts`):** The `Skip to content` link (`href="#main"`) now focuses `<main>` through a ref instead of changing the URL hash. Added `isInPageAnchorHash()` so `hashchange`/`popstate` ignore any fragment that is not a tab route.
+  2. **Back-to-top keeps the tab URL (`src/components/BackToTop.tsx`):** Removed the `pushState('#home')` call; the link `href` now follows `activeTab` via `getTabHref()`.
+  3. **Secret scanning on pull requests (`.github/workflows/ci.yml`):** Granted the `secret-scan` job `pull-requests: read` because `gitleaks-action` lists the pull request's commits.
+- **Rationale:** After the tab refactor, `#main` was parsed as an unknown tab route, so activating the skip link on any non-Home tab sent keyboard users back to Home, and Back-to-top rewrote the URL to `#home` while another tab stayed visible (a reload or shared link then opened Home). The Gitleaks job failed with HTTP 403 on every pull request, which kept all Dependabot PRs red. See [[Testing and Accessibility]] and [[Components and Layout]].

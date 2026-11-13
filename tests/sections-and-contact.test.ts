@@ -24,6 +24,7 @@ import {
 } from '../src/lib/contact.ts';
 import {
   getTabHref,
+  isInPageAnchorHash,
   isValidTabId,
   normalizeTabToken,
   resolveTabFromLocation,
@@ -503,4 +504,22 @@ test('resolveTabFromLocation defaults to home and resolves hash, query, and path
     resolveTabFromLocation({ pathname: '/unknown', hash: '#invalid', search: '?tab=bad' }),
     'home',
   );
+});
+
+test('isInPageAnchorHash separates in-page anchors from tab routes so they never reset the active tab', () => {
+  // In-page fragments (skip link target, arbitrary anchors) are not tab routes
+  assert.equal(isInPageAnchorHash('#main'), true);
+  assert.equal(isInPageAnchorHash('#contact-title'), true);
+  assert.equal(isInPageAnchorHash('main'), true);
+
+  // Tab routes, legacy aliases, and empty hashes are handled by the tab router
+  for (const item of TAB_ITEMS) {
+    assert.equal(isInPageAnchorHash(item.href), false);
+  }
+  assert.equal(isInPageAnchorHash('#work'), false);
+  assert.equal(isInPageAnchorHash('#contact'), false);
+  assert.equal(isInPageAnchorHash(''), false);
+  assert.equal(isInPageAnchorHash('#'), false);
+  assert.equal(isInPageAnchorHash(undefined), false);
+  assert.equal(isInPageAnchorHash(null), false);
 });

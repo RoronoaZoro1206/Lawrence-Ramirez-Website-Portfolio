@@ -111,6 +111,15 @@ export function resolveTabFromLocation(loc?: {
   return 'home';
 }
 
+/**
+ * True when a URL hash targets an in-page anchor (e.g. the `#main` skip-link target)
+ * rather than a tab route. Such fragments must never change or reset the active tab.
+ */
+export function isInPageAnchorHash(hash?: string | null): boolean {
+  const token = (hash ?? '').replace(/^#/, '');
+  return token !== '' && normalizeTabToken(token) === undefined;
+}
+
 export function getTabHref(tab: TabId): `#${TabId}` {
   return `#${tab}`;
 }

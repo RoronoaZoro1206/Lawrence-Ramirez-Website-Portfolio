@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { type MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Header } from './components/Header';
@@ -11,14 +11,17 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { ScrollProgress } from './components/ScrollProgress';
-import { getTabHref, resolveTabFromLocation, type TabId } from './lib/router';
+import { getTabHref, isInPageAnchorHash, resolveTabFromLocation, type TabId } from './lib/router';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(() => resolveTabFromLocation());
   const [searchQuery, setSearchQuery] = useState('');
+  const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const syncFromLocation = () => {
+      // In-page anchors (e.g. #main) are not tab routes and must not reset the active tab.
+      if (isInPageAnchorHash(window.location.hash)) return;
       const nextTab = resolveTabFromLocation();
       setActiveTab(nextTab);
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
@@ -43,6 +46,12 @@ export default function App() {
     setActiveTab(nextTab);
   }, []);
 
+  // Move focus to the current tab page without rewriting the tab hash in the URL.
+  const handleSkipToContent = useCallback((e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    mainRef.current?.focus();
+  }, []);
+
   const handleSelectSkill = useCallback(
     (skill: string) => {
       setSearchQuery(skill);
@@ -54,11 +63,11 @@ export default function App() {
   return (
     <div id="top" className="app-shell">
       <ScrollProgress />
-      <a className="skip-link" href="#main">
+      <a className="skip-link" href="#main" onClick={handleSkipToContent}>
         Skip to content
       </a>
       <Header activeTab={activeTab} onSelectTab={handleSelectTab} />
-      <main id="main" tabIndex={-1} className="page-main">
+      <main id="main" ref={mainRef} tabIndex={-1} className="page-main">
         {activeTab === 'home' && <Hero onNavigate={handleSelectTab} />}
         {activeTab === 'portfolio' && (
           <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
@@ -69,7 +78,7 @@ export default function App() {
         {activeTab === 'contacts' && <Contact />}
       </main>
       <Footer />
-      <BackToTop />
+      <BackToTop activeTab={activeTab} />
       <Analytics />
       <SpeedInsights />
     </div>

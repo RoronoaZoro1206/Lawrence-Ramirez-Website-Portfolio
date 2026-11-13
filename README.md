@@ -1,37 +1,37 @@
 # Programming portfolio
 
-A responsive light editorial portfolio built with **React, TypeScript, and Vite**. Warm white surfaces, cobalt accents, geometric CSS artwork, and reusable components provide the initial visual foundation.
+A responsive editorial portfolio built with **React, TypeScript, and Vite**, with light and dark themes and six tab pages (Home, Portfolio, Experience, Skills, Education, Contacts).
 
 ## Run locally
 
-Use Node.js **24 LTS** (the verification environment used 24.16.0).
+Use Node.js **22.12 or newer** (CI runs Node.js 22).
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173. The development server binds to loopback only.
+Open http://localhost:3000 (`dev.bat` / `./dev.sh` do the same). The development and preview servers listen on port 3000 on all network interfaces.
 
 ```sh
 npm run build     # TypeScript checking and Vite production build
-npm run preview   # Local production preview at http://127.0.0.1:4173
-npm test          # URL and email destination tests
+npm run preview   # Local production preview at http://localhost:3000
+npm test          # Link safety, data contract, contact form, and tab router tests
 npm run typecheck
 npm run format:check
 ```
 
-The build outputs static assets to `dist/`. Vite preview is a local validation server, not a production hosting service. Hosting is not configured.
+The build outputs static assets to `dist/`. Vite preview is a local validation server, not a production hosting service. Production hosting is configured for Vercel in `vercel.json` (build command, SPA rewrite, security headers, and Content-Security-Policy).
 
 ## Add your content
 
-Edit `src/data/portfolio.ts` for your name, programming focus, introduction, background, project details, skills, email, and social links. Placeholder labels are intentional; the sample artwork does not represent real projects or claim any personal expertise.
+Edit `src/data/portfolio.ts` for your name, programming focus, introduction, background, projects, skills, experience, education, certifications, email, and social links.
 
-- Set project `placeholder` to `false` when its real content is ready.
+- Entries marked `placeholder: true` show a "Details coming soon" badge. The two Experience entries still carry it; remove the flag once their real timeline is filled in.
 - Optional project `url` and `sourceUrl` accept absolute HTTPS destinations. Missing or invalid destinations produce no clickable link.
 - Add `profile.email` as a plain email address, and real `profile.socialLinks` as `{ label, url }` entries.
-- Replace illustrative project artwork in `src/components/ProjectCard.tsx` when your screenshots are available. Supply appropriate text alternatives for meaningful images.
-- Update title, description, and favicon in `index.html` / `public/` before publication. Remove `noindex, nofollow` only when the final content is ready to be indexed.
+- Project screenshots live in `public/images/` and are referenced by each project's `image` and `imageAlt`. Supply appropriate text alternatives for meaningful images.
+- The page title, description, and social sharing tags are in `index.html`; the favicon is in `public/`.
 
 ## Structure
 
@@ -40,11 +40,13 @@ src/
   components/       Page sections and reusable presentation components
   data/portfolio.ts Typed personal content and project records
   lib/links.ts      Safe external and email destination handling
+  lib/router.ts     Tab routing from URL hash, query, or path
+  lib/contact.ts    Contact form validation and safe submission
   styles/          Design tokens and responsive CSS
   App.tsx          Page composition
   main.tsx         React entry point
 scripts/verify-ui.mjs Browser verification
-tests/             URL boundary tests
+tests/             Link, data, contact form, and router tests
 docs/              Design specification, preview, and implementation plan
 ```
 
@@ -59,12 +61,12 @@ $env:PLAYWRIGHT_CHANNEL = 'msedge'
 npm run test:ui
 ```
 
-To test the production preview instead, set `PORTFOLIO_TEST_URL` to `http://127.0.0.1:4173`. The checks cover five viewport widths, overflow, simulated 200% CSS zoom, keyboard skip navigation, section anchors, reduced motion, browser errors, and desktop/mobile axe accessibility checks. Screenshots and JSON results are written to ignored `artifacts/`.
+The test targets `http://127.0.0.1:3000` by default; set `PORTFOLIO_TEST_URL` to test another address. The checks cover five viewport widths, overflow, simulated 200% CSS zoom, keyboard skip navigation, tab and history navigation, contact form validation, reduced motion, browser errors, and desktop/mobile axe accessibility checks on every tab. Screenshots and JSON results are written to ignored `artifacts/`.
 
 Automated accessibility tests do not replace assistive-technology and real-device testing. Current visual inspection used Chrome desktop and mobile-sized viewports; actual mobile Safari/Android devices have not been tested.
 
 ## Security and scope
 
-There is no backend, login, database, contact submission, analytics, remote font service, or runtime API integration. React escapes text, destination helpers allow only supported protocols, and new-tab links use `noopener noreferrer`. Client content and `VITE_` environment variables are public; never put credentials in them.
+There is no backend, login, database, or remote font service. The contact form validates and sanitizes input in the browser, then opens a pre-filled email draft; it posts to a server only if `VITE_CONTACT_ENDPOINT` is set to a same-origin path or HTTPS URL. Vercel Analytics and Speed Insights load from the site's own origin when deployed on Vercel. React escapes text, destination helpers allow only supported protocols, and new-tab links use `noopener noreferrer`. Client content and `VITE_` environment variables are public; never put credentials in them.
 
-Before publishing, choose hosting and configure appropriate HTTPS and response headers. New forms, APIs, CMS content, or authentication require their own design and security review. This foundation intentionally leaves advanced features for later requirements.
+Response headers and the Content-Security-Policy are set in `vercel.json`. New APIs, CMS content, or authentication require their own design and security review.

@@ -82,6 +82,31 @@ try {
   await page.keyboard.press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
 
+  // 4a. Skip link and back-to-top must stay on the current tab page (no reset to Home)
+  await page.goto(`${baseURL}/#portfolio`);
+  await page.reload(); // hash-only navigation keeps focus on <main>; reload resets the tab order
+  await page.locator('section#portfolio').waitFor();
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator(':focus').innerText(), 'Skip to content');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
+  assert.equal(
+    await page.locator('section#portfolio').count(),
+    1,
+    'Skip link must keep the Portfolio tab active',
+  );
+  assert.equal(await page.locator('section#home').count(), 0);
+  assert.equal(new URL(page.url()).hash, '#portfolio');
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const backToTop = page.locator('.back-to-top-button.is-visible');
+  await backToTop.waitFor();
+  assert.equal(await backToTop.getAttribute('href'), '#portfolio');
+  await backToTop.click();
+  await page.waitForFunction(() => window.scrollY === 0);
+  assert.equal(new URL(page.url()).hash, '#portfolio', 'Back to top must not rewrite the tab URL');
+  assert.equal(await page.locator('section#portfolio').count(), 1);
+
   for (const [label, hash, sectionId] of [
     ['Portfolio', '#portfolio', 'portfolio'],
     ['Experience', '#experience', 'experience'],
