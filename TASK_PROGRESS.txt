@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-13) - SITE HEALTH CHECK: SKIP-LINK / BACK-TO-TOP TAB FIXES & PR SECRET-SCAN PERMISSION VERIFIED
+CURRENT RESUME HERE (2026-11-13) - PORTFOLIO IMPROVEMENT PASS (WEBP SCREENSHOTS, TAB TITLES, MODAL FOCUS, ERROR BOUNDARY, SOCIAL META) VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,6 +7,16 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs.
 
 DONE
+- 2026-11-13: Portfolio Improvement Pass (`master` commits `7160663` + review follow-up):
+  - WebP project screenshots (`public/images/*.webp` at the PNGs' full resolution; 5.05 MB of PNG -> 429 KB) via `<picture>` in `src/components/ProjectCard.tsx`; first card eager, others lazy.
+  - Per-tab document titles (`getTabDocumentTitle` in `src/lib/router.ts`); tab switches jump to the top with `behavior: 'instant'` (global smooth scrolling had animated a long scroll through the new page).
+  - Certificate modal focus: moves to Close on open, Tab/Shift+Tab trapped, focus restored to the trigger (`src/components/Education.tsx`).
+  - Back-to-top moved inside `<main>` (was outside every landmark when visible); `.page-main > .section:last-of-type` keeps the last-section border rule.
+  - `src/components/ErrorBoundary.tsx` around tab pages (verified by a forced crash in a throwaway build: styled fallback, nav/footer usable, tab switch recovers).
+  - `src/components/ScrollProgress.tsx` rewritten without `motion` (rAF + CSS transition, `src/lib/motion.ts` hook); JS bundle 447 kB -> 307 kB (gzip 140 -> 94 kB).
+  - Build-time absolute `og:image` / `twitter:image` plus `og:url` and canonical from `VERCEL_PROJECT_PRODUCTION_URL` (`src/lib/social-meta.ts`, `vite.config.ts`); `public/robots.txt`.
+  - Tests: 115 unit tests; `scripts/verify-ui.mjs` gained title, WebP, instant-scroll, modal-focus, history-traversal, modal-body keyboard and visible back-to-top landmark checks (each confirmed failing on the pre-change build).
+  - Independent multi-reviewer review (15 agents; 5 findings, 4 confirmed by two verifiers each) fixed in a follow-up commit: Back/Forward to a non-tab hash entry (`/#main`) restores that entry's tab via `{ tab }` history state; `ErrorBoundary` no longer renders/logs a failing tab twice; certificate modal body is a focusable scroll region; WebPs regenerated at full resolution (1280px copies were soft on tablets); WebP browser check made independent of earlier steps.
 - 2026-11-13: Site Health Check (cloud session on branch `claude/wonderful-wright-octac7`; `master` untouched):
   - Fixed `Skip to content` resetting any non-Home tab to Home: `src/App.tsx` now focuses `<main>` via a ref without changing the hash, and `isInPageAnchorHash()` in `src/lib/router.ts` makes `hashchange`/`popstate` ignore non-tab fragments.
   - Fixed `src/components/BackToTop.tsx` rewriting the URL to `#home` while another tab stayed visible; its `href` now follows `activeTab`.
@@ -47,22 +57,24 @@ DONE
 - 2026-11-11: Evidence-Based Audit & Refinement of "Stack & Methodologies" and "The Toolkit" Across 6 Repositories.
 - 2026-11-11: Portfolio UI/UX Redesign — Eliminated "AI-Generated" Visual Tropes & Established High-Craft Editorial Interface.
 
-LATEST VERIFIED (2026-11-13)
-- npm test: PASS (109/109 tests in tests/links.test.ts, tests/portfolio.test.ts, and tests/sections-and-contact.test.ts).
+LATEST VERIFIED (2026-11-13, improvement pass)
+- npm test: PASS (115/115).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (Vite 8.3.4, dist/ output: index.html + 43.25 kB CSS + 447.50 kB JS + images).
-- npm run format:check: PASS (All matched files use Prettier code style).
-- npm run test:ui (`scripts/verify-ui.mjs` against production preview, Linux Chromium): PASS (all prior checks plus skip link and back-to-top staying on the active tab; 0 Axe WCAG 2.1 AA violations across all tabs).
-- `graphify update .`: ran in the cloud container (619 nodes, 803 edges, 81 communities) but `graphify-out/` is gitignored, so that output was not kept. ICM memory storage: not run (see CLEANUP / LIMITS).
+- npm run build: PASS (index.html + 43.46 kB CSS + 308.16 kB JS).
+- npm run format:check: PASS.
+- npm run test:ui (production preview, Linux Chromium): PASS, 0 Axe WCAG 2.1 AA / best-practice violations across all tabs.
+- `graphify update .`: ran in the cloud container (636 nodes, 843 edges); `graphify-out/` is gitignored so it is not committed.
 
 CLEANUP / LIMITS
-- Cloud session limits (2026-11-13): the `icm` CLI is not installed in the cloud container and `graphify-out/` is gitignored, so the ICM memory store and the local graph refresh must be run on the local machine after pulling.
-- Open content gaps needing owner input: both Experience entries are still `placeholder: true` with `Timeline coming soon`; `og:image` / `twitter:image` in `index.html` are relative (`/lawrence-profile.png`) and need the production domain to become absolute URLs.
+- Cloud session limits (2026-11-13): the `icm` CLI and the requested `caveman` skill are not installed in the cloud container, and `graphify-out/` is gitignored, so the ICM memory store and the local graph refresh must be run on the local machine after pulling.
+- Open content gaps needing owner input: both Experience entries are still `placeholder: true` with `Timeline coming soon`. (Sharing image URLs are now made absolute at build time on Vercel.)
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) are disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- Review branch `claude/wonderful-wright-octac7` (skip-link / back-to-top fixes, CI secret-scan permission, README sync) and merge it into `master` when approved; then re-run Dependabot PRs #1, #4, #5 and run `graphify update .` plus the ICM store locally.
-- Still awaiting owner input: real Experience timeline (remove `placeholder: true`) and the production domain for absolute social-sharing image URLs.
+- Local `master` holds the rewritten skip-link commit `54f098e` (no Claude co-author trailer) plus the improvement-pass commits; publishing needs a force-push replacing `cc6d328` on GitHub, which requires the owner's explicit confirmation.
+- Optional cleanup on GitHub (owner confirmation needed): delete branch `claude/wonderful-wright-octac7` (holds a Claude-authored copy of the skip-link fix).
+- Run `graphify update .` and the ICM store locally after pulling.
+- Still awaiting owner input: real Experience timeline (remove `placeholder: true`).
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)

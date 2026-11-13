@@ -30,7 +30,7 @@ Edit `src/data/portfolio.ts` for your name, programming focus, introduction, bac
 - Entries marked `placeholder: true` show a "Details coming soon" badge. The two Experience entries still carry it; remove the flag once their real timeline is filled in.
 - Optional project `url` and `sourceUrl` accept absolute HTTPS destinations. Missing or invalid destinations produce no clickable link.
 - Add `profile.email` as a plain email address, and real `profile.socialLinks` as `{ label, url }` entries.
-- Project screenshots live in `public/images/` and are referenced by each project's `image` (PNG fallback), `imageWebp` (served first), and `imageAlt`. When you replace a screenshot, regenerate its WebP copy at 1280px wide. Supply appropriate text alternatives for meaningful images.
+- Project screenshots live in `public/images/` and are referenced by each project's `image` (PNG fallback), `imageWebp` (served first), and `imageAlt`. When you replace a screenshot, regenerate its WebP copy at the PNG's full resolution (a unit test checks the sizes match). Supply appropriate text alternatives for meaningful images.
 - The page title, description, and social sharing tags are in `index.html`; the favicon is in `public/`. On Vercel the build makes the sharing image URL absolute from the project's production domain automatically.
 
 ## Structure

@@ -15,7 +15,8 @@ import { ScrollProgress } from './components/ScrollProgress';
 import {
   getTabDocumentTitle,
   getTabHref,
-  isInPageAnchorHash,
+  readHistoryTab,
+  resolveTabForHistoryEntry,
   resolveTabFromLocation,
   type TabId,
 } from './lib/router';
@@ -24,12 +25,28 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>(() => resolveTabFromLocation());
   const [searchQuery, setSearchQuery] = useState('');
   const mainRef = useRef<HTMLElement>(null);
+  const activeTabRef = useRef(activeTab);
 
   useEffect(() => {
+    // Record the tab on the entry the visitor landed on, so Back/Forward can restore it.
+    if (!readHistoryTab(window.history.state)) {
+      window.history.replaceState({ tab: activeTabRef.current }, '');
+    }
+
     const syncFromLocation = () => {
-      // In-page anchors (e.g. #main) are not tab routes and must not reset the active tab.
-      if (isInPageAnchorHash(window.location.hash)) return;
-      const nextTab = resolveTabFromLocation();
+      const { pathname, hash, search } = window.location;
+      const state: unknown = window.history.state;
+      const nextTab = resolveTabForHistoryEntry(
+        { state, pathname, hash, search },
+        activeTabRef.current,
+      );
+      // A fresh navigation (typed URL or in-page anchor such as #main): record its tab.
+      if (!readHistoryTab(state)) {
+        window.history.replaceState({ tab: nextTab }, '');
+      }
+      // Same tab (including in-page anchors): leave the scroll position to the browser.
+      if (nextTab === activeTabRef.current) return;
+      activeTabRef.current = nextTab;
       setActiveTab(nextTab);
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
@@ -43,6 +60,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    activeTabRef.current = activeTab;
     document.title = getTabDocumentTitle(activeTab);
   }, [activeTab]);
 
@@ -54,6 +72,7 @@ export default function App() {
       }
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
+    activeTabRef.current = nextTab;
     setActiveTab(nextTab);
   }, []);
 

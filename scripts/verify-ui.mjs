@@ -107,6 +107,26 @@ try {
   assert.equal(new URL(page.url()).hash, '#portfolio', 'Back to top must not rewrite the tab URL');
   assert.equal(await page.locator('section#portfolio').count(), 1);
 
+  // 4a-2. Back/Forward to a history entry whose hash is not a tab route restores that entry's tab
+  await page.goto('about:blank'); // a fresh document load, not a same-page fragment change
+  await page.goto(`${baseURL}/#main`);
+  await page.locator('section#home').waitFor();
+  await page.getByRole('navigation').getByRole('link', { name: 'Portfolio', exact: true }).click();
+  await page.locator('section#portfolio').waitFor();
+  await page.goBack();
+  await page.waitForFunction(() => location.hash === '#main');
+  assert.equal(
+    await page.locator('section#home').count(),
+    1,
+    'Back to /#main must show the Home tab recorded on that entry',
+  );
+  assert.equal(await page.title(), 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer');
+  await page.goForward();
+  await page.waitForFunction(() => location.hash === '#portfolio');
+  assert.equal(await page.locator('section#portfolio').count(), 1);
+  await page.goto(`${baseURL}/#portfolio`);
+  await page.locator('section#portfolio').waitFor();
+
   // 4b. Switching tabs from a scrolled position must start the new page at the top immediately
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForFunction(() => window.scrollY > 240);
@@ -147,6 +167,10 @@ try {
       assert.equal(await page.getByRole('article').count(), 5);
       const projectImages = page.locator('section#portfolio img.project-image');
       assert.equal(await projectImages.count(), 5);
+      // Cards 2-5 load lazily, so bring each into view before waiting for it
+      for (let i = 0; i < 5; i += 1) {
+        await projectImages.nth(i).scrollIntoViewIfNeeded();
+      }
       await page.waitForFunction(() =>
         [...document.querySelectorAll('img.project-image')].every(
           (img) => img.complete && img.naturalWidth > 0,
@@ -156,6 +180,7 @@ try {
       for (const src of sources) {
         assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
       }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
 
     if (sectionId === 'education') {
@@ -333,6 +358,38 @@ try {
     toggledTheme,
   );
   report.themePersistenceVerified = true;
+
+  // 8b. Certificate modal at a 200%-zoom-sized viewport: the scrollable body is keyboard reachable
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto(`${baseURL}/#education`);
+  await page.locator('section#education').waitFor();
+  const zoomInspect = page.getByRole('button', { name: /Inspect full certificate/i }).first();
+  await zoomInspect.click();
+  await page.getByRole('dialog').waitFor();
+  await page.keyboard.press('Tab');
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.classList.contains('certificate-modal-body')),
+    true,
+    'Tab from Close must reach the scrollable certificate body',
+  );
+  const scrollBefore = await page.evaluate(
+    () => document.querySelector('.certificate-modal-body').scrollTop,
+  );
+  await page.keyboard.press('PageDown');
+  await page.waitForTimeout(300);
+  assert.ok(
+    (await page.evaluate(() => document.querySelector('.certificate-modal-body').scrollTop)) >
+      scrollBefore,
+    'Keyboard scrolling must move the certificate body, not the page behind the modal',
+  );
+  const modalAxe = await new AxeBuilder({ page })
+    .include('.certificate-modal-dialog')
+    .withRules(['scrollable-region-focusable'])
+    .analyze();
+  assert.equal(modalAxe.violations.length, 0, 'Certificate body must be a focusable scroll region');
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
 
   // 9. Reduced motion & 200% CSS zoom reflow
   await page.emulateMedia({ reducedMotion: 'reduce' });

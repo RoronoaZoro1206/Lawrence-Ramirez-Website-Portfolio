@@ -20,8 +20,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     console.error('Portfolio page failed to render.', error, info.componentStack);
   }
 
-  componentDidUpdate(previous: ErrorBoundaryProps) {
-    if (this.state.hasError && previous.resetKey !== this.props.resetKey) {
+  componentDidUpdate(previousProps: ErrorBoundaryProps, previousState: ErrorBoundaryState) {
+    // Only clear an error caught before this update; an error caught while switching to a
+    // failing tab must stay, or that page would render (and throw) a second time.
+    if (previousState.hasError && previousProps.resetKey !== this.props.resetKey) {
       this.setState({ hasError: false });
     }
   }

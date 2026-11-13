@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import {
@@ -28,6 +28,8 @@ import {
   getTabHref,
   isInPageAnchorHash,
   isValidTabId,
+  readHistoryTab,
+  resolveTabForHistoryEntry,
   normalizeTabToken,
   resolveTabFromLocation,
   TAB_IDS,
@@ -598,4 +600,65 @@ test('absolutizeSocialMeta makes sharing images absolute and adds canonical tags
   // Without a valid host (local builds) the document is returned unchanged
   assert.equal(absolutizeSocialMeta(SOCIAL_HTML, undefined), SOCIAL_HTML);
   assert.equal(absolutizeSocialMeta(SOCIAL_HTML, 'javascript:alert(1)'), SOCIAL_HTML);
+});
+
+test('resolveTabForHistoryEntry restores the tab recorded on a history entry, even for non-tab hashes', () => {
+  const loc = (hash: string, state: unknown = null) => ({ pathname: '/', search: '', hash, state });
+
+  // Back/Forward to an entry such as /#main must show the tab recorded on that entry
+  assert.equal(resolveTabForHistoryEntry(loc('#main', { tab: 'home' }), 'portfolio'), 'home');
+  assert.equal(resolveTabForHistoryEntry(loc('#main', { tab: 'education' }), 'home'), 'education');
+  // A recorded tab wins over the hash
+  assert.equal(
+    resolveTabForHistoryEntry(loc('#portfolio', { tab: 'portfolio' }), 'home'),
+    'portfolio',
+  );
+
+  // A fresh in-page fragment navigation (no recorded tab) keeps the current tab
+  assert.equal(resolveTabForHistoryEntry(loc('#main'), 'education'), 'education');
+  assert.equal(resolveTabForHistoryEntry(loc('#contact-title', {}), 'contacts'), 'contacts');
+
+  // Without a recorded tab, tab routes still resolve from the URL
+  assert.equal(resolveTabForHistoryEntry(loc('#skills'), 'home'), 'skills');
+  assert.equal(resolveTabForHistoryEntry(loc(''), 'skills'), 'home');
+
+  // Invalid or hostile recorded state is ignored
+  assert.equal(resolveTabForHistoryEntry(loc('#contacts', { tab: 'bogus' }), 'home'), 'contacts');
+  assert.equal(readHistoryTab({ tab: '__proto__' }), undefined);
+  assert.equal(readHistoryTab('portfolio'), undefined);
+  assert.equal(readHistoryTab(null), undefined);
+  assert.equal(readHistoryTab({ tab: 'experience' }), 'experience');
+});
+
+/** Reads pixel dimensions from a PNG (IHDR) or WebP (VP8, VP8L, VP8X) file header. */
+function imageSize(path: string): { width: number; height: number } {
+  const b = readFileSync(path);
+  if (b.toString('ascii', 1, 4) === 'PNG') {
+    return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  }
+  assert.equal(b.toString('ascii', 0, 4), 'RIFF', `${path} is not a RIFF file`);
+  assert.equal(b.toString('ascii', 8, 12), 'WEBP', `${path} is not a WebP file`);
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') {
+    return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  }
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  assert.equal(chunk, 'VP8 ', `${path} has an unknown WebP chunk ${chunk}`);
+  return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+}
+
+test('project WebP screenshots keep the full resolution of their PNG originals', () => {
+  for (const project of projects) {
+    assert.ok(project.image && project.imageWebp, `${project.id} needs both screenshot formats`);
+    const png = imageSize(resolve(process.cwd(), 'public', project.image.replace(/^\//, '')));
+    const webp = imageSize(resolve(process.cwd(), 'public', project.imageWebp.replace(/^\//, '')));
+    assert.deepEqual(
+      webp,
+      png,
+      `${project.imageWebp} must not be downscaled from ${project.image}`,
+    );
+  }
 });

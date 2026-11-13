@@ -30,7 +30,7 @@ tests/
   portfolio.test.ts Project and toolkit data contracts
   sections-and-contact.test.ts  Section data, contact form, router, screenshot and social-meta tests
 public/
-  images/           Project screenshots: PNG originals plus 1280px WebP copies served via <picture>
+  images/           Project screenshots: PNG originals plus full-resolution WebP copies served via <picture>
   robots.txt        Allows indexing of the whole site
 ```
 

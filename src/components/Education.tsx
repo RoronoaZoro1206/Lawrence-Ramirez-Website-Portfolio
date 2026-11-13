@@ -395,7 +395,12 @@ export function Education({ items = education, certs = certifications }: Educati
                 <span>Close</span>
               </button>
             </div>
-            <div className="certificate-modal-body">
+            <div
+              className="certificate-modal-body"
+              tabIndex={0}
+              role="region"
+              aria-label="Certificate image (scrollable)"
+            >
               <picture>
                 {activeCert.imageWebp && <source srcSet={activeCert.imageWebp} type="image/webp" />}
                 <img

@@ -129,6 +129,33 @@ export function isInPageAnchorHash(hash?: string | null): boolean {
   return token !== '' && normalizeTabToken(token) === undefined;
 }
 
+/** Reads the tab recorded on a history entry by this app (`{ tab }`), ignoring anything else. */
+export function readHistoryTab(state: unknown): TabId | undefined {
+  if (typeof state !== 'object' || state === null) return undefined;
+  const tab = (state as { tab?: unknown }).tab;
+  return typeof tab === 'string' && isValidTabId(tab) ? tab : undefined;
+}
+
+/**
+ * Decides which tab to show after Back/Forward or a URL fragment change.
+ * A tab recorded on the history entry wins, so returning to an entry such as `/#main`
+ * restores the tab it showed. A fresh in-page fragment (no recorded tab) keeps the
+ * current tab; otherwise the tab comes from the URL.
+ */
+export function resolveTabForHistoryEntry(
+  entry: { state?: unknown; pathname?: string; hash?: string; search?: string },
+  currentTab: TabId,
+): TabId {
+  const recorded = readHistoryTab(entry.state);
+  if (recorded) return recorded;
+  if (isInPageAnchorHash(entry.hash)) return currentTab;
+  return resolveTabFromLocation({
+    pathname: entry.pathname ?? '',
+    hash: entry.hash ?? '',
+    search: entry.search ?? '',
+  });
+}
+
 export function getTabHref(tab: TabId): `#${TabId}` {
   return `#${tab}`;
 }
