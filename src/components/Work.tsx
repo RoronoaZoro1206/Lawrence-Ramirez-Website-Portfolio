@@ -110,7 +110,7 @@ export function Work({
         number="01"
         label="PORTFOLIO // SELECTED WORK"
         title="Engineered systems & case studies."
-        description="Production software repositories spanning edge computer vision, biometric hardware integration, and public-sector web infrastructure."
+        description="End-to-end software repositories spanning edge computer vision, biometric hardware integration, and public-sector web infrastructure."
       />
 
       <div className="work-controls">
@@ -251,8 +251,8 @@ export function Work({
       <p className="content-note">
         <span className="note-dot" aria-hidden="true" />
         <span>
-          Select any technology tag above or in the specification matrix below to filter related
-          repositories.
+          Select any technology tag above—or from the specification matrix in the Skills tab—to
+          filter related repositories.
         </span>
       </p>
     </section>

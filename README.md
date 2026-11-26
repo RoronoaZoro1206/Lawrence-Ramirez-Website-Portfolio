@@ -27,7 +27,7 @@ The build outputs static assets to `dist/`. Vite preview is a local validation s
 
 Edit `src/data/portfolio.ts` for your name, programming focus, introduction, background, projects, skills, experience, education, certifications, email, and social links.
 
-- Entries marked `placeholder: true` show a "Details coming soon" badge. The two Experience entries still carry it; remove the flag once their real timeline is filled in.
+- When `experiences` is empty (`[]`), the Experience tab renders a dedicated student / early-career readiness state with links to Portfolio, Education, and Contacts; adding `ExperienceItem` records switches it automatically to the chronological experience ledger. Entries marked `placeholder: true` remain supported if needed and show a "Details coming soon" badge.
 - Optional project `url` and `sourceUrl` accept absolute HTTPS destinations. Missing or invalid destinations produce no clickable link.
 - Add `profile.email` as a plain email address, and real `profile.socialLinks` as `{ label, url }` entries.
 - Project screenshots live in `public/images/` and are referenced by each project's `image` (PNG fallback), `imageWebp` (served first), and `imageAlt`. When you replace a screenshot, regenerate its WebP copy at the PNG's full resolution (a unit test checks the sizes match). Supply appropriate text alternatives for meaningful images.

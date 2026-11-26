@@ -25,7 +25,7 @@ function HeroPortrait() {
             />
             <img
               src="/lawrence-profile.png"
-              alt="Lawrence Ramirez — Full-Stack Software Engineer & AI Systems Developer"
+              alt="Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer"
               className="portrait-image"
               width="460"
               height="460"
@@ -38,7 +38,7 @@ function HeroPortrait() {
         <figcaption className="portrait-spec-footer">
           <div className="portrait-spec-cell">
             <span className="spec-label">SYSTEMS</span>
-            <strong className="spec-value">{projects.length} Production Builds</strong>
+            <strong className="spec-value">{projects.length} Engineered Systems</strong>
           </div>
           <div className="portrait-spec-cell">
             <span className="spec-label">STANDARDS</span>
@@ -90,7 +90,7 @@ export function Hero({
             <dt>STATUS</dt>
             <dd className="hero-status-value">
               <span className="status-dot" aria-hidden="true" />
-              Available for opportunities
+              Open to internships &amp; junior roles
             </dd>
           </div>
         </dl>

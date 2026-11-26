@@ -37,7 +37,7 @@ The portfolio uses an intentional, human-crafted editorial design system built o
 
 ## 4. Visual Media & Structural Framing
 
-- **Hero Portrait Specification Frame:** Clean architectural `<figure>` framing Lawrence Ramirez's high-resolution WebP/PNG portrait with a monospace header bar (`FIG. 01 // ENGINEER PROFILE · CEBU, PH`) and a two-column `<figcaption>` specification footer (`5 Production Builds` · `WCAG 2.1 AA · OWASP`).
+- **Hero Portrait Specification Frame:** Clean architectural `<figure>` framing Lawrence Ramirez's high-resolution WebP/PNG portrait with a monospace header bar (`FIG. 01 // ENGINEER PROFILE · CEBU, PH`) and a two-column `<figcaption>` specification footer (`5 Engineered Systems` · `WCAG 2.1 AA · OWASP`).
 - **Case-Study Split Rows:** 16:9 preview frames (`BananaVision.png`, `CebuCityReplica.png`, `FingerprintAttendanceSystem.png`, `CtuSupremeShareSSG.png`, `NCIP.png`) paired with structured engineering contribution lists and understated monospace stack tags.
 - **About Avatar:** Crisp `1px`-bordered square-rounded avatar accompanying developer identity and Cebu, Philippines location.
 

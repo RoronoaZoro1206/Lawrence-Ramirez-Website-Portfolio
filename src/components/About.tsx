@@ -1,4 +1,4 @@
-import { profile, skillGroups } from '../data/portfolio';
+import { profile, projects, skillGroups } from '../data/portfolio';
 import { Icon } from './Icon';
 
 const ENGINEERING_LEDGER = [
@@ -87,7 +87,8 @@ export function About({
           <div className="about-sig-info">
             <span className="sig-name">{profile.name}</span>
             <span className="sig-role">
-              <Icon name="location" size={13} /> Cebu, Philippines · Full-Stack Software Engineer
+              <Icon name="location" size={13} /> Cebu, Philippines · BSIT Student &amp; Aspiring
+              Full-Stack Engineer
             </span>
           </div>
         </div>
@@ -103,8 +104,8 @@ export function About({
         </div>
         <p className="skills-intro">
           Languages, frameworks, AI/vision libraries, databases, and engineering methodologies
-          verified across six production repositories. Select any item to open and filter matching
-          projects in Portfolio.
+          verified across {projects.length} engineered repositories. Select any item to open and
+          filter matching projects in Portfolio.
         </p>
 
         <div className="skill-groups-table">

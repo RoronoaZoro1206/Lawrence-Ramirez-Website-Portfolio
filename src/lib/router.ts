@@ -111,7 +111,8 @@ export function resolveTabFromLocation(loc?: {
   return 'home';
 }
 
-const HOME_DOCUMENT_TITLE = 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer';
+const HOME_DOCUMENT_TITLE =
+  'Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer';
 
 /** Each isolated tab page gets its own document title (browser tab, history, screen readers). */
 export function getTabDocumentTitle(tab: TabId): string {

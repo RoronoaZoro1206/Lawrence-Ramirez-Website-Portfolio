@@ -5,12 +5,14 @@ import test from 'node:test';
 import {
   certifications,
   type EducationItem,
+  type ExperienceItem,
   education,
   experiences,
   profile,
   projects,
   skillGroups,
 } from '../src/data/portfolio.ts';
+import { safeWebUrl } from '../src/lib/links.ts';
 import {
   buildSafeMailtoUrl,
   EMAIL_MAX_LENGTH,
@@ -40,34 +42,93 @@ import {
 // SECTION DATA CONTRACTS (Home, Portfolio, Experience, Skills, Education, Contacts)
 // =============================================================================
 
-test('sections data: Home, Portfolio, Experience, Skills, Education, and Contacts data are populated', () => {
-  assert.ok(profile.name.length > 0);
-  assert.ok(profile.focus.length > 0);
-  assert.ok(profile.introduction.length > 0);
+test('sections data: Home, Portfolio, Experience, Skills, Education, and Contacts data contracts are valid and honest', () => {
+  assert.equal(profile.name, 'Lawrence Ramirez');
+  assert.ok(profile.focus.includes('BSIT Student'));
+  assert.ok(profile.focus.includes('Full-Stack'));
+  assert.ok(profile.introduction.includes('Cebu Technological University'));
+  assert.ok(profile.about.includes('Bachelor of Science in Information Technology'));
+  assert.ok(profile.contact.includes('internships'));
   assert.equal(projects.length, 5);
-  assert.ok(experiences.length >= 2);
+  assert.equal(
+    projects.some((p) => p.placeholder),
+    false,
+    'Featured projects must not be placeholders',
+  );
+  assert.equal(
+    experiences.length,
+    0,
+    'Formal work experiences must remain empty while currently a full-time BSIT student',
+  );
   assert.equal(skillGroups.length, 5);
   assert.ok(education.length >= 1);
   assert.equal(profile.email, 'lawrenceramirez626@gmail.com');
   assert.ok(profile.socialLinks.length >= 6);
+  for (const link of profile.socialLinks) {
+    assert.ok(safeWebUrl(link.url), `Social link "${link.label}" must have a valid HTTPS URL`);
+  }
 });
 
-test('Experience entries have required structure and honest placeholder flags', () => {
-  for (const exp of experiences) {
-    assert.ok(exp.id.startsWith('experience-'));
-    assert.ok(exp.role.length > 0);
-    assert.ok(exp.organization.length > 0);
-    assert.ok(exp.period.length > 0);
-    assert.ok(exp.location.length > 0);
-    assert.ok(exp.summary.length > 0);
-    assert.ok(exp.highlights.length > 0);
-    assert.ok(exp.technologies.length > 0);
-    assert.equal(
-      exp.placeholder,
-      true,
-      'Placeholder experience entries must set placeholder: true',
-    );
-  }
+test('Experience tab excludes mock/placeholder work entries, renders student readiness state with CTAs, and preserves ExperienceItem schema', () => {
+  assert.equal(
+    experiences.some((exp) => exp.placeholder),
+    false,
+    'No mock or placeholder work entries may remain in experiences',
+  );
+
+  // Verify ExperienceItem type contract remains ready for future internship/industry roles
+  const futureRoleSample: ExperienceItem = {
+    id: 'experience-01',
+    role: 'Software Engineering Intern',
+    organization: 'Example Engineering Team',
+    period: '2027',
+    location: 'Cebu City, Philippines',
+    summary: 'Full-stack web and AI systems engineering internship.',
+    highlights: ['Built production web modules with TypeScript and PostgreSQL.'],
+    technologies: ['TypeScript', 'React 19', 'PostgreSQL'],
+  };
+  assert.equal(futureRoleSample.placeholder, undefined);
+
+  const experienceComponentSource = readFileSync(
+    resolve(process.cwd(), 'src', 'components', 'Experience.tsx'),
+    'utf8',
+  );
+  assert.ok(
+    experienceComponentSource.includes(
+      'Formal Work Experience: Not Yet Available — Currently a Student',
+    ),
+    'Experience component must clearly state student work-experience status',
+  );
+  assert.ok(
+    experienceComponentSource.includes('Cebu Technological University – Main Campus (2023 – 2027)'),
+    'Experience component must reference BSIT program at CTU Main Campus (2023 – 2027)',
+  );
+  assert.ok(
+    experienceComponentSource.includes(
+      'OJT / internships, junior software roles, and collaborative engineering projects',
+    ),
+    'Experience component must highlight openness to OJT/internships, junior roles, and collaborations',
+  );
+  assert.ok(experienceComponentSource.includes('href="#portfolio"'));
+  assert.ok(experienceComponentSource.includes('href="#education"'));
+  assert.ok(experienceComponentSource.includes('href="#contacts"'));
+  assert.ok(
+    experienceComponentSource.includes('items.map'),
+    'Chronological experience ledger rendering path must stay intact for future roles',
+  );
+
+  const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+  assert.ok(
+    indexHtml.includes(
+      '<title>Lawrence Ramirez — BSIT Student &amp; Aspiring Full-Stack / AI Systems Engineer</title>',
+    ),
+    'index.html title must reflect BSIT student & aspiring Full-Stack / AI Systems Engineer framing',
+  );
+  assert.equal(
+    indexHtml.includes('Timeline coming soon'),
+    false,
+    'index.html must not contain stale placeholder text',
+  );
 });
 
 test('Education entries exclude mock placeholder records and contain verified CTU and DVRMNHS data and seal assets in reverse-chronological order', () => {
@@ -531,7 +592,7 @@ test('isInPageAnchorHash separates in-page anchors from tab routes so they never
 test('getTabDocumentTitle gives every tab page its own document title', () => {
   assert.equal(
     getTabDocumentTitle('home'),
-    'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer',
+    'Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer',
   );
   assert.equal(getTabDocumentTitle('portfolio'), 'Portfolio — Lawrence Ramirez');
   assert.equal(getTabDocumentTitle('experience'), 'Experience — Lawrence Ramirez');

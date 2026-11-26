@@ -120,7 +120,10 @@ try {
     1,
     'Back to /#main must show the Home tab recorded on that entry',
   );
-  assert.equal(await page.title(), 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer');
+  assert.equal(
+    await page.title(),
+    'Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer',
+  );
   await page.goForward();
   await page.waitForFunction(() => location.hash === '#portfolio');
   assert.equal(await page.locator('section#portfolio').count(), 1);
@@ -158,10 +161,46 @@ try {
     assert.equal(
       await page.title(),
       sectionId === 'home'
-        ? 'Lawrence Ramirez — Full-Stack Engineer & AI Systems Developer'
+        ? 'Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer'
         : `${label} — Lawrence Ramirez`,
       `Expected a dedicated document title on the ${label} tab`,
     );
+
+    if (sectionId === 'experience') {
+      assert.equal(
+        await page.locator('section#experience .placeholder-badge').count(),
+        0,
+        'Experience tab must not contain mock placeholder badges',
+      );
+      assert.equal(
+        await page.locator('section#experience .experience-card').count(),
+        0,
+        'Experience tab must not render filler employment cards when experiences is empty',
+      );
+      assert.equal(
+        await page.locator('section#experience .experience-empty-card').count(),
+        1,
+        'Experience tab must render the student early-career status card',
+      );
+      assert.equal(
+        await page.locator('section#experience h2#experience-empty-heading').innerText(),
+        'Formal Work Experience: Not Yet Available — Currently a Student',
+      );
+      const expText = await page.locator('section#experience').innerText();
+      assert.equal(expText.includes('Timeline coming soon'), false);
+      assert.equal(expText.includes('Details coming soon'), false);
+      assert.ok(expText.includes('Bachelor of Science in Information Technology (BSIT)'));
+      assert.ok(expText.includes('Cebu Technological University – Main Campus (2023 – 2027)'));
+      assert.ok(
+        expText.includes(
+          'OJT / internships, junior software roles, and collaborative engineering projects',
+        ),
+      );
+      assert.equal(await page.locator('section#experience a[href="#portfolio"]').count(), 1);
+      assert.equal(await page.locator('section#experience a[href="#education"]').count(), 1);
+      assert.equal(await page.locator('section#experience a[href="#contacts"]').count(), 1);
+      await page.screenshot({ path: 'artifacts/experience-light.png', fullPage: true });
+    }
 
     if (sectionId === 'portfolio') {
       assert.equal(await page.getByRole('article').count(), 5);
@@ -294,11 +333,28 @@ try {
   }
   report.isolatedTabsVerified = true;
 
-  // 5. Internal CTA navigation (Home -> Portfolio, Brand logo -> Home, Home -> Contacts)
+  // 5. Internal CTA navigation (Home -> Portfolio, Experience CTAs -> Portfolio/Education/Contacts, Brand logo -> Home, Home -> Contacts)
   await page.getByRole('link', { name: 'Explore selected work' }).click();
   assert.equal(new URL(page.url()).hash, '#portfolio');
   assert.equal(await page.locator('section#portfolio').count(), 1);
   assert.equal(await page.locator('section#home').count(), 0);
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  assert.equal(await page.locator('section#experience').count(), 1);
+  await page.locator('section#experience a[href="#portfolio"]').click();
+  assert.equal(new URL(page.url()).hash, '#portfolio');
+  assert.equal(await page.locator('section#portfolio').count(), 1);
+  assert.equal(await page.locator('section#experience').count(), 0);
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  await page.locator('section#experience a[href="#education"]').click();
+  assert.equal(new URL(page.url()).hash, '#education');
+  assert.equal(await page.locator('section#education').count(), 1);
+
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  await page.locator('section#experience a[href="#contacts"]').click();
+  assert.equal(new URL(page.url()).hash, '#contacts');
+  assert.equal(await page.locator('section#contacts').count(), 1);
 
   await page.locator('.wordmark').click();
   assert.equal(new URL(page.url()).hash, '#home');
@@ -350,6 +406,17 @@ try {
     width: 1440,
     tab: 'education-dark',
     violations: darkEduAxe.violations,
+  });
+  await page.getByRole('navigation').getByRole('link', { name: 'Experience', exact: true }).click();
+  assert.equal(await page.locator('section#experience').count(), 1);
+  await page.screenshot({ path: 'artifacts/experience-dark.png', fullPage: true });
+  const darkExpAxe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
+    .analyze();
+  report.accessibility.push({
+    width: 1440,
+    tab: 'experience-dark',
+    violations: darkExpAxe.violations,
   });
   await page.getByRole('navigation').getByRole('link', { name: 'Skills', exact: true }).click();
   assert.equal(await page.locator('section#skills').count(), 1);

@@ -155,8 +155,8 @@ export function Contact() {
             <div className="contact-spec-row">
               <dt>AVAILABILITY</dt>
               <dd>
-                <span className="status-dot" aria-hidden="true" /> Open to engineering roles &amp;
-                consulting
+                <span className="status-dot" aria-hidden="true" /> Open to OJT / internships, junior
+                roles &amp; collaborations
               </dd>
             </div>
             <div className="contact-spec-row">
@@ -165,7 +165,7 @@ export function Contact() {
             </div>
             <div className="contact-spec-row">
               <dt>FOCUS</dt>
-              <dd>Full-Stack Web, Edge AI &amp; Distributed Backend</dd>
+              <dd>Full-Stack Web, Edge AI &amp; Hardware-Integrated Systems</dd>
             </div>
           </dl>
 
@@ -231,8 +231,8 @@ export function Contact() {
             </div>
 
             <p className="contact-form-intro">
-              Share your project scope, engineering role details, or technical inquiry below.
-              Required fields are marked with an asterisk (*).
+              Share internship / OJT details, entry-level role opportunities, or collaborative
+              project inquiries below. Required fields are marked with an asterisk (*).
             </p>
 
             <div className="contact-form-fields">
@@ -317,7 +317,7 @@ export function Contact() {
                   onChange={handleFieldChange}
                   onBlur={handleFieldBlur}
                   disabled={isSubmitting}
-                  placeholder="Engineering opportunity, system architecture, or collaboration"
+                  placeholder="Internship / OJT opportunity, junior developer role, or project collaboration"
                   className={`form-input ${errors.subject ? 'is-invalid' : ''}`}
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
@@ -352,7 +352,7 @@ export function Contact() {
                   onChange={handleFieldChange}
                   onBlur={handleFieldBlur}
                   disabled={isSubmitting}
-                  placeholder="Describe your project goals, technical requirements, or timeline..."
+                  placeholder="Share role details, internship timeline, project goals, or technical questions..."
                   className={`form-textarea ${errors.message ? 'is-invalid' : ''}`}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={

@@ -103,7 +103,9 @@ export default function App() {
           {activeTab === 'portfolio' && (
             <Work searchQuery={searchQuery} onSearchQueryChange={setSearchQuery} />
           )}
-          {activeTab === 'experience' && <Experience onSkillClick={handleSelectSkill} />}
+          {activeTab === 'experience' && (
+            <Experience onSkillClick={handleSelectSkill} onNavigate={handleSelectTab} />
+          )}
           {activeTab === 'skills' && <About onSkillClick={handleSelectSkill} />}
           {activeTab === 'education' && <Education />}
           {activeTab === 'contacts' && <Contact />}

@@ -64,15 +64,15 @@ export type CertificationItem = {
 
 export const profile = {
   name: 'Lawrence Ramirez',
-  focus: 'Full-Stack Software Engineer & AI Systems Developer',
+  focus: 'BSIT Student & Aspiring Full-Stack / AI Systems Engineer',
   introduction:
-    'I design and build resilient web applications, edge computer vision pipelines, and high-performance interactive digital experiences with clean system architecture and strict type safety.',
+    'Information Technology undergraduate at Cebu Technological University – Main Campus designing and building full-stack web applications, edge computer vision pipelines, and biometric hardware systems with clean architecture and strict type safety.',
   about:
-    'I am a software engineer focused on building robust full-stack applications, biometric systems, and real-time intelligent platforms. My projects span edge-computing computer vision pipelines for agricultural quality control, public administration civic portals, biometric attendance trackers, student government resource management, and accessible design systems. I prioritize maintainable architectures, test-driven validation, and software that delivers tangible real-world value.',
+    'I am a Bachelor of Science in Information Technology (BSIT) student at Cebu Technological University – Main Campus and an aspiring full-stack and AI systems engineer. Through hands-on academic and independent builds, I have engineered computer vision pipelines for agricultural quality control, municipal civic portals, biometric attendance systems, campus equipment trackers, and accessible web interfaces. I prioritize maintainable architectures, automated testing, and software that solves real operational problems.',
   approach:
     'Methodical, pragmatic, and quality-driven. I believe in writing clear code, choosing minimal dependencies, enforcing strict type boundaries, and building responsive interfaces that comply with WCAG 2.1 AA accessibility standards.',
   contact:
-    'Open to discussing engineering opportunities, full-stack architecture, machine learning applications, or collaborative technology projects. Feel free to connect.',
+    'Open to OJT / software engineering internships, entry-level developer opportunities, and collaborative full-stack or AI systems projects. Feel free to connect.',
   email: 'lawrenceramirez626@gmail.com',
   socialLinks: [
     { label: 'GitHub Profile', url: 'https://github.com/RoronoaZoro1206' },
@@ -351,56 +351,7 @@ export const skillGroups = [
   },
 ];
 
-export const experiences: ExperienceItem[] = [
-  {
-    id: 'experience-01',
-    role: 'Full-Stack Software Engineer & AI Systems Developer',
-    organization: 'Independent Software Engineering & Applied Research',
-    period: 'Timeline coming soon',
-    location: 'Cebu, Philippines',
-    summary:
-      'Architecting and delivering full-stack web platforms, edge computer vision pipelines, and hardware-integrated enterprise systems across agricultural quality control, biometric attendance, and civic administration.',
-    highlights: [
-      'Engineered BananaVision dual-stage YOLO26/PyTorch computer vision and Arduino DHT22 telemetry pipeline with FastAPI, PostgreSQL, and React 19.',
-      'Developed enterprise C# ASP.NET Core (.NET 8/9) biometric fingerprint verification and campus asset lifecycle tracking platforms with SignalR and Npgsql.',
-      'Delivered OWASP-hardened PHP 8 civic administration and regional scholarship registries with Leaflet.js GIS mapping and WCAG 2.1 AA accessibility.',
-    ],
-    technologies: [
-      'TypeScript',
-      'Python',
-      'C#',
-      'PHP',
-      'React 19',
-      'FastAPI',
-      'ASP.NET Core',
-      'PostgreSQL',
-    ],
-    placeholder: true,
-  },
-  {
-    id: 'experience-02',
-    role: 'Systems & Web Application Developer',
-    organization: 'Academic & Institutional Software Projects',
-    period: 'Timeline coming soon',
-    location: 'Cebu, Philippines',
-    summary:
-      'Designed relational database schemas, role-based access control workflows, and responsive operator interfaces for student government and regional public-sector operations.',
-    highlights: [
-      'Implemented PostgreSQL stored procedures, triggers, and multi-tier RBAC views for campus equipment borrowing and penalty computation.',
-      'Integrated native ZKTeco biometric scanner SDKs and automated spreadsheet/label reporting pipelines (EPPlus, PhpSpreadsheet, GDI/CUPS).',
-    ],
-    technologies: [
-      'C#',
-      'JavaScript',
-      'SQL',
-      'Entity Framework Core',
-      'Bootstrap 5',
-      'SignalR',
-      'ZKTeco SDK',
-    ],
-    placeholder: true,
-  },
-];
+export const experiences: ExperienceItem[] = [];
 
 export const education: EducationItem[] = [
   {
