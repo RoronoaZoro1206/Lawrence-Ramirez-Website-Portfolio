@@ -203,11 +203,14 @@ try {
     }
 
     if (sectionId === 'portfolio') {
-      assert.equal(await page.getByRole('article').count(), 5);
+      assert.equal(await page.getByRole('article').count(), 7);
+      const portfolioText = await page.locator('section#portfolio').innerText();
+      assert.ok(portfolioText.includes('CebuCare Medical Center'));
+      assert.ok(portfolioText.includes('PELEC2 Midterm'));
       const projectImages = page.locator('section#portfolio img.project-image');
-      assert.equal(await projectImages.count(), 5);
-      // Cards 2-5 load lazily, so bring each into view before waiting for it
-      for (let i = 0; i < 5; i += 1) {
+      assert.equal(await projectImages.count(), 7);
+      // Cards 2-7 load lazily, so bring each into view before waiting for it
+      for (let i = 0; i < 7; i += 1) {
         await projectImages.nth(i).scrollIntoViewIfNeeded();
       }
       await page.waitForFunction(() =>
@@ -219,6 +222,9 @@ try {
       for (const src of sources) {
         assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
       }
+      // Capture visual proof of the two newly added project cards (06 CebuCare & 07 PELEC2)
+      await page.locator('article[aria-labelledby="project-06-title"]').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: 'artifacts/portfolio-new-cards.png' });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
 

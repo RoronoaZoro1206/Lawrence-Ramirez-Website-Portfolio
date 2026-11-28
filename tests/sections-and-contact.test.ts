@@ -49,7 +49,7 @@ test('sections data: Home, Portfolio, Experience, Skills, Education, and Contact
   assert.ok(profile.introduction.includes('Cebu Technological University'));
   assert.ok(profile.about.includes('Bachelor of Science in Information Technology'));
   assert.ok(profile.contact.includes('internships'));
-  assert.equal(projects.length, 5);
+  assert.equal(projects.length, 7);
   assert.equal(
     projects.some((p) => p.placeholder),
     false,

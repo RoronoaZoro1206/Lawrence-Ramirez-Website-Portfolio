@@ -1,20 +1,48 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projects, skillGroups } from '../src/data/portfolio.ts';
+import { safeWebUrl } from '../src/lib/links.ts';
 
-test('portfolio no longer includes Light Editorial Developer Portfolio', () => {
+test('portfolio no longer includes self-referential Light Editorial Developer Portfolio', () => {
   assert.equal(
     projects.some((p) => p.title === 'Light Editorial Developer Portfolio'),
     false,
   );
   assert.equal(
-    projects.some((p) => p.id === 'project-06'),
+    projects.some((p) => p.url?.includes('Lawrence-Ramirez-Website-Portfolio')),
     false,
   );
 });
 
-test('portfolio retains five remaining projects', () => {
-  assert.equal(projects.length, 5);
+test('portfolio contains all seven featured projects including CebuCare and PELEC2 Midterm', () => {
+  assert.equal(projects.length, 7);
+
+  const cebuCare = projects.find((p) => p.id === 'project-06');
+  assert.ok(cebuCare, 'CebuCare Medical Center project must exist');
+  assert.ok(cebuCare.title.includes('CebuCare Medical Center'));
+  assert.equal(cebuCare.image, '/images/CebuCare.png');
+  assert.equal(cebuCare.imageWebp, '/images/CebuCare.webp');
+  assert.equal(cebuCare.url, 'https://github.com/RoronoaZoro1206/CebuCare');
+  assert.equal(cebuCare.sourceUrl, 'https://github.com/RoronoaZoro1206/CebuCare');
+  assert.ok(safeWebUrl(cebuCare.url));
+  assert.ok(cebuCare.technologies.includes('Factory & Singleton Patterns'));
+  assert.ok(cebuCare.technologies.includes('Express'));
+  assert.ok(cebuCare.technologies.includes('PostgreSQL'));
+
+  const pelec2 = projects.find((p) => p.id === 'project-07');
+  assert.ok(pelec2, 'PELEC2 Midterm project must exist');
+  assert.ok(pelec2.title.includes('PELEC2 Midterm'));
+  assert.equal(pelec2.image, '/images/Pelec2Midterm.png');
+  assert.equal(pelec2.imageWebp, '/images/Pelec2Midterm.webp');
+  assert.equal(pelec2.url, 'https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm');
+  assert.equal(
+    pelec2.sourceUrl,
+    'https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm',
+  );
+  assert.ok(safeWebUrl(pelec2.url));
+  assert.ok(pelec2.technologies.includes('HTML5'));
+  assert.ok(pelec2.technologies.includes('CSS3'));
+  assert.ok(pelec2.technologies.includes('JavaScript'));
 });
 
 test('SupremeShare project references the correct image asset', () => {

@@ -32,13 +32,13 @@ The portfolio uses an intentional, human-crafted editorial design system built o
 
 - **Display / Headings (`--font-display`):** `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` with OpenType features (`'cv02', 'cv03', 'cv04', 'cv11'`), tight tracking (`-0.025em` to `-0.035em`), crisp line-height (`1.06` to `1.22`), and solid foreground tokens (no gradient text clipping).
 - **Body Copy (`--font-body`):** Neutral system sans-serif at `1rem` (`16px`) to `1.03125rem` (`16.5px`), relaxed `1.65` line height, constrained to `60ch–65ch` for optimal reading measure.
-- **Technical Metadata & Index Labels (`--font-mono`):** `'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace` with `tabular-nums` for section indices (`00`–`03`), project numbers (`01`–`05`), specification headers, and technology tags.
+- **Technical Metadata & Index Labels (`--font-mono`):** `'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace` with `tabular-nums` for section indices (`00`–`05`), project numbers (`01`–`07`), specification headers, and technology tags.
 - **Local System Font Stack:** Zero external font CDNs (Google Fonts, Typekit), ensuring zero render-blocking requests and strict privacy preservation.
 
 ## 4. Visual Media & Structural Framing
 
-- **Hero Portrait Specification Frame:** Clean architectural `<figure>` framing Lawrence Ramirez's high-resolution WebP/PNG portrait with a monospace header bar (`FIG. 01 // ENGINEER PROFILE · CEBU, PH`) and a two-column `<figcaption>` specification footer (`5 Engineered Systems` · `WCAG 2.1 AA · OWASP`).
-- **Case-Study Split Rows:** 16:9 preview frames (`BananaVision.png`, `CebuCityReplica.png`, `FingerprintAttendanceSystem.png`, `CtuSupremeShareSSG.png`, `NCIP.png`) paired with structured engineering contribution lists and understated monospace stack tags.
+- **Hero Portrait Specification Frame:** Clean architectural `<figure>` framing Lawrence Ramirez's high-resolution WebP/PNG portrait with a monospace header bar (`FIG. 01 // ENGINEER PROFILE · CEBU, PH`) and a two-column `<figcaption>` specification footer (`7 Engineered Systems` · `WCAG 2.1 AA · OWASP`).
+- **Case-Study Split Rows:** 16:9 preview frames (`BananaVision`, `CebuCityReplica`, `FingerprintAttendanceSystem`, `CtuSupremeShareSSG`, `NCIP`, `CebuCare`, `Pelec2Midterm` in `.webp` + `.png`) paired with structured engineering contribution lists and understated monospace stack tags.
 - **About Avatar:** Crisp `1px`-bordered square-rounded avatar accompanying developer identity and Cebu, Philippines location.
 
 ## 5. Icon System (`lucide-react`)

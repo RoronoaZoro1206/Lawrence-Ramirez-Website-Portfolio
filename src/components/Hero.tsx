@@ -136,7 +136,8 @@ export function Hero({
           CIVIC TECH
         </span>
         <a href="#portfolio" onClick={(e) => handleTabLinkClick(e, 'portfolio')}>
-          INDEX 01–0{projects.length} <Icon name="arrow-up-right" size={14} />
+          INDEX 01–{String(projects.length).padStart(2, '0')}{' '}
+          <Icon name="arrow-up-right" size={14} />
         </a>
       </div>
     </section>

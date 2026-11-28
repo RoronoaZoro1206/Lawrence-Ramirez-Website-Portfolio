@@ -99,7 +99,7 @@ export function ProjectCard({
     >
       <div className="project-visual-col">
         <div className="project-meta-bar">
-          <span className="project-index-code">0{index + 1}</span>
+          <span className="project-index-code">{String(index + 1).padStart(2, '0')}</span>
           <span className="project-meta-sep" aria-hidden="true">
             /
           </span>

@@ -10,7 +10,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ├── Header (Persistent Wordmark, Mobile Menu Toggle, Tab links: Home, Portfolio, Experience, Skills, Education, Contacts, ThemeToggle)
 ├── main#main.page-main (Renders ONLY the active tab's section view, wrapped in ErrorBoundary keyed by the active tab)
 │   ├── [activeTab === 'home']       Hero#home (Eyebrow 00, H1, Focus, Introduction, Metadata Strip, Actions, HeroPortrait)
-│   ├── [activeTab === 'portfolio']  Work#portfolio (SectionHeading 01 H1, Domain/Pillar/Search Controls, 5 Case-Study Split Rows H2)
+│   ├── [activeTab === 'portfolio']  Work#portfolio (SectionHeading 01 H1, Domain/Pillar/Search Controls, 7 Case-Study Split Rows H2)
 │   ├── [activeTab === 'experience'] Experience#experience (SectionHeading 02 H1, Student Early-Career Readiness Card H2 with CTAs when empty; Chronological Experience Ledger H2 when populated)
 │   ├── [activeTab === 'skills']     About#skills (Eyebrow 03, H1, Engineering Profile, Architectural Domains Ledger H2, Signature, Specification Matrix H2/H3)
 │   ├── [activeTab === 'education']  Education#education (SectionHeading 04 H1, Reverse-Chronological Academic Ledger H2: CTU Main Campus & DVRMNHS with Official Seals)
@@ -30,16 +30,18 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ### `Hero.tsx` (`#home`, legacy anchor `#hero`)
 - Grounded, asymmetric two-column editorial layout (`1.3fr 0.9fr` on desktop; single-column stack on tablet/mobile).
 - Left column (`.hero-copy`): Monospace index eyebrow (`00 / SOFTWARE ENGINEERING PORTFOLIO`), solid high-contrast `<h1>` (`Code. Craft. Curiosity.`), developer focus (`BSIT Student & Aspiring Full-Stack / AI Systems Engineer`), narrative introduction (`62ch` measure), 3-column hairline metadata strip (`LOCATION`, `CORE ARCHITECTURE`, `STATUS`: `Open to internships & junior roles`), and direct primary/secondary CTAs (`Explore selected work` -> `#portfolio`, `Get in touch` -> `#contacts`, `GitHub`).
-- Right column (`HeroPortrait`): Structural `<figure>` framing Lawrence Ramirez's responsive `<picture>` editorial studio portrait (`/lawrence-profile-460.webp`, `/lawrence-profile-920.webp`, `/lawrence-profile.png` — `1:1` head-and-shoulders studio portrait without eyeglasses, dressed in a tailored black tuxedo jacket with satin-trimmed peak lapels, fitted white dress shirt collar, and black silk bow tie against a `#141619` dark slate-charcoal backdrop, with `alt="Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer"`, `loading="eager"`, `fetchPriority="high"`) inside a monospace header bar (`FIG. 01 // ENGINEER PROFILE`, `CEBU, PH`) and a two-cell `<figcaption>` specification footer (`5 Engineered Systems`, `WCAG 2.1 AA · OWASP`).
-- Bottom hairline ledger bar (`.hero-bottom`) summarizing the 5 engineered repositories with a direct `INDEX 01–05` anchor link to `#portfolio`.
+- Right column (`HeroPortrait`): Structural `<figure>` framing Lawrence Ramirez's responsive `<picture>` editorial studio portrait (`/lawrence-profile-460.webp`, `/lawrence-profile-920.webp`, `/lawrence-profile.png` — `1:1` head-and-shoulders studio portrait without eyeglasses, dressed in a tailored black tuxedo jacket with satin-trimmed peak lapels, fitted white dress shirt collar, and black silk bow tie against a `#141619` dark slate-charcoal backdrop, with `alt="Lawrence Ramirez — BSIT Student & Aspiring Full-Stack / AI Systems Engineer"`, `loading="eager"`, `fetchPriority="high"`) inside a monospace header bar (`FIG. 01 // ENGINEER PROFILE`, `CEBU, PH`) and a two-cell `<figcaption>` specification footer (`7 Engineered Systems`, `WCAG 2.1 AA · OWASP`).
+- Bottom hairline ledger bar (`.hero-bottom`) summarizing the 7 engineered repositories with a direct `INDEX 01–07` anchor link to `#portfolio`.
 
 ### `Work.tsx` & `ProjectCard.tsx` (`#portfolio`, legacy anchor `#work`)
-- Renders all 5 production software repositories in an **editorial case-study split-row ledger** (`.projects-ledger`):
+- Renders all 7 engineered software repositories in an **editorial case-study split-row ledger** (`.projects-ledger`):
   1. `BananaVision — Banana Classification & Spoilage Prediction System` (`01 / Computer Vision & Edge Systems`)
   2. `Cebu City Government Portal Replica` (`02 / Civic Tech & Public Services`)
   3. `Biometric Fingerprint Attendance & Verification System` (`03 / Biometrics & Hardware Integration`)
   4. `SupremeShare — SSG Equipment Borrowing Tracker System` (`04 / Resource Management & Inventory`)
   5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (`05 / Government Informatics & Database Systems`)
+  6. `CebuCare Medical Center — Healthcare Portal & Appointment System` (`06 / Healthcare Portal & Frontend Architecture`)
+  7. `PELEC2 Midterm — Personal Biography & Academic Portfolio` (`07 / Frontend Architecture & Web Standards`)
 - Features hairline-bordered filter controls (`.work-controls`):
   - **Domain Filter Bar** (`role="tablist"`): All Domains, Edge AI & Vision, Biometrics & Systems, Civic Tech & Public Sector, Frontend Architecture.
   - **4-Pillar Filter Bar** (`role="tablist"`): All Pillars, Languages, Frameworks & Libraries, Databases, Methodologies & Concepts.
@@ -55,7 +57,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ### `About.tsx` (`#skills`, legacy anchor `#about`)
 - Two-column editorial layout (`1.15fr 0.95fr` on desktop) under `03 / SKILLS & ARCHITECTURE`:
   - **Left Column (`.about-copy`)**: Heading (`Disciplined engineering. Built for real-world reliability.`), biographical narrative, a structured 4-row **Stack & Methodologies // Architectural Disciplines Ledger** (`.engineering-ledger`), and a signature block with avatar, Cebu, Philippines location, and `BSIT Student & Aspiring Full-Stack Engineer` framing.
-  - **Right Column (`.skills-panel`)**: Structured **The toolkit** specification matrix organizing `skillGroups` (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`, `Methodologies & Architecture`) verified across the 5 engineered repositories into numbered hairline rows (`01`–`05`) with item counts and interactive monospace tags that filter `#portfolio` on click.
+  - **Right Column (`.skills-panel`)**: Structured **The toolkit** specification matrix organizing `skillGroups` (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`, `Methodologies & Architecture`) verified across the 7 engineered repositories into numbered hairline rows (`01`–`05`) with item counts and interactive monospace tags that filter `#portfolio` on click.
 
 ### `Education.tsx` (`#education`)
 - Renders `<section id="education" aria-labelledby="education-heading">` (`04 / EDUCATION & CERTIFICATIONS`).

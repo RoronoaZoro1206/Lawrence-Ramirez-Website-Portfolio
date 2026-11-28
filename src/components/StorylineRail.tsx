@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'motion/react';
+import { projects } from '../data/portfolio';
 
 interface StoryChapter {
   id: string;
@@ -11,7 +12,7 @@ interface StoryChapter {
 const CHAPTERS: StoryChapter[] = [
   { id: 'hero', number: '01', title: 'Inception', tagline: 'Full-Stack & Edge AI' },
   { id: 'disciplines', number: '02', title: 'Disciplines', tagline: 'Active Capabilities' },
-  { id: 'work', number: '03', title: 'Systems', tagline: '6 Repositories' },
+  { id: 'work', number: '03', title: 'Systems', tagline: `${projects.length} Repositories` },
   { id: 'about', number: '04', title: 'Craft', tagline: 'Principles & Toolkit' },
   { id: 'contact', number: '05', title: 'Dispatch', tagline: 'Direct Inquiry' },
 ];
