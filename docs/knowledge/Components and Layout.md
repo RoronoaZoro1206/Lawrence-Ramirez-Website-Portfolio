@@ -42,7 +42,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
   5. `NCIP Region VII — Indigenous Peoples Information & Scholarship Tracker` (`05 / Government Informatics & Database Systems`)
   6. `CebuCare Medical Center — Healthcare Portal & Appointment System` (`06 / Healthcare Portal & Frontend Architecture`)
   7. `PELEC2 Midterm — Personal Biography & Academic Portfolio` (`07 / Frontend Architecture & Web Standards`)
-  8. `Monthsary — Interactive Digital Keepsake, Lightbox & Procedural Bouquet` (`08 / Frontend Architecture & Interactive Media`)
+  8. `Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet` (`08 / Frontend Architecture & Interactive Media`)
 - Features hairline-bordered filter controls (`.work-controls`):
   - **Domain Filter Bar** (`role="tablist"`): All Domains, Edge AI & Vision, Biometrics & Systems, Civic Tech & Public Sector, Frontend Architecture.
   - **4-Pillar Filter Bar** (`role="tablist"`): All Pillars, Languages, Frameworks & Libraries, Databases, Methodologies & Concepts.

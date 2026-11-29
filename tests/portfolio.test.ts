@@ -54,6 +54,7 @@ test('portfolio contains all eight featured projects including CebuCare, PELEC2 
   assert.ok(safeWebUrl(monthsary.url));
   assert.ok(monthsary.technologies.includes('TypeScript'));
   assert.ok(monthsary.technologies.includes('HTML5 Canvas'));
+  assert.ok(monthsary.technologies.includes('Web Crypto API (AES-GCM)'));
   assert.ok(monthsary.technologies.includes('Web Accessibility (WCAG 2.1 AA)'));
 });
 

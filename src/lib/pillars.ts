@@ -71,6 +71,7 @@ export function getPillar(tag: string): PillarInfo {
       'websockets',
       'geospatial mapping (gis)',
       'oauth 2.0 & session security',
+      'web crypto api (aes-gcm)',
       'content security policy (csp)',
       'wcag 2.1 aa',
       'web accessibility (wcag 2.1 aa)',

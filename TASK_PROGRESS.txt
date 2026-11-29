@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-29) - MONTHSARY INTERACTIVE KEEPSAKE ADDED TO PORTFOLIO (8 PROJECTS VERIFIED)
+CURRENT RESUME HERE (2026-11-29) - MONTHSARY ENCRYPTED ANNIVERSARY KEEPSAKE SYNCHRONIZED IN PORTFOLIO (8 PROJECTS VERIFIED)
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,15 +7,15 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
 DONE
-- 2026-11-29: Added Monthsary Interactive Digital Keepsake (`src/data/portfolio.ts`, `index.html`, `public/images/Monthsary.{png,webp}`, `images/Monthsary.png`, `tests/portfolio.test.ts`, `tests/sections-and-contact.test.ts`, `scripts/verify-ui.mjs`, `docs/knowledge/Components and Layout.md`, `docs/knowledge/Development Decisions.md`):
-  - Captured live `1552x873` (`16:9`) desktop hero thumbnail via Playwright + Chrome Remote Debugging (`49.1 KiB` WebP / `663.3 KiB` PNG), mirrored PNG in `images/Monthsary.png`, and verified exact PNG/WebP pixel dimensions (`1552x873`) and `< 200 KiB` WebP size.
-  - Added `project-08` (**Monthsary — Interactive Digital Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) to `projects` and `profile.socialLinks`, bringing featured repositories to `8` (`All Domains: 8`, `Frontend Architecture: 3`).
-  - Added verified `HTML5 Canvas` item to `skillGroups` (`Frameworks & Web Libraries`) and `index.html` keywords; updated unit tests, `scripts/verify-ui.mjs`, Obsidian documentation, Graphify (`591 nodes, 817 edges`), and ICM memory (`01M8K4P2E7G8HG758TGFMCPMZR`).
+- 2026-11-29: Synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) with the encrypted Web Crypto vault & `03/30/2027` 1st Anniversary readiness updates in `monthsary` (`src/data/portfolio.ts`, `src/lib/pillars.ts`, `index.html`, `public/images/Monthsary.{png,webp}`, `images/Monthsary.png`, `tests/portfolio.test.ts`, `docs/knowledge/Components and Layout.md`, `docs/knowledge/Development Decisions.md`):
+  - Captured live `1552x873` (`16:9`) privacy-respecting `Our Anniversary Key` (`MM/DD/YY` keypad gate) desktop hero thumbnail via Playwright + Chrome Remote Debugging (`31.6 KiB` WebP / `847.7 KiB` PNG), mirrored PNG in `images/Monthsary.png`, and verified exact PNG/WebP pixel dimensions (`1552x873`) and `< 200 KiB` WebP size with zero private keepsake text exposed.
+  - Updated `project-08` title, description, engineering contributions (`PBKDF2-HMAC-SHA256` 210,000 iterations + `AES-256-GCM` keypad vault with zero plaintext bundle leakage, `Asia/Manila` `UTC+08:00` `03/30/2027` anniversary readiness state machine, `99.3%` lighter WebP swipe lightbox, 30-rose HTML5 2D Canvas bouquet), and `imageAlt`.
+  - Added verified `Web Crypto API (AES-GCM)` item to `project-08.technologies`, `skillGroups` (`Methodologies & Architecture`), `src/lib/pillars.ts`, `index.html` keywords, and `tests/portfolio.test.ts`; synchronized Obsidian notes, Graphify (`591 nodes, 817 edges, 79 communities`), and ICM memory (`01M8KAQB0XWBHTCZ0FFJ2ETKY1`).
 
 LATEST VERIFIED (2026-11-29)
 - npm test: PASS (115/115).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (`dist/index.html` 3.83 kB, `44.56 kB` CSS, `316.15 kB` JS / `95.86 kB` gzip).
+- npm run build: PASS (`dist/index.html` 3.85 kB, `44.56 kB` CSS, `316.32 kB` JS / `95.99 kB` gzip).
 - npm run format:check: PASS.
 - npm run test:ui (production preview on port 4175, Chrome, Playwright + axe-core): PASS, 8/8 project cards rendered as `.webp` with `naturalWidth > 0`, 0 Axe WCAG 2.1 AA / best-practice violations across all 6 tabs in Light and Dark themes, 5 responsive widths (320px–1440px), 200% CSS zoom, CTA & history navigation, Contact form validation, and reduced motion.
 
@@ -28,6 +28,7 @@ EXACT RESUME
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
+- 2026-11-29 (`ce0c0ca`): Initial addition of Monthsary (`project-08`, `https://github.com/RoronoaZoro1206/monthsary`) to `projects` and `profile.socialLinks` (`All Domains: 8`, `Frontend Architecture: 3`), `HTML5 Canvas` toolkit item, unit tests (`tests/portfolio.test.ts`, `tests/sections-and-contact.test.ts`), and `scripts/verify-ui.mjs`.
 - 2026-11-28: Added CebuCare Medical Center (`project-06`, `https://github.com/RoronoaZoro1206/CebuCare`) & PELEC2 Midterm Personal Portfolio (`project-07`, `https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails, verified Node/Express/pg/Helmet/Service Worker/Factory & Singleton toolkit items, and 115/115 passing unit + Playwright/Axe checks.
 - 2026-11-26 (`5a7c016`): Experience tab updated for BSIT student status (`experiences: []` -> `.experience-empty-card` with CTAs to `#portfolio`, `#education`, `#contacts`) and portfolio-wide consistency/SEO framing pass across `Hero`, `About`, `Work`, `Contact`, `Footer`, `router.ts`, and `index.html`.
 - 2026-11-13: Applied Dependabot updates #1, #4, #5, #5, #6, #7 on `master`; Portfolio Improvement Pass (`7160663` + `07b9eaa`: full-res WebP screenshots, per-tab document titles, certificate modal focus trap + scrollable focus region, Back-to-top inside `<main>`, `ErrorBoundary`, `ScrollProgress` without `motion`, build-time social meta, `{ tab }` history state); Site Health Check (`54f098e`).
