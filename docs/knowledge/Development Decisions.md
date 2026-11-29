@@ -217,3 +217,9 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   3. **Toolkit & Pillar Alignment (`src/data/portfolio.ts`, `src/lib/pillars.ts`, `index.html`):** Added verified stack items (`Node.js`, `Express`, `node-postgres (pg)`, `Helmet`, `Service Worker`, `Factory & Singleton Patterns`, `REST API Architecture`, `Content Security Policy (CSP)`) and padded project index formatting (`String(...).padStart(2, '0')` in `Hero.tsx` and `ProjectCard.tsx`).
 - **Rationale:** Expands the portfolio with two verified web engineering repositories—showcasing formal vanilla ES-module design patterns + Node/Express/PostgreSQL backend architecture alongside accessible zero-dependency static web engineering—while maintaining 100% WebP asset parity and toolkit filter invariants. See [[Components and Layout]] and [[Design System]].
 
+## 2026-11-29: Added Monthsary Interactive Digital Keepsake Case Study (`project-08`)
+- **Decision:**
+  1. **Added Project `08` (`src/data/portfolio.ts`):** Added **Monthsary — Interactive Digital Keepsake, Lightbox & Procedural Bouquet** (`id: 'project-08'`, `https://github.com/RoronoaZoro1206/monthsary`) to `projects` and `profile.socialLinks`, bringing featured repositories from 7 to 8 (`Frontend Architecture`: `3` matches) and adding `HTML5 Canvas` to `skillGroups` and `index.html` keywords.
+  2. **Live `16:9` Hero Screenshot (`public/images/Monthsary.{png,webp}`, `images/Monthsary.png`):** Captured a `1552×873` (`16:9`) desktop hero thumbnail via Playwright + Chrome Remote Debugging (`49.1 KiB` WebP / `663.3 KiB` PNG) with exact pixel-dimension parity.
+- **Rationale:** Showcases interactive React + TypeScript + procedural HTML5 2D Canvas engineering, timezone-invariant `Asia/Manila` (`UTC+08:00`) keepsake date math, and WCAG 2.1 AA media optimization alongside the existing systems portfolio. See [[Components and Layout]].
+

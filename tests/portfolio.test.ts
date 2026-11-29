@@ -14,8 +14,8 @@ test('portfolio no longer includes self-referential Light Editorial Developer Po
   );
 });
 
-test('portfolio contains all seven featured projects including CebuCare and PELEC2 Midterm', () => {
-  assert.equal(projects.length, 7);
+test('portfolio contains all eight featured projects including CebuCare, PELEC2 Midterm, and Monthsary', () => {
+  assert.equal(projects.length, 8);
 
   const cebuCare = projects.find((p) => p.id === 'project-06');
   assert.ok(cebuCare, 'CebuCare Medical Center project must exist');
@@ -43,6 +43,18 @@ test('portfolio contains all seven featured projects including CebuCare and PELE
   assert.ok(pelec2.technologies.includes('HTML5'));
   assert.ok(pelec2.technologies.includes('CSS3'));
   assert.ok(pelec2.technologies.includes('JavaScript'));
+
+  const monthsary = projects.find((p) => p.id === 'project-08');
+  assert.ok(monthsary, 'Monthsary project must exist');
+  assert.ok(monthsary.title.includes('Monthsary'));
+  assert.equal(monthsary.image, '/images/Monthsary.png');
+  assert.equal(monthsary.imageWebp, '/images/Monthsary.webp');
+  assert.equal(monthsary.url, 'https://github.com/RoronoaZoro1206/monthsary');
+  assert.equal(monthsary.sourceUrl, 'https://github.com/RoronoaZoro1206/monthsary');
+  assert.ok(safeWebUrl(monthsary.url));
+  assert.ok(monthsary.technologies.includes('TypeScript'));
+  assert.ok(monthsary.technologies.includes('HTML5 Canvas'));
+  assert.ok(monthsary.technologies.includes('Web Accessibility (WCAG 2.1 AA)'));
 });
 
 test('SupremeShare project references the correct image asset', () => {

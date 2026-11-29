@@ -101,6 +101,10 @@ export const profile = {
       label: 'PELEC2 Midterm Portfolio',
       url: 'https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm',
     },
+    {
+      label: 'Monthsary Keepsake',
+      url: 'https://github.com/RoronoaZoro1206/monthsary',
+    },
   ],
 };
 
@@ -344,6 +348,37 @@ export const projects: Project[] = [
     url: 'https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm',
     sourceUrl: 'https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm',
   },
+  {
+    id: 'project-08',
+    title: 'Monthsary — Interactive Digital Keepsake, Lightbox & Procedural Bouquet',
+    description:
+      'A bespoke interactive romantic keepsake web application built with React, TypeScript, Vite, and authored CSS design tokens. Combines a 3D skeuomorphic wax-seal love letter, a timezone-invariant Asia/Manila (UTC+08:00) keepsake timepiece, a swipe-enabled WebP memory lightbox with sanitized Spotify track embeds, and a procedural HTML5 2D Canvas bouquet engine rendering 30 layered roses with full prefers-reduced-motion compliance.',
+    category: 'Frontend Architecture & Interactive Media',
+    technologies: [
+      'TypeScript',
+      'HTML5',
+      'CSS3',
+      'React',
+      'Vite',
+      'HTML5 Canvas',
+      'Playwright',
+      'Axe-Core',
+      'Design Systems',
+      'Content Security Policy (CSP)',
+      'Web Accessibility (WCAG 2.1 AA)',
+    ],
+    highlights: [
+      'Procedural HTML5 2D Canvas botanical engine rendering 30 layered roses, filler flora, DPR scaling, offscreen caching, and static reduced-motion bloom',
+      'Skeuomorphic 3D wax-seal love letter, leak-free Asia/Manila (UTC+08:00) milestone timepiece, and touch-swipe WebP lightbox cutting image payload by 99.3%',
+      'Hardened with strict HTTPS/base62 Spotify embed sanitization, CSP headers, React ErrorBoundary recovery, and zero-violation Playwright + Axe WCAG 2.1 AA audits',
+    ],
+    artwork: 'interface',
+    image: '/images/Monthsary.png',
+    imageWebp: '/images/Monthsary.webp',
+    imageAlt: 'Monthsary interactive digital keepsake hero and Asia/Manila milestone timepiece',
+    url: 'https://github.com/RoronoaZoro1206/monthsary',
+    sourceUrl: 'https://github.com/RoronoaZoro1206/monthsary',
+  },
 ];
 
 export const skillGroups = [
@@ -379,6 +414,7 @@ export const skillGroups = [
       'node-postgres (pg)',
       'Helmet',
       'Service Worker',
+      'HTML5 Canvas',
       'Pydantic',
       'Alembic',
       'BCrypt.Net',
