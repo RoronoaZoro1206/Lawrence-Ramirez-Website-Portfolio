@@ -67,6 +67,9 @@ test('SupremeShare project references the correct image asset', () => {
 
 test('Stack & Methodologies and The toolkit exclude unverified or filler items', () => {
   const removedItems = [
+    'SQL',
+    'SQLite',
+    'MySQL',
     'Firebase',
     'TimescaleDB',
     'Tri-Tool AI Knowledge System',

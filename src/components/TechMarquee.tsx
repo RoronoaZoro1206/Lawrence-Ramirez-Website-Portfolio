@@ -9,7 +9,7 @@ interface MarqueeItem {
 
 const MARQUEE_ITEMS: MarqueeItem[] = [
   { icon: 'eye', text: 'YOLO26 & OpenCV Computer Vision', tag: 'AI/ML' },
-  { icon: 'database', text: 'PostgreSQL, SQLite & MySQL Persistence', tag: 'Database' },
+  { icon: 'database', text: 'PostgreSQL Relational Persistence', tag: 'Database' },
   { icon: 'shield', text: 'OWASP Top 10 & BCrypt Hardened', tag: 'Security' },
   { icon: 'fingerprint', text: 'ZKTeco Biometric SDK Integration', tag: 'Hardware' },
   { icon: 'terminal', text: 'ASP.NET Core, FastAPI & SignalR', tag: 'Backend' },

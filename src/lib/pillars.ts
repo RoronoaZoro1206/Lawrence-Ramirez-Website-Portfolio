@@ -27,7 +27,6 @@ export function getPillar(tag: string): PillarInfo {
       'python',
       'c#',
       'php',
-      'sql',
       'c++ (arduino)',
       'c++',
       'arduino',
@@ -44,7 +43,7 @@ export function getPillar(tag: string): PillarInfo {
   }
 
   // 3. Databases
-  if (['postgresql', 'sqlite', 'mysql'].includes(t)) {
+  if (['postgresql'].includes(t)) {
     return {
       category: 'database',
       label: 'Database',

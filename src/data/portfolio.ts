@@ -149,7 +149,7 @@ export const projects: Project[] = [
     id: 'project-02',
     title: 'Cebu City Government Portal Replica',
     description:
-      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP 8, JavaScript, HTML5, CSS3, and Bootstrap 5. Features an authenticated Citizen Portal, interactive Leaflet.js facility mapping, a Transparency Full Disclosure Board, multi-driver PDO persistence (PostgreSQL, MySQL, and self-healing SQLite), PHPMailer dispatch, and Axe-Core verified WCAG 2.1 AA accessibility.',
+      'A turnkey municipal civic administration platform for the City Government of Cebu built with native PHP 8, JavaScript, HTML5, CSS3, and Bootstrap 5. Features an authenticated Citizen Portal, interactive Leaflet.js facility mapping, a Transparency Full Disclosure Board, PDO relational persistence with PostgreSQL, PHPMailer dispatch, and Axe-Core verified WCAG 2.1 AA accessibility.',
     category: 'Civic Tech & Public Services',
     technologies: [
       'PHP',
@@ -160,15 +160,13 @@ export const projects: Project[] = [
       'Leaflet.js',
       'PHPMailer',
       'PostgreSQL',
-      'SQLite',
-      'MySQL',
       'Web Accessibility (WCAG 2.1 AA)',
       'OWASP Security Hardening',
       'Geospatial Mapping (GIS)',
       'Design Systems',
     ],
     highlights: [
-      'Multi-driver PDO data layer supporting PostgreSQL, MySQL, and portable SQLite (WAL mode)',
+      'Parameterized PDO relational data layer backed by PostgreSQL persistence',
       'Hardened against OWASP Top 10 (CSRF, XSS, rate limiting, security headers) with BCrypt authentication',
       'Interactive Leaflet.js geospatial facility locator and WCAG 2.1 AA accessible design systems',
     ],
@@ -188,7 +186,6 @@ export const projects: Project[] = [
     technologies: [
       'C#',
       'TypeScript',
-      'SQL',
       'ASP.NET Core',
       'Npgsql',
       'Entity Framework Core',
@@ -205,7 +202,7 @@ export const projects: Project[] = [
     highlights: [
       'Native ZKTeco SDK (libzkfpcsharp) C# wrapper with 1:N template matching and hot-plug detection',
       'Real-time SignalR attendance notifications, Chart.js dashboards, and Bootstrap 5 / TypeScript UI',
-      'Repository & Service Pattern architecture with Npgsql parameterized SQL, BCrypt.Net, and RBAC',
+      'Repository & Service Pattern architecture with Npgsql parameterized queries, BCrypt.Net, and RBAC',
     ],
     artwork: 'systems',
     image: '/images/FingerprintAttendanceSystem.png',
@@ -223,7 +220,6 @@ export const projects: Project[] = [
     technologies: [
       'C#',
       'JavaScript',
-      'SQL',
       'ASP.NET Core',
       'Npgsql',
       'Entity Framework Core',
@@ -259,7 +255,6 @@ export const projects: Project[] = [
     technologies: [
       'PHP',
       'JavaScript',
-      'SQL',
       'Bootstrap 5',
       'Chart.js',
       'Leaflet.js',
@@ -293,7 +288,6 @@ export const projects: Project[] = [
       'JavaScript',
       'HTML5',
       'CSS3',
-      'SQL',
       'Node.js',
       'Express',
       'node-postgres (pg)',
@@ -386,17 +380,7 @@ export const projects: Project[] = [
 export const skillGroups = [
   {
     label: 'Programming Languages',
-    items: [
-      'TypeScript',
-      'JavaScript',
-      'Python',
-      'C#',
-      'PHP',
-      'SQL',
-      'C++ (Arduino)',
-      'HTML5',
-      'CSS3',
-    ],
+    items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'PHP', 'C++ (Arduino)', 'HTML5', 'CSS3'],
   },
   {
     label: 'Frameworks & Web Libraries',
@@ -445,7 +429,7 @@ export const skillGroups = [
   },
   {
     label: 'Databases & Storage Engines',
-    items: ['PostgreSQL', 'SQLite', 'MySQL'],
+    items: ['PostgreSQL'],
   },
   {
     label: 'Methodologies & Architecture',

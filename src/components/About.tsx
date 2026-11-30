@@ -19,9 +19,9 @@ const ENGINEERING_LEDGER = [
   {
     code: '03 · CIVIC, GIS & RELATIONAL',
     role: 'Public-Sector Web, Mapping & Persistence',
-    scope: 'PHP 8 · PostgreSQL · SQLite · MySQL · Leaflet.js · OAuth 2.0',
+    scope: 'PHP 8 · PostgreSQL · Leaflet.js · OAuth 2.0',
     summary:
-      'Architected municipal citizen portals and regional Indigenous Peoples scholarship registries with multi-driver PDO persistence, Leaflet.js geospatial heatmaps, and Google OAuth 2.0 authentication.',
+      'Architected municipal citizen portals and regional Indigenous Peoples scholarship registries with parameterized PDO persistence, Leaflet.js geospatial heatmaps, and Google OAuth 2.0 authentication.',
   },
   {
     code: '04 · FRONTEND & SECURITY',
