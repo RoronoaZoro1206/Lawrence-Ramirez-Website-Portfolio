@@ -10,6 +10,7 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { CursorFollower } from './components/CursorFollower';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { ScrollProgress } from './components/ScrollProgress';
 import {
@@ -93,6 +94,7 @@ export default function App() {
   return (
     <div id="top" className="app-shell">
       <ScrollProgress />
+      <CursorFollower />
       <a className="skip-link" href="#main" onClick={handleSkipToContent}>
         Skip to content
       </a>

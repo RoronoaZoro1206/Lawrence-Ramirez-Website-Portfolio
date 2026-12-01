@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-11-29) - MONTHSARY ENCRYPTED ANNIVERSARY KEEPSAKE SYNCHRONIZED IN PORTFOLIO (8 PROJECTS VERIFIED)
+CURRENT RESUME HERE (2026-12-01) - THEME-ADAPTIVE CIRCULAR CURSOR FOLLOWER RING ADDED & VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,17 +7,18 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
 DONE
-- 2026-11-29: Synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) with the encrypted Web Crypto vault & `03/30/2027` 1st Anniversary readiness updates in `monthsary` (`src/data/portfolio.ts`, `src/lib/pillars.ts`, `index.html`, `public/images/Monthsary.{png,webp}`, `images/Monthsary.png`, `tests/portfolio.test.ts`, `docs/knowledge/Components and Layout.md`, `docs/knowledge/Development Decisions.md`):
-  - Captured live `1552x873` (`16:9`) privacy-respecting `Our Anniversary Key` (`MM/DD/YY` keypad gate) desktop hero thumbnail via Playwright + Chrome Remote Debugging (`31.6 KiB` WebP / `847.7 KiB` PNG), mirrored PNG in `images/Monthsary.png`, and verified exact PNG/WebP pixel dimensions (`1552x873`) and `< 200 KiB` WebP size with zero private keepsake text exposed.
-  - Updated `project-08` title, description, engineering contributions (`PBKDF2-HMAC-SHA256` 210,000 iterations + `AES-256-GCM` keypad vault with zero plaintext bundle leakage, `Asia/Manila` `UTC+08:00` `03/30/2027` anniversary readiness state machine, `99.3%` lighter WebP swipe lightbox, 30-rose HTML5 2D Canvas bouquet), and `imageAlt`.
-  - Added verified `Web Crypto API (AES-GCM)` item to `project-08.technologies`, `skillGroups` (`Methodologies & Architecture`), `src/lib/pillars.ts`, `index.html` keywords, and `tests/portfolio.test.ts`; synchronized Obsidian notes, Graphify (`591 nodes, 817 edges, 79 communities`), and ICM memory (`01M8KAQB0XWBHTCZ0FFJ2ETKY1`).
+- 2026-12-01: Added theme-adaptive circular cursor follower ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `src/App.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, `tests/sections-and-contact.test.ts`, `scripts/verify-ui.mjs`, `docs/knowledge/Design System.md`, `docs/knowledge/Components and Layout.md`, `docs/knowledge/Development Decisions.md`):
+  - Engineered a lightweight top-level `CursorFollower` rendering a `32px` hollow circular ring (`1.5px` border, transparent center) smoothly trailing the pointer via frame-rate-independent `requestAnimationFrame` linear interpolation (`stepCursorPosition`) and GPU-composited `translate3d(...)` without React re-renders, while keeping the native OS/browser cursor visible (`cursor: none` never used).
+  - Added `--cursor-ring-size`, `--cursor-ring-color` (`rgba(17, 17, 19, 0.78)` in Light mode; `rgba(244, 244, 245, 0.78)` in Dark mode), `--cursor-ring-hover-color`, `--cursor-ring-hover-bg`, and `--cursor-ring-hover-halo` tokens with interactive hover/press states.
+  - Gated activation behind `(hover: hover) and (pointer: fine)` (`useFinePointer`) and `!usePrefersReducedMotion()`, starting hidden (`opacity: 0`) until first mouse `pointermove`, hiding on `mouseleave` / `blur` / `touch`, and parking `rAF` when settled.
+  - Synchronized unit tests (`116/116`), Playwright + Axe-Core browser verification, Obsidian notes, Graphify (`603 nodes, 852 edges, 78 communities`), and ICM memory (`01M8S1CEGX3ND2F4QNG07FXR5N`).
 
-LATEST VERIFIED (2026-11-29)
-- npm test: PASS (115/115).
+LATEST VERIFIED (2026-12-01)
+- npm test: PASS (116/116).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (`dist/index.html` 3.85 kB, `44.56 kB` CSS, `316.32 kB` JS / `95.99 kB` gzip).
-- npm run format:check: PASS.
-- npm run test:ui (production preview on port 4175, Chrome, Playwright + axe-core): PASS, 8/8 project cards rendered as `.webp` with `naturalWidth > 0`, 0 Axe WCAG 2.1 AA / best-practice violations across all 6 tabs in Light and Dark themes, 5 responsive widths (320px–1440px), 200% CSS zoom, CTA & history navigation, Contact form validation, and reduced motion.
+- npm run build: PASS (`dist/index.html` 3.83 kB, `46.06 kB` CSS, `318.60 kB` JS / `96.69 kB` gzip).
+- Prettier check on all modified files: PASS (3 untouched files on Windows have pre-existing CRLF working-tree endings).
+- npm run test:ui (production preview on port 4177, Chrome, Playwright + axe-core): PASS — verified initial hidden state, smooth lerp centering, interactive hover state, mouseleave hide, Light <-> Dark theme color switching, touch/mobile & reduced-motion suppression, 8/8 WebP project screenshots, 5 responsive widths (320px–1440px), 200% CSS zoom, and 0 Axe WCAG 2.1 AA / best-practice violations.
 
 CLEANUP / LIMITS
 - Formal Experience ledger (`experiences` in `src/data/portfolio.ts`) remains `[]` while pursuing BSIT (`2023 – 2027`); adding an `ExperienceItem` automatically switches `#experience` to the chronological ledger.
@@ -28,8 +29,9 @@ EXACT RESUME
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
-- 2026-11-29 (`ce0c0ca`): Initial addition of Monthsary (`project-08`, `https://github.com/RoronoaZoro1206/monthsary`) to `projects` and `profile.socialLinks` (`All Domains: 8`, `Frontend Architecture: 3`), `HTML5 Canvas` toolkit item, unit tests (`tests/portfolio.test.ts`, `tests/sections-and-contact.test.ts`), and `scripts/verify-ui.mjs`.
-- 2026-11-28: Added CebuCare Medical Center (`project-06`, `https://github.com/RoronoaZoro1206/CebuCare`) & PELEC2 Midterm Personal Portfolio (`project-07`, `https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails, verified Node/Express/pg/Helmet/Service Worker/Factory & Singleton toolkit items, and 115/115 passing unit + Playwright/Axe checks.
+- 2026-11-30 (`31557a4`): Removed unverified `SQLite`, `MySQL`, and standalone `SQL` stack tags/text while retaining `PostgreSQL`.
+- 2026-11-29 (`a36a34a` & `ce0c0ca`): Added and synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) with live `1552x873` (`16:9`) `Our Anniversary Key` keypad thumbnail (`31.6 KiB` WebP), `HTML5 Canvas` & `Web Crypto API (AES-GCM)` toolkit items, and `03/30/2027` anniversary readiness details (`8` featured projects).
+- 2026-11-28 (`278f11b`): Added CebuCare Medical Center (`project-06`, `https://github.com/RoronoaZoro1206/CebuCare`) & PELEC2 Midterm Personal Portfolio (`project-07`, `https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails, verified Node/Express/pg/Helmet/Service Worker/Factory & Singleton toolkit items, and 115/115 passing unit + Playwright/Axe checks.
 - 2026-11-26 (`5a7c016`): Experience tab updated for BSIT student status (`experiences: []` -> `.experience-empty-card` with CTAs to `#portfolio`, `#education`, `#contacts`) and portfolio-wide consistency/SEO framing pass across `Hero`, `About`, `Work`, `Contact`, `Footer`, `router.ts`, and `index.html`.
 - 2026-11-13: Applied Dependabot updates #1, #4, #5, #5, #6, #7 on `master`; Portfolio Improvement Pass (`7160663` + `07b9eaa`: full-res WebP screenshots, per-tab document titles, certificate modal focus trap + scrollable focus region, Back-to-top inside `<main>`, `ErrorBoundary`, `ScrollProgress` without `motion`, build-time social meta, `{ tab }` history state); Site Health Check (`54f098e`).
 - 2026-11-12: Hero portrait edge decontamination (`86c8233`); Cisco Introduction to Cybersecurity certification & preview modal; CTU Main Campus BSIT (`1.48 Current GWA`, `CHED TDP-TES Scholar`) & DVRMNHS (`97.3%` SHS / `96.5%` JHS High Honors) records with seals; 6 isolated tab pages (`router.ts`) & validated Contact form (`contact.ts`).

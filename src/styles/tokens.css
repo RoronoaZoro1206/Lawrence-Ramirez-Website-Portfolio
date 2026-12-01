@@ -19,6 +19,11 @@
   --color-badge-text: #27272a;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
   --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --cursor-ring-size: 32px;
+  --cursor-ring-color: rgba(17, 17, 19, 0.78);
+  --cursor-ring-hover-color: var(--color-accent);
+  --cursor-ring-hover-bg: var(--color-accent-wash);
+  --cursor-ring-hover-halo: rgba(255, 255, 255, 0.75);
 
   --font-display:
     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
@@ -66,6 +71,10 @@
   --color-badge-text: #e4e4e7;
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --cursor-ring-color: rgba(244, 244, 245, 0.78);
+  --cursor-ring-hover-color: var(--color-accent);
+  --cursor-ring-hover-bg: var(--color-accent-wash);
+  --cursor-ring-hover-halo: rgba(255, 255, 255, 0.32);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -90,5 +99,9 @@
     --color-badge-text: #e4e4e7;
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-card-hover: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --cursor-ring-color: rgba(244, 244, 245, 0.78);
+    --cursor-ring-hover-color: var(--color-accent);
+    --cursor-ring-hover-bg: var(--color-accent-wash);
+    --cursor-ring-hover-halo: rgba(255, 255, 255, 0.32);
   }
 }

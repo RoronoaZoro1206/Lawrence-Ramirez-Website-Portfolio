@@ -24,12 +24,13 @@ const report = {
   ctaNavigationVerified: false,
   historyNavigationVerified: false,
   themePersistenceVerified: false,
+  cursorFollowerVerified: false,
   reducedMotion: false,
   zoomReflow: false,
 };
 await mkdir('artifacts', { recursive: true });
 try {
-  // 1. Default root load -> Home tab isolated
+  // 1. Default root load -> Home tab isolated & CursorFollower initial hidden -> smooth track
   const response = await page.goto(baseURL);
   assert.equal(response.status(), 200);
   await page.getByRole('heading', { level: 1 }).waitFor();
@@ -39,6 +40,85 @@ try {
   assert.equal(await page.locator('section#portfolio').count(), 0);
   assert.equal(await page.locator('section#education').count(), 0);
   assert.equal(await page.locator('a[href="#"], a[href^="javascript:"]').count(), 0);
+
+  // 1b. CursorFollower starts hidden at load, centers on pointermove, accents on interactive hover, hides on mouseleave
+  const cursorFollower = page.locator('.cursor-follower');
+  const cursorRing = page.locator('.cursor-follower-ring');
+  assert.equal(await cursorFollower.count(), 1, 'Desktop fine-pointer should mount CursorFollower');
+  assert.equal(await cursorFollower.getAttribute('aria-hidden'), 'true');
+  assert.equal(
+    await cursorFollower.evaluate((el) => getComputedStyle(el).pointerEvents),
+    'none',
+    'CursorFollower must never block pointer events',
+  );
+  assert.notEqual(
+    await page.evaluate(() => getComputedStyle(document.body).cursor),
+    'none',
+    'Native browser cursor must remain visible',
+  );
+  assert.equal(
+    await cursorFollower.evaluate((el) => el.classList.contains('is-visible')),
+    false,
+    'CursorFollower must stay hidden before first pointer movement',
+  );
+  assert.equal(await cursorRing.evaluate((el) => getComputedStyle(el).opacity), '0');
+
+  await page.mouse.move(260, 220);
+  await page.mouse.move(520, 340, { steps: 6 });
+  await page.waitForFunction(() => {
+    const ring = document.querySelector('.cursor-follower-ring');
+    if (!ring) return false;
+    const rect = ring.getBoundingClientRect();
+    return (
+      Math.abs(rect.left + rect.width / 2 - 520) <= 1 &&
+      Math.abs(rect.top + rect.height / 2 - 340) <= 1
+    );
+  });
+  assert.equal(
+    await cursorFollower.evaluate((el) => el.classList.contains('is-visible')),
+    true,
+    'CursorFollower must become visible after pointer movement',
+  );
+  const ringBox = await cursorRing.boundingBox();
+  assert.ok(ringBox, 'CursorFollower ring must have a bounding box');
+  assert.ok(
+    Math.abs(ringBox.x + ringBox.width / 2 - 520) <= 1 &&
+      Math.abs(ringBox.y + ringBox.height / 2 - 340) <= 1,
+    `Cursor ring center must align with pointer (520, 340), got ${JSON.stringify(ringBox)}`,
+  );
+  const lightRingColor = await cursorRing.evaluate((el) => getComputedStyle(el).borderTopColor);
+  await page.screenshot({
+    path: 'artifacts/cursor-ring-light.png',
+    clip: { x: 420, y: 240, width: 200, height: 200 },
+  });
+
+  const ctaBox = await page.getByRole('link', { name: 'Explore selected work' }).boundingBox();
+  assert.ok(ctaBox);
+  await page.mouse.move(ctaBox.x + ctaBox.width / 2, ctaBox.y + ctaBox.height / 2, { steps: 5 });
+  await page.waitForTimeout(220);
+  assert.equal(
+    await cursorFollower.evaluate((el) => el.classList.contains('is-interactive')),
+    true,
+    'CursorFollower should enter interactive state over links/buttons',
+  );
+  await page.screenshot({
+    path: 'artifacts/cursor-ring-hover-light.png',
+    clip: {
+      x: Math.max(0, Math.floor(ctaBox.x - 24)),
+      y: Math.max(0, Math.floor(ctaBox.y - 24)),
+      width: Math.ceil(ctaBox.width + 48),
+      height: Math.ceil(ctaBox.height + 48),
+    },
+  });
+
+  await page.evaluate(() => {
+    document.documentElement.dispatchEvent(new MouseEvent('mouseleave'));
+  });
+  assert.equal(
+    await cursorFollower.evaluate((el) => el.classList.contains('is-visible')),
+    false,
+    'CursorFollower must hide when pointer leaves the window',
+  );
 
   // 2. Responsive widths & Axe accessibility across Home and tabs
   for (const width of [320, 375, 768, 1024, 1440]) {
@@ -405,6 +485,22 @@ try {
     document.documentElement.getAttribute('data-theme'),
   );
   assert.notEqual(toggledTheme, initialTheme);
+
+  // Verify CursorFollower ring color adapts immediately in Dark mode
+  await page.mouse.move(520, 260, { steps: 5 });
+  await page.waitForTimeout(240);
+  const darkRingColor = await page
+    .locator('.cursor-follower-ring')
+    .evaluate((el) => getComputedStyle(el).borderTopColor);
+  assert.notEqual(
+    darkRingColor,
+    lightRingColor,
+    `Cursor ring color must adapt between themes (light=${lightRingColor}, dark=${darkRingColor})`,
+  );
+  await page.screenshot({
+    path: 'artifacts/cursor-ring-dark.png',
+    clip: { x: 420, y: 160, width: 200, height: 200 },
+  });
   await page.screenshot({ path: 'artifacts/education-dark.png', fullPage: true });
   const darkEduAxe = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
@@ -465,13 +561,37 @@ try {
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   await page.setViewportSize({ width: 1440, height: 1000 });
 
-  // 9. Reduced motion & 200% CSS zoom reflow
+  // 9. Reduced motion, touch-device suppression & 200% CSS zoom reflow
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(
     await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
     'auto',
   );
+  assert.equal(
+    await page.locator('.cursor-follower').count(),
+    0,
+    'CursorFollower must disable/unmount when prefers-reduced-motion: reduce is active',
+  );
   report.reducedMotion = true;
+
+  const touchContext = await browser.newContext({
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  try {
+    const touchPage = await touchContext.newPage();
+    await touchPage.goto(baseURL);
+    await touchPage.getByRole('heading', { level: 1 }).waitFor();
+    assert.equal(
+      await touchPage.locator('.cursor-follower').count(),
+      0,
+      'Touch/mobile devices must never mount a stuck CursorFollower ring',
+    );
+  } finally {
+    await touchContext.close();
+  }
+  report.cursorFollowerVerified = true;
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.evaluate(() => {
     document.documentElement.style.zoom = '2';

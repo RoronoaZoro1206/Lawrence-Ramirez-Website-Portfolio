@@ -6,6 +6,7 @@ Structure, hierarchy, and responsibilities of presentation components in `src/co
 ```text
 App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 ├── ScrollProgress (2px top reading progress bar)
+├── CursorFollower (Fine-pointer hollow circular cursor follower ring; hidden on touch & reduced motion)
 ├── Skip Link (a.skip-link -> #main)
 ├── Header (Persistent Wordmark, Mobile Menu Toggle, Tab links: Home, Portfolio, Experience, Skills, Education, Contacts, ThemeToggle)
 ├── main#main.page-main (Renders ONLY the active tab's section view, wrapped in ErrorBoundary keyed by the active tab)
@@ -77,6 +78,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 - `Footer.tsx`: Structural footer displaying developer name, student/early-career engineering focus (`BSIT Student & Aspiring Full-Stack / AI Systems Engineer`), and monospace build metadata (`REACT 19 · TYPESCRIPT · CEBU, PHILIPPINES`).
 - `BackToTop.tsx`: Clean structural button fixed at bottom-right (`40x40px`, `1px solid var(--color-border)`) appearing after `240px` scroll, smoothly returning to the top of the current tab page (`href` follows `activeTab`; it never rewrites the tab URL). Rendered as the last child of `<main>`, which is why the last-section border rule uses `.page-main > .section:last-of-type`.
 - `ScrollProgress.tsx`: Subtle `2px` solid `--color-accent` reading progress bar at the top of the viewport, disabled under `prefers-reduced-motion`. Updated once per animation frame from the scroll position with a short CSS transition (no animation library).
+- `CursorFollower.tsx`: Theme-adaptive `32px` (`1.5px` stroke) hollow circular ring smoothly trailing the native browser cursor via `requestAnimationFrame` linear interpolation (`stepCursorPosition` in `src/lib/motion.ts`) and `translate3d(...)` without React re-renders or hiding the native cursor. Gated behind `(hover: hover) and (pointer: fine)` and disabled under `prefers-reduced-motion: reduce`.
 - `ErrorBoundary.tsx`: Wraps the active tab page. If a page throws while rendering, it shows a styled `ERR / PAGE UNAVAILABLE` fallback with a Reload button while the header, navigation and footer stay usable; switching tabs (`resetKey`) clears the error.
 
 ### Theme & Utilities (`src/lib/theme.ts`, `src/lib/links.ts`, `src/lib/contact.ts`, `src/lib/pillars.ts`, `Icon.tsx`)

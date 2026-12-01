@@ -12,6 +12,7 @@ import {
   projects,
   skillGroups,
 } from '../src/data/portfolio.ts';
+import { isInteractiveCursorTarget, stepCursorPosition } from '../src/lib/motion.ts';
 import { safeWebUrl } from '../src/lib/links.ts';
 import {
   buildSafeMailtoUrl,
@@ -722,4 +723,52 @@ test('project WebP screenshots keep the full resolution of their PNG originals',
       `${project.imageWebp} must not be downscaled from ${project.image}`,
     );
   }
+});
+
+test('CursorFollower lerp math converges cleanly, detects interactive controls, and keeps native cursor visible', () => {
+  const target = { x: 420, y: 280 };
+  let current = { x: 0, y: 0 };
+
+  const first = stepCursorPosition(current, target, 16.667);
+  assert.equal(first.settled, false);
+  assert.ok(first.point.x > 0 && first.point.x < target.x);
+  assert.ok(first.point.y > 0 && first.point.y < target.y);
+
+  current = first.point;
+  let settled = false;
+  for (let i = 0; i < 60; i += 1) {
+    const step = stepCursorPosition(current, target, 16.667);
+    current = step.point;
+    if (step.settled) {
+      settled = true;
+      break;
+    }
+  }
+  assert.equal(settled, true, 'Cursor lerp should converge and settle within 60 frames');
+  assert.deepEqual(current, target);
+
+  // Near-target points snap immediately so idle frames do not spin requestAnimationFrame
+  const nearStep = stepCursorPosition({ x: 419.95, y: 280.02 }, target, 16.667);
+  assert.equal(nearStep.settled, true);
+  assert.deepEqual(nearStep.point, target);
+
+  // Interactive target helper handles null/non-DOM targets and closest() matches safely
+  assert.equal(isInteractiveCursorTarget(null), false);
+  assert.equal(isInteractiveCursorTarget(undefined), false);
+  assert.equal(isInteractiveCursorTarget('button'), false);
+  assert.equal(isInteractiveCursorTarget({ closest: () => null }), false);
+  assert.equal(isInteractiveCursorTarget({ closest: () => ({ tagName: 'A' }) }), true);
+
+  // Native OS/browser cursor must remain visible (no cursor: none) and theme tokens must exist
+  const globalCss = readFileSync(resolve(process.cwd(), 'src', 'styles', 'global.css'), 'utf8');
+  assert.equal(
+    /cursor\s*:\s*none/i.test(globalCss),
+    false,
+    'global.css must never hide the native browser cursor',
+  );
+
+  const tokensCss = readFileSync(resolve(process.cwd(), 'src', 'styles', 'tokens.css'), 'utf8');
+  assert.ok(tokensCss.includes('--cursor-ring-color:'));
+  assert.ok(tokensCss.includes('--cursor-ring-hover-color:'));
+  assert.ok(tokensCss.includes('--cursor-ring-hover-bg:'));
 });

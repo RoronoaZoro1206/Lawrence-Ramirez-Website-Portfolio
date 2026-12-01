@@ -27,6 +27,9 @@ The portfolio uses an intentional, human-crafted editorial design system built o
 | `--color-border-strong` | `rgba(0, 0, 0, 0.18)` | `rgba(255, 255, 255, 0.18)` | Interactive hover borders |
 | `--color-badge-bg` | `#f2f0ec` | `#18181c` | Monospace technical stack tag background |
 | `--color-badge-text` | `#27272a` | `#e4e4e7` | Monospace technical stack tag text |
+| `--cursor-ring-color` | `rgba(17, 17, 19, 0.78)` | `rgba(244, 244, 245, 0.78)` | Hollow circular pointer follower outline |
+| `--cursor-ring-hover-color` | `var(--color-accent)` | `var(--color-accent)` | Interactive hover/press ring outline |
+| `--cursor-ring-hover-bg` | `var(--color-accent-wash)` | `var(--color-accent-wash)` | Subtle interactive hover ring fill |
 
 ## 3. Three-Tier Typography Hierarchy
 
