@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { projects } from '../data/portfolio';
 import { getPillar, type PillarCategory } from '../lib/pillars';
 import { Icon, type IconName } from './Icon';
+import { GitHubRepos } from './GitHubRepos';
 import { ProjectCard } from './ProjectCard';
+import { ScrollReveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 type FilterCategory = 'all' | 'ai' | 'biometrics' | 'civic' | 'frontend';
@@ -227,13 +229,14 @@ export function Work({
       {filteredProjects.length > 0 ? (
         <div className="projects-grid projects-ledger">
           {filteredProjects.map((project, index) => (
-            <ProjectCard
-              project={project}
-              index={index}
-              key={project.id}
-              onTagClick={handleTagClick}
-              activeTag={searchQuery}
-            />
+            <ScrollReveal key={project.id} delay={Math.min(index * 0.03, 0.12)}>
+              <ProjectCard
+                project={project}
+                index={index}
+                onTagClick={handleTagClick}
+                activeTag={searchQuery}
+              />
+            </ScrollReveal>
           ))}
         </div>
       ) : (
@@ -255,6 +258,8 @@ export function Work({
           filter related repositories.
         </span>
       </p>
+
+      <GitHubRepos />
     </section>
   );
 }

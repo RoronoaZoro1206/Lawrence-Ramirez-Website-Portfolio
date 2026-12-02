@@ -12,6 +12,7 @@ import {
 } from '../lib/contact';
 import { emailHref, safeWebUrl } from '../lib/links';
 import { Icon } from './Icon';
+import { ScrollReveal } from './Reveal';
 
 const INITIAL_FORM: ContactFormInput = {
   name: '',
@@ -29,6 +30,7 @@ export function Contact() {
   const [submitBanner, setSubmitBanner] = useState<{
     type: 'success' | 'error';
     message: string;
+    mailtoUrl?: string;
   } | null>(null);
   const submittingRef = useRef(false);
 
@@ -129,6 +131,7 @@ export function Contact() {
       setSubmitBanner({
         type: 'success',
         message: result.message,
+        mailtoUrl: result.mode === 'mailto' ? result.mailtoUrl : undefined,
       });
     } finally {
       submittingRef.current = false;
@@ -213,7 +216,7 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="contact-details">
+        <ScrollReveal delay={0.06} className="contact-details">
           <form
             className="contact-form-card"
             noValidate
@@ -379,7 +382,15 @@ export function Contact() {
                 aria-live="polite"
               >
                 <Icon name={submitBanner.type === 'success' ? 'check' : 'alert-circle'} size={16} />
-                <span>{submitBanner.message}</span>
+                <div className="contact-status-content">
+                  <span>{submitBanner.message}</span>
+                  {submitBanner.mailtoUrl && (
+                    <a className="contact-status-mailto" href={submitBanner.mailtoUrl}>
+                      <span>Open pre-filled email draft</span>
+                      <Icon name="arrow-up-right" size={13} />
+                    </a>
+                  )}
+                </div>
               </div>
             )}
 
@@ -407,7 +418,7 @@ export function Contact() {
               </span>
             </div>
           </form>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,72 +1,117 @@
-# Programming portfolio
+# Lawrence Ramirez — Software Engineering Portfolio
 
-A responsive editorial portfolio built with **React, TypeScript, and Vite**, with light and dark themes and six tab pages (Home, Portfolio, Experience, Skills, Education, Contacts).
+> **Live Deployed Website:** [https://lawrence-ramirez-website-portfolio.vercel.app/](https://lawrence-ramirez-website-portfolio.vercel.app/)
 
-## Run locally
+A responsive, editorial software engineering portfolio built with **React 19, TypeScript, and Vite** for **Lawrence Ramirez** (BSIT undergraduate at Cebu Technological University – Main Campus). Designed around dual light/dark CSS design tokens, isolated six-tab navigation, curated full-stack and AI case studies, live GitHub REST API integration, WCAG 2.1 AA accessibility, and strict client-side security boundaries.
 
-Use Node.js **22.12 or newer** (CI runs Node.js 22).
+---
 
-```sh
+## Live Deployed Website
+
+- **Production URL:** [https://lawrence-ramirez-website-portfolio.vercel.app/](https://lawrence-ramirez-website-portfolio.vercel.app/)
+- **GitHub Profile:** [https://github.com/RoronoaZoro1206](https://github.com/RoronoaZoro1206)
+
+---
+
+## Screenshots
+
+### Light Editorial Theme
+![Lawrence Ramirez Portfolio — Light Mode](docs/screenshots/portfolio-home-light.png)
+
+### Architectural Dark Theme
+![Lawrence Ramirez Portfolio — Dark Mode](docs/screenshots/portfolio-home-dark.png)
+
+---
+
+## Technologies Used
+
+- **Core Frontend:** React 19 (`react`, `react-dom`), TypeScript 5.9, Vite 8, Semantic HTML5
+- **Styling & Design System:** Authored Vanilla CSS3 with Custom Properties (`src/styles/tokens.css`, `src/styles/global.css`) and a zero-CDN local system font stack
+- **Animations & Micro-Interactions:** Motion (`motion/react`), `requestAnimationFrame` GPU-composited cursor follower & reading progress bar, CSS exponential ease-out transitions
+- **Icons:** Lucide React (`lucide-react`) vector icon system via `src/components/Icon.tsx`
+- **APIs & Integrations:** GitHub REST API (`https://api.github.com/users/RoronoaZoro1206/repos`) with in-memory + `sessionStorage` caching, plus configurable HTTPS JSON / `mailto:` contact dispatch
+- **Hosting, Security & Telemetry:** Vercel (`vercel.json` SPA rewrites, Content-Security-Policy, and OWASP response headers), Vercel Analytics, Vercel Speed Insights
+- **Testing & Quality Assurance:** Node.js Native Test Runner (`node:test`), Playwright (`@playwright/test`), Axe-Core (`@axe-core/playwright`), Prettier, Gitleaks CI secret scanning
+
+---
+
+## Key Features
+
+- **Home & Engineer Profile:** Introduces Lawrence Ramirez with a responsive high-resolution WebP/PNG studio portrait, short engineering bio, availability metadata, and staggered GPU-composited intro animations.
+- **Selected Work + Live GitHub API Feed (`Portfolio` Tab):**
+  - **8 Curated Case Studies** spanning computer vision, biometric hardware integration, civic web portals, healthcare booking, and Web Crypto applications—complete with full-resolution WebP + PNG `<picture>` previews, domain/pillar/keyword filtering, and safe repository links.
+  - **Live GitHub Activity & Repositories** fetched dynamically from the GitHub REST API with 10-minute session caching, loading skeletons, and graceful offline/rate-limit fallback.
+- **Smooth Isolated Tab Navigation:** Instant client-side routing across `Home`, `Portfolio`, `Experience`, `Skills`, `Education`, and `Contacts` synchronized with the browser History API (`#hash`, `?tab=`, pathname), per-tab document `<title>`, and keyboard skip-to-content support.
+- **Persistent Light & Dark Mode:** Accessible header theme toggle synced with system `prefers-color-scheme`, persisted in `localStorage`, and paired with a theme-adaptive fine-pointer cursor ring.
+- **Accessible Motion Hygiene:** All Hero reveals, tab transitions, scroll fade-ins, and pointer followers strictly honor `prefers-reduced-motion: reduce` and preserve WCAG 2.1 AA contrast (`>= 4.5:1`).
+- **Validated Contact Form (`Contacts` Tab):** Client-side length, format, and CRLF header-injection validation (`src/lib/contact.ts`) that displays a clear `role="status"` confirmation banner upon submission alongside one-click email copying.
+- **Defense-in-Depth Link Sanitization:** Every external destination passes through `safeWebUrl()` (`src/lib/links.ts`), accepting only absolute `https://` URLs without embedded credentials and enforcing `rel="noopener noreferrer"`.
+
+---
+
+## Setup Instructions
+
+### Prerequisites
+- **Node.js `>= 22.12.0`** and **npm**
+
+### 1. Install Dependencies
+```bash
+git clone https://github.com/RoronoaZoro1206/Website-Portfolio.git
+cd "Website-Portfolio"
 npm ci
+```
+
+### 2. Run Development Server
+```bash
 npm run dev
 ```
+Open `http://localhost:3000` in your browser (or use `dev.bat` on Windows / `./dev.sh` on macOS & Linux).
 
-Open http://localhost:3000 (`dev.bat` / `./dev.sh` do the same). The development and preview servers listen on port 3000 on all network interfaces.
+### 3. Build & Preview Production Bundle
+```bash
+npm run build
+npm run preview
+```
+Outputs optimized static assets to `dist/` and serves the local production preview on `http://localhost:3000` (`start.bat` / `./start.sh`).
 
-```sh
-npm run build     # TypeScript checking and Vite production build
-npm run preview   # Local production preview at http://localhost:3000
-npm test          # Link safety, data contract, contact form, and tab router tests
-npm run typecheck
-npm run format:check
+### 4. Run Verification Suite
+```bash
+npm test              # Unit tests: URL/mailto sanitization, GitHub API client, contact form, router & data contracts
+npm run typecheck     # Strict TypeScript compiler verification
+npm run format:check  # Prettier code style verification
+npm run test:ui       # Playwright + Axe-Core E2E & WCAG 2.1 AA audit (against running server on port 3000 or PORTFOLIO_TEST_URL)
 ```
 
-The build outputs static assets to `dist/`. Vite preview is a local validation server, not a production hosting service. Production hosting is configured for Vercel in `vercel.json` (build command, SPA rewrite, security headers, and Content-Security-Policy).
+---
 
-## Add your content
-
-Edit `src/data/portfolio.ts` for your name, programming focus, introduction, background, projects, skills, experience, education, certifications, email, and social links.
-
-- When `experiences` is empty (`[]`), the Experience tab renders a dedicated student / early-career readiness state with links to Portfolio, Education, and Contacts; adding `ExperienceItem` records switches it automatically to the chronological experience ledger. Entries marked `placeholder: true` remain supported if needed and show a "Details coming soon" badge.
-- Optional project `url` and `sourceUrl` accept absolute HTTPS destinations. Missing or invalid destinations produce no clickable link.
-- Add `profile.email` as a plain email address, and real `profile.socialLinks` as `{ label, url }` entries.
-- Project screenshots live in `public/images/` and are referenced by each project's `image` (PNG fallback), `imageWebp` (served first), and `imageAlt`. When you replace a screenshot, regenerate its WebP copy at the PNG's full resolution (a unit test checks the sizes match). Supply appropriate text alternatives for meaningful images.
-- The page title, description, and social sharing tags are in `index.html`; the favicon is in `public/`. On Vercel the build makes the sharing image URL absolute from the project's production domain automatically.
-
-## Structure
+## Project Structure
 
 ```text
 src/
-  components/       Page sections and reusable presentation components
-  data/portfolio.ts Typed personal content and project records
-  lib/links.ts      Safe external and email destination handling
-  lib/router.ts     Tab routing from URL hash, query, or path
-  lib/contact.ts    Contact form validation and safe submission
-  styles/          Design tokens and responsive CSS
-  App.tsx          Page composition
-  main.tsx         React entry point
-scripts/verify-ui.mjs Browser verification
-tests/             Link, data, contact form, and router tests
-docs/              Design specification, preview, and implementation plan
+  components/         Header, Hero, Work, ProjectCard, GitHubRepos, Experience,
+                      About, Education, Contact, Footer, CursorFollower, Reveal,
+                      ScrollProgress, BackToTop, ErrorBoundary, Icon
+  data/portfolio.ts   Typed profile, 8 featured projects, toolkit, education & credentials
+  lib/
+    github.ts         GitHub REST API client, payload sanitizer & session cache
+    links.ts          Strict HTTPS URL and mailto sanitizer
+    contact.ts        Contact form validation, CRLF stripping & submission transport
+    router.ts         Isolated 6-tab router, history state & document titles
+    motion.ts         Reduced-motion, fine-pointer & cursor lerp utilities
+    pillars.ts        4-pillar technology tag classifier
+    social-meta.ts    Build-time Open Graph / canonical URL resolver
+    theme.ts          Persistent light/dark theme hook
+  styles/             CSS custom-property tokens (tokens.css) & layout rules (global.css)
+scripts/
+  verify-ui.mjs       Automated Playwright + Axe-Core responsive & accessibility suite
+tests/                Node native unit tests (links, portfolio, github, sections & contact)
+vercel.json           Vercel build config, SPA rewrite, CSP & security headers
 ```
 
-Adjust colors, fonts, spacing, and radii in `src/styles/tokens.css`. Main page sections use semantic landmarks and headings. Decorative graphics are hidden from assistive technology. All important content appears immediately; reduced-motion preferences disable transitions and smooth scrolling.
+---
 
-## Browser verification
+## Security & Accessibility Notes
 
-With the Vite server running, execute `npm run test:ui`. The test uses installed Google Chrome by default. To use installed Edge in PowerShell:
-
-```powershell
-$env:PLAYWRIGHT_CHANNEL = 'msedge'
-npm run test:ui
-```
-
-The test targets `http://127.0.0.1:3000` by default; set `PORTFOLIO_TEST_URL` to test another address. The checks cover five viewport widths, overflow, simulated 200% CSS zoom, keyboard skip navigation, tab and history navigation, contact form validation, reduced motion, browser errors, and desktop/mobile axe accessibility checks on every tab. Screenshots and JSON results are written to ignored `artifacts/`.
-
-Automated accessibility tests do not replace assistive-technology and real-device testing. Current visual inspection used Chrome desktop and mobile-sized viewports; actual mobile Safari/Android devices have not been tested.
-
-## Security and scope
-
-There is no backend, login, database, or remote font service. The contact form validates and sanitizes input in the browser, then opens a pre-filled email draft; it posts to a server only if `VITE_CONTACT_ENDPOINT` is set to a same-origin path or HTTPS URL. Vercel Analytics and Speed Insights load from the site's own origin when deployed on Vercel. React escapes text, destination helpers allow only supported protocols, and new-tab links use `noopener noreferrer`. Client content and `VITE_` environment variables are public; never put credentials in them.
-
-Response headers and the Content-Security-Policy are set in `vercel.json`. New APIs, CMS content, or authentication require their own design and security review.
+- **Zero Client Secrets:** No private keys or credentials are stored in client source or `VITE_` variables.
+- **Content Security Policy:** Configured in `vercel.json`, restricting `connect-src` to `'self'`, `https://api.github.com`, and Vercel telemetry endpoints while blocking framing (`frame-ancestors 'none'`).
+- **Accessibility:** Semantic landmarks (`header`, `nav`, `main`, `footer`), logical `h1` → `h2` → `h3` hierarchy, focus-trapped certificate modal, `200%` CSS zoom reflow, and zero automated Axe WCAG 2.1 AA violations across desktop and mobile viewports.

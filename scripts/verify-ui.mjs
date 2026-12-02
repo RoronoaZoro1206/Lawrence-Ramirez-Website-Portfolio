@@ -15,6 +15,48 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));
+const mockGitHubRepos = [
+  {
+    id: 901,
+    name: 'Website-Portfolio',
+    description: 'Editorial full-stack & AI software engineering portfolio.',
+    html_url: 'https://github.com/RoronoaZoro1206/Website-Portfolio',
+    language: 'TypeScript',
+    stargazers_count: 2,
+    forks_count: 0,
+    pushed_at: '2026-12-01T10:00:00Z',
+    fork: false,
+  },
+  {
+    id: 902,
+    name: 'monthsary',
+    description: 'Encrypted Web Crypto anniversary keepsake & HTML5 Canvas rose bouquet.',
+    html_url: 'https://github.com/RoronoaZoro1206/monthsary',
+    language: 'TypeScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    pushed_at: '2026-11-29T12:00:00Z',
+    fork: false,
+  },
+  {
+    id: 903,
+    name: 'CebuCare',
+    description: 'Full-stack healthcare portal with Express REST API and PostgreSQL.',
+    html_url: 'https://github.com/RoronoaZoro1206/CebuCare',
+    language: 'JavaScript',
+    stargazers_count: 1,
+    forks_count: 0,
+    pushed_at: '2026-11-28T09:00:00Z',
+    fork: false,
+  },
+];
+await page.route('https://api.github.com/users/RoronoaZoro1206/repos*', async (route) => {
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify(mockGitHubRepos),
+  });
+});
 const report = {
   url: baseURL,
   widths: [],
@@ -25,10 +67,13 @@ const report = {
   historyNavigationVerified: false,
   themePersistenceVerified: false,
   cursorFollowerVerified: false,
+  githubReposVerified: false,
+  contactSuccessVerified: false,
   reducedMotion: false,
   zoomReflow: false,
 };
 await mkdir('artifacts', { recursive: true });
+await mkdir('docs/screenshots', { recursive: true });
 try {
   // 1. Default root load -> Home tab isolated & CursorFollower initial hidden -> smooth track
   const response = await page.goto(baseURL);
@@ -303,9 +348,19 @@ try {
       for (const src of sources) {
         assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
       }
-      // Capture visual proof of the newly added project card (08 Monthsary)
+      // Capture visual proof of the newly added project card (08 Monthsary) & Live GitHub Repos
       await page.locator('article[aria-labelledby="project-08-title"]').scrollIntoViewIfNeeded();
       await page.screenshot({ path: 'artifacts/portfolio-new-cards.png' });
+      const ghCards = page.locator('section#portfolio .github-repos-subsection .github-repo-card');
+      await ghCards.first().waitFor();
+      assert.equal(
+        await ghCards.count(),
+        3,
+        'Live GitHub Repositories subsection must render sanitized public repository cards',
+      );
+      await page.locator('#github-repos-heading').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: 'artifacts/github-repos-light.png' });
+      report.githubReposVerified = true;
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
 
@@ -462,6 +517,18 @@ try {
   assert.equal(await page.locator('#contact-email-error').isVisible(), true);
   assert.equal(await page.locator('#contact-message-error').isVisible(), true);
 
+  // Valid Contact submission displays clear role="status" confirmation banner
+  await page.locator('#contact-name').fill('Mata Reviewer');
+  await page.locator('#contact-email').fill('reviewer@matatechnologies.example.com');
+  await page
+    .locator('#contact-message')
+    .fill('Reviewing your Web Development Intern Skills Showcase Challenge submission.');
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  const successStatus = page.locator('.contact-form-status.is-success[role="status"]');
+  await successStatus.waitFor();
+  assert.equal(await successStatus.isVisible(), true);
+  report.contactSuccessVerified = true;
+
   // 7. Browser Back / Forward navigation & direct URL hash load
   await page.goBack();
   assert.equal(new URL(page.url()).hash, '#home');
@@ -581,12 +648,26 @@ try {
   });
   try {
     const touchPage = await touchContext.newPage();
+    await touchPage.route('https://api.github.com/users/RoronoaZoro1206/repos*', async (route) => {
+      await route.fulfill({
+        status: 403,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'API rate limit exceeded' }),
+      });
+    });
     await touchPage.goto(baseURL);
     await touchPage.getByRole('heading', { level: 1 }).waitFor();
     assert.equal(
       await touchPage.locator('.cursor-follower').count(),
       0,
       'Touch/mobile devices must never mount a stuck CursorFollower ring',
+    );
+    await touchPage.goto(`${baseURL}/#portfolio`);
+    await touchPage.locator('.github-fallback-card').waitFor();
+    assert.equal(
+      await touchPage.locator('.github-fallback-card').isVisible(),
+      true,
+      'GitHubRepos must render graceful fallback card under API rate limiting',
     );
   } finally {
     await touchContext.close();
@@ -604,6 +685,24 @@ try {
   await page.evaluate(() => {
     document.documentElement.style.zoom = '';
   });
+
+  // 10. Capture clean desktop README preview screenshots (Light & Dark Home)
+  const previewContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+  });
+  try {
+    const previewPage = await previewContext.newPage();
+    await previewPage.goto(baseURL);
+    await previewPage.getByRole('heading', { level: 1 }).waitFor();
+    await previewPage.waitForTimeout(450);
+    await previewPage.screenshot({ path: 'docs/screenshots/portfolio-home-light.png' });
+    await previewPage.locator('.theme-toggle').click();
+    await previewPage.waitForTimeout(250);
+    await previewPage.screenshot({ path: 'docs/screenshots/portfolio-home-dark.png' });
+  } finally {
+    await previewContext.close();
+  }
 
   assert.deepEqual(errors, []);
   await writeFile('artifacts/ui-verification.json', JSON.stringify(report, null, 2));

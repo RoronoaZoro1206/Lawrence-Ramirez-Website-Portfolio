@@ -49,7 +49,8 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
   - **4-Pillar Filter Bar** (`role="tablist"`): All Pillars, Languages, Frameworks & Libraries, Databases, Methodologies & Concepts.
   - **Keyword Search Input**: Instant client-side filtering across title, description, category, highlights, and technology tags.
 - Each `ProjectCard` (`<article className="project-card project-row">`) uses an asymmetric 2-column split row (`minmax(280px, 0.92fr) 1.28fr` on desktop).
-- Screenshots render through `<picture>`: a WebP at the PNG's full resolution (`imageWebp`, 36–169 KiB) with the original PNG (`image`, up to 1.5 MB) as fallback. The 16:9 box crops the wider screenshots with `object-fit: cover`, so full resolution keeps them sharp on tablets and high-density phones. The first card loads eagerly; the rest load lazily.
+- Screenshots render through `<picture>`: a WebP at the PNG's full resolution (`imageWebp`, 31–169 KiB) with the original PNG (`image`, up to 1.5 MB) as fallback. The 16:9 box crops the wider screenshots with `object-fit: cover`, so full resolution keeps them sharp on tablets and high-density phones. The first card loads eagerly; the rest load lazily.
+- Includes `GitHubRepos.tsx` (`01.1 / LIVE GITHUB REST API`) below the curated case studies, fetching public `@RoronoaZoro1206` repositories via `src/lib/github.ts` with 10-minute `sessionStorage` caching, loading skeletons, and offline/rate-limit fallback.
 
 ### `Experience.tsx` (`#experience`)
 - Renders `<section id="experience" aria-labelledby="experience-heading">` (`02 / PROFESSIONAL EXPERIENCE`).

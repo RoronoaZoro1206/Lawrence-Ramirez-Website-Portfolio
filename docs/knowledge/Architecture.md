@@ -7,6 +7,8 @@ System architecture, stack choices, build pipeline, and security boundaries for 
 - **Language:** TypeScript 5.9 (`typescript`, `@types/react`, `@types/react-dom`, `@types/node`)
 - **Build Tool & Bundler:** Vite 8 (`vite`, `@vitejs/plugin-react`)
 - **Styling:** Authored Vanilla CSS with custom properties (`src/styles/tokens.css`, `src/styles/global.css`)
+- **Motion & Icons:** Motion (`motion/react`) for GPU-composited reveals + Lucide React (`lucide-react`) vector icons
+- **External Data:** Public GitHub REST API (`src/lib/github.ts`) with in-memory + `sessionStorage` caching and `safeWebUrl` validation
 - **Testing:** Node.js native test runner (`node:test`, `node:assert/strict`), Playwright (`@playwright/test`), and Axe Accessibility Engine (`@axe-core/playwright`).
 
 ## 2. Directory Structure

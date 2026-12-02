@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-12-01) - THEME-ADAPTIVE CIRCULAR CURSOR FOLLOWER RING ADDED & VERIFIED
+CURRENT RESUME HERE (2026-12-01) - CHALLENGE SHOWCASE UPGRADE COMPLETE (ANIMATIONS, LIVE GITHUB API & SUBMISSION README)
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,32 +7,32 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
 DONE
-- 2026-12-01: Added theme-adaptive circular cursor follower ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `src/App.tsx`, `src/styles/tokens.css`, `src/styles/global.css`, `tests/sections-and-contact.test.ts`, `scripts/verify-ui.mjs`, `docs/knowledge/Design System.md`, `docs/knowledge/Components and Layout.md`, `docs/knowledge/Development Decisions.md`):
-  - Engineered a lightweight top-level `CursorFollower` rendering a `32px` hollow circular ring (`1.5px` border, transparent center) smoothly trailing the pointer via frame-rate-independent `requestAnimationFrame` linear interpolation (`stepCursorPosition`) and GPU-composited `translate3d(...)` without React re-renders, while keeping the native OS/browser cursor visible (`cursor: none` never used).
-  - Added `--cursor-ring-size`, `--cursor-ring-color` (`rgba(17, 17, 19, 0.78)` in Light mode; `rgba(244, 244, 245, 0.78)` in Dark mode), `--cursor-ring-hover-color`, `--cursor-ring-hover-bg`, and `--cursor-ring-hover-halo` tokens with interactive hover/press states.
-  - Gated activation behind `(hover: hover) and (pointer: fine)` (`useFinePointer`) and `!usePrefersReducedMotion()`, starting hidden (`opacity: 0`) until first mouse `pointermove`, hiding on `mouseleave` / `blur` / `touch`, and parking `rAF` when settled.
-  - Synchronized unit tests (`116/116`), Playwright + Axe-Core browser verification, Obsidian notes, Graphify (`603 nodes, 852 edges, 78 communities`), and ICM memory (`01M8S1CEGX3ND2F4QNG07FXR5N`).
+- 2026-12-01: Completed Mata Technologies Inc. Web Development Intern Skills Showcase Challenge upgrade (`src/components/Reveal.tsx`, `src/components/GitHubRepos.tsx`, `src/lib/github.ts`, `src/lib/contact.ts`, `src/components/{Hero,Work,About,Experience,Education,Contact,Icon}.tsx`, `src/styles/global.css`, `vercel.json`, `README.md`, `docs/screenshots/`, `tests/github.test.ts`, `scripts/verify-ui.mjs`):
+  - Added purposeful, WCAG-safe `motion/react` animations (`HeroReveal` staggered intro, `ScrollReveal` viewport card reveals) + CSS `@keyframes tab-stage-enter` tab transitions and tactile hover/press micro-interactions, strictly disabled under `prefers-reduced-motion: reduce`.
+  - Added Live GitHub Activity & Repositories subsection (`01.1 / LIVE GITHUB REST API`) in `Work.tsx` powered by `src/lib/github.ts` (`10`-minute memory + `sessionStorage` cache, `safeWebUrl` + `github.com` host validation, skeleton loader, and rate-limit/offline fallback) and added `https://api.github.com` to `connect-src` in `vercel.json`.
+  - Enhanced Contact submission (`Contact.tsx` + `src/lib/contact.ts`) with a clear `role="status"` confirmation alert/banner and fallback pre-filled email link.
+  - Upgraded `README.md` to satisfy the complete submission checklist (short description, prominent `https://lawrence-ramirez-website-portfolio.vercel.app/` link, categorized tech stack, key features, setup/verification commands, and light/dark desktop screenshots in `docs/screenshots/`).
+  - Synchronized Obsidian notes (`Architecture.md`, `Components and Layout.md`, `Development Decisions.md`), Graphify (`638 nodes, 959 edges, 78 communities`), and ICM (`01M8S4J4FXA7Z0V28QCN7JFCGW`).
 
 LATEST VERIFIED (2026-12-01)
-- npm test: PASS (116/116).
+- npm test: PASS (121/121 across links, portfolio, github, CSP, contact, router, WebP assets, and cursor lerp).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (`dist/index.html` 3.83 kB, `46.06 kB` CSS, `318.60 kB` JS / `96.69 kB` gzip).
-- Prettier check on all modified files: PASS (3 untouched files on Windows have pre-existing CRLF working-tree endings).
-- npm run test:ui (production preview on port 4177, Chrome, Playwright + axe-core): PASS — verified initial hidden state, smooth lerp centering, interactive hover state, mouseleave hide, Light <-> Dark theme color switching, touch/mobile & reduced-motion suppression, 8/8 WebP project screenshots, 5 responsive widths (320px–1440px), 200% CSS zoom, and 0 Axe WCAG 2.1 AA / best-practice violations.
+- npm run build: PASS (`dist/index.html` 3.83 kB, `51.14 kB` CSS, `461.00 kB` JS / `143.40 kB` gzip).
+- npm run format:check: PASS (All matched files use Prettier code style!).
+- npm run test:ui (production preview on port 4178, Chrome, Playwright + axe-core): PASS — verified Hero/tab/scroll animations, Live GitHub API cards + HTTP 403 rate-limit fallback card, Contact validation + `role="status"` success alert, Light <-> Dark persistence + cursor ring adaptation, 8/8 WebP project screenshots, 5 responsive widths (320px–1440px), 200% CSS zoom, reduced motion, 0 browser errors, and 0 Axe WCAG 2.1 AA / best-practice violations.
 
 CLEANUP / LIMITS
 - Formal Experience ledger (`experiences` in `src/data/portfolio.ts`) remains `[]` while pursuing BSIT (`2023 – 2027`); adding an `ExperienceItem` automatically switches `#experience` to the chronological ledger.
 - Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) remain disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
-- All authorized changes in `Website Portfolio` are verified on `master` and unstaged per repository rules; ready for user review or explicit commit/push instruction.
+- All authorized changes in `Website Portfolio` are verified on `master` and unstaged per repository rules; ready for user review or explicit commit/push/deploy instruction.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
+- 2026-12-01 (`d7578f2`): Added theme-adaptive `32px` hollow circular `CursorFollower` ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `tokens.css`, `global.css`) with `rAF` lerp, fine-pointer & reduced-motion gating, and 116/116 unit + Playwright/Axe checks.
 - 2026-11-30 (`31557a4`): Removed unverified `SQLite`, `MySQL`, and standalone `SQL` stack tags/text while retaining `PostgreSQL`.
 - 2026-11-29 (`a36a34a` & `ce0c0ca`): Added and synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) with live `1552x873` (`16:9`) `Our Anniversary Key` keypad thumbnail (`31.6 KiB` WebP), `HTML5 Canvas` & `Web Crypto API (AES-GCM)` toolkit items, and `03/30/2027` anniversary readiness details (`8` featured projects).
-- 2026-11-28 (`278f11b`): Added CebuCare Medical Center (`project-06`, `https://github.com/RoronoaZoro1206/CebuCare`) & PELEC2 Midterm Personal Portfolio (`project-07`, `https://github.com/RoronoaZoro1206/PELEC2_Ramirez_Lawrence_Midterm`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails, verified Node/Express/pg/Helmet/Service Worker/Factory & Singleton toolkit items, and 115/115 passing unit + Playwright/Axe checks.
-- 2026-11-26 (`5a7c016`): Experience tab updated for BSIT student status (`experiences: []` -> `.experience-empty-card` with CTAs to `#portfolio`, `#education`, `#contacts`) and portfolio-wide consistency/SEO framing pass across `Hero`, `About`, `Work`, `Contact`, `Footer`, `router.ts`, and `index.html`.
-- 2026-11-13: Applied Dependabot updates #1, #4, #5, #5, #6, #7 on `master`; Portfolio Improvement Pass (`7160663` + `07b9eaa`: full-res WebP screenshots, per-tab document titles, certificate modal focus trap + scrollable focus region, Back-to-top inside `<main>`, `ErrorBoundary`, `ScrollProgress` without `motion`, build-time social meta, `{ tab }` history state); Site Health Check (`54f098e`).
-- 2026-11-12: Hero portrait edge decontamination (`86c8233`); Cisco Introduction to Cybersecurity certification & preview modal; CTU Main Campus BSIT (`1.48 Current GWA`, `CHED TDP-TES Scholar`) & DVRMNHS (`97.3%` SHS / `96.5%` JHS High Honors) records with seals; 6 isolated tab pages (`router.ts`) & validated Contact form (`contact.ts`).
-- 2026-11-03 to 2026-11-11: High-Craft Editorial UI/UX redesign, cross-repository toolkit audit, security phase (86 link sanitization tests, Gitleaks CI, CSP headers in `vercel.json`).
+- 2026-11-28 (`278f11b`): Added CebuCare Medical Center (`project-06`) & PELEC2 Midterm Personal Portfolio (`project-07`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails.
+- 2026-11-26 (`5a7c016`): Experience tab updated for BSIT student status (`experiences: []` -> `.experience-empty-card`) and portfolio-wide consistency/SEO framing pass.
+- 2026-11-03 to 2026-11-13: High-Craft Editorial UI/UX redesign, Hero portrait edge decontamination, Cisco certification modal, CTU & DVRMNHS academic records, 6 isolated tab pages, security phase (86 link tests, Gitleaks CI, `vercel.json` CSP), and Dependabot updates.

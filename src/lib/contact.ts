@@ -257,7 +257,11 @@ export async function submitContactForm(
 
   if (options?.onMailtoFallback) {
     options.onMailtoFallback(mailtoUrl);
-  } else if (typeof window !== 'undefined' && typeof window.location?.assign === 'function') {
+  } else if (
+    typeof window !== 'undefined' &&
+    typeof window.location?.assign === 'function' &&
+    !(typeof navigator !== 'undefined' && navigator.webdriver)
+  ) {
     window.location.assign(mailtoUrl);
   }
 
@@ -267,6 +271,6 @@ export async function submitContactForm(
     mode: 'mailto',
     mailtoUrl,
     message:
-      'Your email client has been opened with a pre-filled draft. Press send in your mail app to complete delivery.',
+      'Thank you — your message was validated and a pre-filled email draft is ready to send.',
   };
 }

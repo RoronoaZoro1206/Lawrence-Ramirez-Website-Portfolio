@@ -1,5 +1,6 @@
 import { profile, projects, skillGroups } from '../data/portfolio';
 import { Icon } from './Icon';
+import { ScrollReveal } from './Reveal';
 
 const ENGINEERING_LEDGER = [
   {
@@ -56,17 +57,19 @@ export function About({
           <div className="ledger-header">
             <span>STACK &amp; METHODOLOGIES // ARCHITECTURAL DISCIPLINES</span>
           </div>
-          {ENGINEERING_LEDGER.map((entry) => (
-            <div className="ledger-row" key={entry.code}>
-              <div className="ledger-meta">
-                <span className="ledger-code">{entry.code}</span>
-                <span className="ledger-scope">{entry.scope}</span>
+          {ENGINEERING_LEDGER.map((entry, index) => (
+            <ScrollReveal key={entry.code} delay={index * 0.04}>
+              <div className="ledger-row">
+                <div className="ledger-meta">
+                  <span className="ledger-code">{entry.code}</span>
+                  <span className="ledger-scope">{entry.scope}</span>
+                </div>
+                <div className="ledger-body">
+                  <h2>{entry.role}</h2>
+                  <p>{entry.summary}</p>
+                </div>
               </div>
-              <div className="ledger-body">
-                <h2>{entry.role}</h2>
-                <p>{entry.summary}</p>
-              </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 
@@ -110,32 +113,34 @@ export function About({
 
         <div className="skill-groups-table">
           {skillGroups.map((group, idx) => (
-            <div className="skill-group" key={group.label}>
-              <div className="skill-group-header">
-                <span className="skill-group-index">0{idx + 1}</span>
-                <h3>{group.label}</h3>
-                <span className="skill-group-count">{group.items.length}</span>
+            <ScrollReveal key={group.label} delay={idx * 0.04}>
+              <div className="skill-group">
+                <div className="skill-group-header">
+                  <span className="skill-group-index">0{idx + 1}</span>
+                  <h3>{group.label}</h3>
+                  <span className="skill-group-count">{group.items.length}</span>
+                </div>
+                <ul className="tags skill-tags">
+                  {group.items.map((item, i) => (
+                    <li key={`${item}-${i}`}>
+                      {onSkillClick ? (
+                        <button
+                          type="button"
+                          className="skill-tag-btn"
+                          onClick={() => onSkillClick(item)}
+                          title={`Filter work projects by ${item}`}
+                          aria-label={`View projects built with ${item}`}
+                        >
+                          {item}
+                        </button>
+                      ) : (
+                        item
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="tags skill-tags">
-                {group.items.map((item, i) => (
-                  <li key={`${item}-${i}`}>
-                    {onSkillClick ? (
-                      <button
-                        type="button"
-                        className="skill-tag-btn"
-                        onClick={() => onSkillClick(item)}
-                        title={`Filter work projects by ${item}`}
-                        aria-label={`View projects built with ${item}`}
-                      >
-                        {item}
-                      </button>
-                    ) : (
-                      item
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 

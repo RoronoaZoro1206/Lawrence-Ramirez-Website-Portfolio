@@ -23,9 +23,11 @@ import {
   MapPin,
   Menu,
   Moon,
+  RefreshCw,
   Send,
   ShieldCheck,
   Sparkles,
+  Star,
   SunMedium,
   Terminal,
   Search,
@@ -61,6 +63,8 @@ export type IconName =
   | 'mail'
   | 'shield'
   | 'sparkles'
+  | 'star'
+  | 'refresh'
   | 'search'
   | 'menu'
   | 'x';
@@ -176,6 +180,10 @@ export function Icon({
       return <ShieldCheck {...commonProps} />;
     case 'sparkles':
       return <Sparkles {...commonProps} />;
+    case 'star':
+      return <Star {...commonProps} />;
+    case 'refresh':
+      return <RefreshCw {...commonProps} />;
     case 'search':
       return <Search {...commonProps} />;
     case 'menu':
