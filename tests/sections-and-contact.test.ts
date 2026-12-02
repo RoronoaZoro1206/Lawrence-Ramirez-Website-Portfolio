@@ -151,6 +151,12 @@ test('Education entries exclude mock placeholder records and contain verified CT
   assert.equal(ctu.institution, 'Cebu Technological University - Main Campus');
   assert.equal(ctu.period, '2023 – 2027');
   assert.equal(ctu.location, 'Cebu City, Philippines');
+  assert.ok(
+    safeWebUrl(ctu.mapUrl)?.startsWith('https://www.google.com/maps/'),
+    'CTU Main Campus must have a valid HTTPS Google Maps URL',
+  );
+  assert.ok(ctu.mapUrl?.includes('Cebu+Technological+University'));
+  assert.ok(ctu.mapUrl?.includes('M.J.+Cuenco'));
   assert.ok(ctu.degree.includes('Bachelor of Science in Information Technology'));
   assert.equal(ctu.honors, 'CHED TDP-TES Scholar');
   assert.equal(ctu.gpa, '1.48 Current GWA');
@@ -181,6 +187,12 @@ test('Education entries exclude mock placeholder records and contain verified CT
   assert.equal(dvrmnhs.period, '2017 – 2023');
   assert.ok(dvrmnhs.location.includes('Cebu City, PH'));
   assert.ok(dvrmnhs.location.includes('DepEd - Cebu City'));
+  assert.ok(
+    safeWebUrl(dvrmnhs.mapUrl)?.startsWith('https://www.google.com/maps/'),
+    'DVRMNHS must have a valid HTTPS Google Maps URL',
+  );
+  assert.ok(dvrmnhs.mapUrl?.includes('Don+Vicente+Rama'));
+  assert.ok(dvrmnhs.mapUrl?.includes('Basak+San+Nicolas'));
   assert.equal(dvrmnhs.track, 'STEM (Science, Technology, Engineering, and Mathematics)');
   assert.ok(dvrmnhs.specialProgram?.includes('SPFL'));
   assert.ok(dvrmnhs.specialProgram?.includes('Special Program in Foreign Language'));
@@ -725,32 +737,32 @@ test('project WebP screenshots keep the full resolution of their PNG originals',
   }
 });
 
-test('CursorFollower lerp math converges cleanly, detects interactive controls, and keeps native cursor visible', () => {
+test('CursorFollower tracks 1:1 with zero delay by default, supports optional smoothing, detects interactive controls, and keeps native cursor visible', () => {
   const target = { x: 420, y: 280 };
+
+  // Default stepCursorPosition snaps 1:1 immediately with zero trailing lag
+  const immediate = stepCursorPosition({ x: 0, y: 0 }, target);
+  assert.equal(immediate.settled, true);
+  assert.deepEqual(immediate.point, target);
+
+  // Optional custom smoothing (< 1) still converges monotonically when requested
   let current = { x: 0, y: 0 };
+  const smoothedFirst = stepCursorPosition(current, target, 16.667, 0.25);
+  assert.equal(smoothedFirst.settled, false);
+  assert.ok(smoothedFirst.point.x > 0 && smoothedFirst.point.x < target.x);
 
-  const first = stepCursorPosition(current, target, 16.667);
-  assert.equal(first.settled, false);
-  assert.ok(first.point.x > 0 && first.point.x < target.x);
-  assert.ok(first.point.y > 0 && first.point.y < target.y);
-
-  current = first.point;
+  current = smoothedFirst.point;
   let settled = false;
   for (let i = 0; i < 60; i += 1) {
-    const step = stepCursorPosition(current, target, 16.667);
+    const step = stepCursorPosition(current, target, 16.667, 0.25);
     current = step.point;
     if (step.settled) {
       settled = true;
       break;
     }
   }
-  assert.equal(settled, true, 'Cursor lerp should converge and settle within 60 frames');
+  assert.equal(settled, true);
   assert.deepEqual(current, target);
-
-  // Near-target points snap immediately so idle frames do not spin requestAnimationFrame
-  const nearStep = stepCursorPosition({ x: 419.95, y: 280.02 }, target, 16.667);
-  assert.equal(nearStep.settled, true);
-  assert.deepEqual(nearStep.point, target);
 
   // Interactive target helper handles null/non-DOM targets and closest() matches safely
   assert.equal(isInteractiveCursorTarget(null), false);

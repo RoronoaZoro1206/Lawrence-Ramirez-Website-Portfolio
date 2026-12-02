@@ -104,6 +104,19 @@ export function ProjectCard({
             /
           </span>
           <p className="project-category">{project.category}</p>
+          {project.syncedFromGitHub && (
+            <span
+              className="project-live-sync-badge"
+              title={
+                project.updatedAtLabel
+                  ? `Automatically synced from GitHub · Updated ${project.updatedAtLabel}`
+                  : 'Automatically synced from GitHub'
+              }
+            >
+              <Icon name="github" size={11} />
+              <span>GitHub Live Sync</span>
+            </span>
+          )}
         </div>
 
         <div className={`project-media media-${project.artwork}`}>
@@ -198,6 +211,19 @@ export function ProjectCard({
               <span>Source repository</span>
               <Icon name="arrow-up-right" size={14} />
             </a>
+            {destination && destination !== source && (
+              <a
+                className="text-link source-link"
+                href={destination}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open live deployment for ${project.title}`}
+              >
+                <Icon name="external" size={14} />
+                <span>Live deployment</span>
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            )}
             <button
               type="button"
               className={`copy-repo-btn ${copiedRepo ? 'is-copied' : ''}`}

@@ -1,14 +1,25 @@
-import { useMemo, useState } from 'react';
-import { projects } from '../data/portfolio';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { type Project, projects } from '../data/portfolio';
+import {
+  fetchGitHubRepos,
+  GITHUB_PROFILE_URL,
+  GITHUB_USERNAME,
+  mapGitHubReposToProjects,
+} from '../lib/github';
+import { safeWebUrl } from '../lib/links';
 import { getPillar, type PillarCategory } from '../lib/pillars';
 import { Icon, type IconName } from './Icon';
-import { GitHubRepos } from './GitHubRepos';
 import { ProjectCard } from './ProjectCard';
 import { ScrollReveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
 
 type FilterCategory = 'all' | 'ai' | 'biometrics' | 'civic' | 'frontend';
 type PillarFilter = 'all' | PillarCategory;
+
+type SyncStatus =
+  | { state: 'loading' }
+  | { state: 'synced'; addedCount: number }
+  | { state: 'fallback'; message: string };
 
 interface CategoryOption {
   id: FilterCategory;
@@ -36,10 +47,16 @@ function matchesCategory(category: FilterCategory, projectCategory: string): boo
   const lower = projectCategory.toLowerCase();
   if (category === 'ai') return lower.includes('vision') || lower.includes('edge');
   if (category === 'biometrics')
-    return lower.includes('biometric') || lower.includes('resource') || lower.includes('inventory');
+    return (
+      lower.includes('biometric') ||
+      lower.includes('resource') ||
+      lower.includes('inventory') ||
+      lower.includes('hardware')
+    );
   if (category === 'civic')
     return lower.includes('civic') || lower.includes('government') || lower.includes('public');
-  if (category === 'frontend') return lower.includes('frontend') || lower.includes('design');
+  if (category === 'frontend')
+    return lower.includes('frontend') || lower.includes('design') || lower.includes('web');
   return true;
 }
 
@@ -58,12 +75,37 @@ export function Work({
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('all');
   const [selectedPillar, setSelectedPillar] = useState<PillarFilter>('all');
   const [internalQuery, setInternalQuery] = useState('');
+  const [syncedProjects, setSyncedProjects] = useState<Project[]>([]);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>({ state: 'loading' });
 
   const searchQuery = externalQuery !== undefined ? externalQuery : internalQuery;
   const setSearchQuery = onSearchQueryChange || setInternalQuery;
+  const githubProfileHref = safeWebUrl(GITHUB_PROFILE_URL);
+
+  const syncRepositories = useCallback(async (bypassCache = false, signal?: AbortSignal) => {
+    setSyncStatus({ state: 'loading' });
+    const result = await fetchGitHubRepos({ bypassCache, signal });
+    if (signal?.aborted) return;
+
+    if (result.ok) {
+      const discovered = mapGitHubReposToProjects(result.repos, projects);
+      setSyncedProjects(discovered);
+      setSyncStatus({ state: 'synced', addedCount: discovered.length });
+    } else {
+      setSyncStatus({ state: 'fallback', message: result.message });
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void syncRepositories(false, controller.signal);
+    return () => controller.abort();
+  }, [syncRepositories]);
+
+  const allProjects = useMemo(() => [...projects, ...syncedProjects], [syncedProjects]);
 
   const filteredProjects = useMemo(() => {
-    return projects.filter((project) => {
+    return allProjects.filter((project) => {
       const matchCat = matchesCategory(selectedCategory, project.category);
       if (!matchCat) return false;
 
@@ -80,7 +122,7 @@ export function Work({
 
       return inTitle || inDesc || inCategory || inTech || inHighlights;
     });
-  }, [selectedCategory, selectedPillar, searchQuery]);
+  }, [allProjects, selectedCategory, selectedPillar, searchQuery]);
 
   const handleTagClick = (tag: string) => {
     if (searchQuery.toLowerCase() === tag.toLowerCase()) {
@@ -112,7 +154,7 @@ export function Work({
         number="01"
         label="PORTFOLIO // SELECTED WORK"
         title="Engineered systems & case studies."
-        description="End-to-end software repositories spanning edge computer vision, biometric hardware integration, and public-sector web infrastructure."
+        description="End-to-end software repositories spanning edge computer vision, biometric hardware integration, and public-sector web infrastructure—automatically synced with new public GitHub builds."
       />
 
       <div className="work-controls">
@@ -124,7 +166,7 @@ export function Work({
           >
             {CATEGORY_OPTIONS.map((cat) => {
               const isSelected = selectedCategory === cat.id;
-              const count = projects.filter((p) => matchesCategory(cat.id, p.category)).length;
+              const count = allProjects.filter((p) => matchesCategory(cat.id, p.category)).length;
               return (
                 <button
                   key={cat.id}
@@ -148,7 +190,7 @@ export function Work({
           >
             {PILLAR_OPTIONS.map((pil) => {
               const isSelected = selectedPillar === pil.id;
-              const count = projects.filter((p) => matchesPillar(pil.id, p.technologies)).length;
+              const count = allProjects.filter((p) => matchesPillar(pil.id, p.technologies)).length;
               return (
                 <button
                   key={pil.id}
@@ -246,10 +288,80 @@ export function Work({
             No systems match the active filter <strong>"{searchQuery}"</strong>.
           </p>
           <button type="button" className="button button-primary" onClick={handleClearFilters}>
-            Show all {projects.length} systems
+            Show all {allProjects.length} systems
           </button>
         </div>
       )}
+
+      <div
+        className={`github-sync-bar ${syncStatus.state === 'fallback' ? 'is-fallback' : ''}`}
+        role="status"
+        aria-live="polite"
+      >
+        <div className="github-sync-info">
+          {syncStatus.state === 'loading' && (
+            <>
+              <Icon name="loader" size={14} className="icon-spin" />
+              <span>
+                Checking <code>@{GITHUB_USERNAME}</code> on GitHub for newly published
+                repositories...
+              </span>
+            </>
+          )}
+          {syncStatus.state === 'synced' && (
+            <>
+              <span className="status-dot" aria-hidden="true" />
+              <span>
+                {syncStatus.addedCount > 0 ? (
+                  <>
+                    Auto-synced <strong>{syncStatus.addedCount}</strong> new public{' '}
+                    {syncStatus.addedCount === 1 ? 'repository' : 'repositories'} from{' '}
+                    <code>@{GITHUB_USERNAME}</code> alongside {projects.length} curated case
+                    studies.
+                  </>
+                ) : (
+                  <>
+                    Live GitHub sync active — all public repositories on{' '}
+                    <code>@{GITHUB_USERNAME}</code> are represented in the {projects.length}{' '}
+                    featured systems above.
+                  </>
+                )}
+              </span>
+            </>
+          )}
+          {syncStatus.state === 'fallback' && (
+            <>
+              <Icon name="github" size={14} />
+              <span>{syncStatus.message}</span>
+            </>
+          )}
+        </div>
+
+        <div className="github-sync-actions">
+          {syncStatus.state === 'fallback' && (
+            <button
+              type="button"
+              className="copy-repo-btn github-retry-btn"
+              onClick={() => void syncRepositories(true)}
+            >
+              <Icon name="refresh" size={12} />
+              <span>Retry sync</span>
+            </button>
+          )}
+          {githubProfileHref && (
+            <a
+              className="text-link github-sync-profile-link"
+              href={githubProfileHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" size={14} />
+              <span>@{GITHUB_USERNAME}</span>
+              <Icon name="arrow-up-right" size={13} />
+            </a>
+          )}
+        </div>
+      </div>
 
       <p className="content-note">
         <span className="note-dot" aria-hidden="true" />
@@ -258,8 +370,6 @@ export function Work({
           filter related repositories.
         </span>
       </p>
-
-      <GitHubRepos />
     </section>
   );
 }

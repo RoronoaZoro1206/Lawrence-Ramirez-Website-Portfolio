@@ -12,6 +12,8 @@ export type Project = {
   placeholder?: boolean;
   url?: string;
   sourceUrl?: string;
+  syncedFromGitHub?: boolean;
+  updatedAtLabel?: string;
 };
 
 export type ExperienceItem = {
@@ -35,6 +37,7 @@ export type EducationItem = {
   institution: string;
   period: string;
   location: string;
+  mapUrl?: string;
   honors?: string;
   gpa?: string;
   jhsGpa?: string;
@@ -468,6 +471,8 @@ export const education: EducationItem[] = [
     institution: 'Cebu Technological University - Main Campus',
     period: '2023 – 2027',
     location: 'Cebu City, Philippines',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Cebu+Technological+University+Main+Campus+M.J.+Cuenco+Ave+Cor+R.+Palma+St+Cebu+City',
     honors: 'CHED TDP-TES Scholar',
     gpa: '1.48 Current GWA',
     summary:
@@ -490,6 +495,8 @@ export const education: EducationItem[] = [
     institution: 'Don Vicente Rama Memorial National High School',
     period: '2017 – 2023',
     location: 'Cebu City, PH (DepEd - Cebu City)',
+    mapUrl:
+      'https://www.google.com/maps/search/?api=1&query=Don+Vicente+Rama+Memorial+National+High+School+Macopa+St+Basak+San+Nicolas+Cebu+City',
     honors: 'With High Honors',
     gpa: '97.3% General Average',
     jhsGpa: '96.5% General Average (JHS)',

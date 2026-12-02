@@ -19,35 +19,69 @@ const mockGitHubRepos = [
   {
     id: 901,
     name: 'Website-Portfolio',
-    description: 'Editorial full-stack & AI software engineering portfolio.',
+    description: 'Self-portfolio repo (must be excluded from auto-sync).',
     html_url: 'https://github.com/RoronoaZoro1206/Website-Portfolio',
     language: 'TypeScript',
     stargazers_count: 2,
     forks_count: 0,
     pushed_at: '2026-12-01T10:00:00Z',
     fork: false,
+    archived: false,
   },
   {
     id: 902,
     name: 'monthsary',
-    description: 'Encrypted Web Crypto anniversary keepsake & HTML5 Canvas rose bouquet.',
+    description: 'Curated project-08 (must be deduplicated).',
     html_url: 'https://github.com/RoronoaZoro1206/monthsary',
     language: 'TypeScript',
     stargazers_count: 1,
     forks_count: 0,
     pushed_at: '2026-11-29T12:00:00Z',
     fork: false,
+    archived: false,
   },
   {
     id: 903,
-    name: 'CebuCare',
-    description: 'Full-stack healthcare portal with Express REST API and PostgreSQL.',
-    html_url: 'https://github.com/RoronoaZoro1206/CebuCare',
-    language: 'JavaScript',
+    name: 'BananaVision-fork',
+    description: 'Cross-owner match against BlackShark404/BananaVision (must be deduplicated).',
+    html_url: 'https://github.com/RoronoaZoro1206/BananaVision-fork',
+    language: 'Python',
     stargazers_count: 1,
     forks_count: 0,
     pushed_at: '2026-11-28T09:00:00Z',
     fork: false,
+    archived: false,
+  },
+  {
+    id: 904,
+    name: 'Forked-Demo',
+    description: 'Forked repo (must be excluded).',
+    html_url: 'https://github.com/RoronoaZoro1206/Forked-Demo',
+    language: 'JavaScript',
+    fork: true,
+    archived: false,
+  },
+  {
+    id: 905,
+    name: 'Archived-Prototype',
+    description: 'Archived repo (must be excluded).',
+    html_url: 'https://github.com/RoronoaZoro1206/Archived-Prototype',
+    language: 'JavaScript',
+    fork: false,
+    archived: true,
+  },
+  {
+    id: 909,
+    name: 'campus-shuttle-tracker',
+    description: 'Real-time campus shuttle route telemetry and student ETA web dashboard.',
+    html_url: 'https://github.com/RoronoaZoro1206/campus-shuttle-tracker',
+    language: 'TypeScript',
+    topics: ['react', 'postgresql', 'gis'],
+    stargazers_count: 4,
+    forks_count: 0,
+    pushed_at: '2026-12-02T14:00:00Z',
+    fork: false,
+    archived: false,
   },
 ];
 await page.route('https://api.github.com/users/RoronoaZoro1206/repos*', async (route) => {
@@ -108,29 +142,22 @@ try {
   );
   assert.equal(await cursorRing.evaluate((el) => getComputedStyle(el).opacity), '0');
 
+  // Verify 1:1 zero-delay pointer tracking (no sluggish lerp tail)
   await page.mouse.move(260, 220);
-  await page.mouse.move(520, 340, { steps: 6 });
-  await page.waitForFunction(() => {
-    const ring = document.querySelector('.cursor-follower-ring');
-    if (!ring) return false;
-    const rect = ring.getBoundingClientRect();
-    return (
-      Math.abs(rect.left + rect.width / 2 - 520) <= 1 &&
-      Math.abs(rect.top + rect.height / 2 - 340) <= 1
-    );
-  });
+  await page.mouse.move(520, 340, { steps: 1 });
   assert.equal(
     await cursorFollower.evaluate((el) => el.classList.contains('is-visible')),
     true,
-    'CursorFollower must become visible after pointer movement',
+    'CursorFollower must become visible immediately on pointer movement',
   );
   const ringBox = await cursorRing.boundingBox();
   assert.ok(ringBox, 'CursorFollower ring must have a bounding box');
   assert.ok(
     Math.abs(ringBox.x + ringBox.width / 2 - 520) <= 1 &&
       Math.abs(ringBox.y + ringBox.height / 2 - 340) <= 1,
-    `Cursor ring center must align with pointer (520, 340), got ${JSON.stringify(ringBox)}`,
+    `Cursor ring center must align 1:1 with pointer (520, 340) without lag, got ${JSON.stringify(ringBox)}`,
   );
+  await page.waitForTimeout(200); // allow opacity CSS fade-in for screenshot
   const lightRingColor = await cursorRing.evaluate((el) => getComputedStyle(el).borderTopColor);
   await page.screenshot({
     path: 'artifacts/cursor-ring-light.png',
@@ -328,11 +355,26 @@ try {
     }
 
     if (sectionId === 'portfolio') {
-      assert.equal(await page.getByRole('article').count(), 8);
+      await page.locator('article[aria-labelledby="github-repo-909-title"]').waitFor();
+      assert.equal(
+        await page.getByRole('article').count(),
+        9,
+        'Portfolio must render 8 curated projects + 1 deduplicated auto-synced GitHub project',
+      );
       const portfolioText = await page.locator('section#portfolio').innerText();
       assert.ok(portfolioText.includes('CebuCare Medical Center'));
       assert.ok(portfolioText.includes('PELEC2 Midterm'));
       assert.ok(portfolioText.includes('Monthsary'));
+      assert.ok(portfolioText.includes('Campus Shuttle Tracker'));
+      assert.equal(portfolioText.includes('Website Portfolio'), false);
+      assert.equal(portfolioText.includes('Forked Demo'), false);
+      assert.equal(portfolioText.includes('Archived Prototype'), false);
+      assert.equal(
+        await page.locator('section#portfolio .project-live-sync-badge').count(),
+        1,
+        'Auto-synced GitHub project must display the GitHub Live Sync badge',
+      );
+
       const projectImages = page.locator('section#portfolio img.project-image');
       assert.equal(await projectImages.count(), 8);
       // Cards 2-8 load lazily, so bring each into view before waiting for it
@@ -348,18 +390,11 @@ try {
       for (const src of sources) {
         assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
       }
-      // Capture visual proof of the newly added project card (08 Monthsary) & Live GitHub Repos
-      await page.locator('article[aria-labelledby="project-08-title"]').scrollIntoViewIfNeeded();
-      await page.screenshot({ path: 'artifacts/portfolio-new-cards.png' });
-      const ghCards = page.locator('section#portfolio .github-repos-subsection .github-repo-card');
-      await ghCards.first().waitFor();
-      assert.equal(
-        await ghCards.count(),
-        3,
-        'Live GitHub Repositories subsection must render sanitized public repository cards',
-      );
-      await page.locator('#github-repos-heading').scrollIntoViewIfNeeded();
-      await page.screenshot({ path: 'artifacts/github-repos-light.png' });
+      // Capture visual proof of the auto-synced GitHub card (09 Campus Shuttle Tracker) + sync bar
+      await page
+        .locator('article[aria-labelledby="github-repo-909-title"]')
+        .scrollIntoViewIfNeeded();
+      await page.screenshot({ path: 'artifacts/github-autosync-light.png' });
       report.githubReposVerified = true;
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
@@ -392,6 +427,26 @@ try {
       assert.ok(eduText.includes('High Honors'));
       assert.ok(eduText.includes('Life Science Category Research Presentation'));
       assert.ok(eduText.includes('Consistent Honor Student'));
+
+      // Verify Google Maps links on both educational institutions
+      const ctuMapLink = page.getByRole('link', {
+        name: 'Open Cebu Technological University - Main Campus on Google Maps',
+      });
+      assert.equal(await ctuMapLink.isVisible(), true);
+      assert.match(await ctuMapLink.getAttribute('href'), /^https:\/\/www\.google\.com\/maps\//);
+      assert.equal(await ctuMapLink.getAttribute('target'), '_blank');
+      assert.equal(await ctuMapLink.getAttribute('rel'), 'noopener noreferrer');
+
+      const dvrmnhsMapLink = page.getByRole('link', {
+        name: 'Open Don Vicente Rama Memorial National High School on Google Maps',
+      });
+      assert.equal(await dvrmnhsMapLink.isVisible(), true);
+      assert.match(
+        await dvrmnhsMapLink.getAttribute('href'),
+        /^https:\/\/www\.google\.com\/maps\//,
+      );
+      assert.equal(await dvrmnhsMapLink.getAttribute('target'), '_blank');
+      assert.equal(await dvrmnhsMapLink.getAttribute('rel'), 'noopener noreferrer');
 
       const sealImgs = page.locator('section#education img.education-logo-img');
       assert.equal(await sealImgs.count(), 2);
@@ -663,11 +718,16 @@ try {
       'Touch/mobile devices must never mount a stuck CursorFollower ring',
     );
     await touchPage.goto(`${baseURL}/#portfolio`);
-    await touchPage.locator('.github-fallback-card').waitFor();
+    await touchPage.locator('.github-sync-bar.is-fallback').waitFor();
     assert.equal(
-      await touchPage.locator('.github-fallback-card').isVisible(),
+      await touchPage.getByRole('article').count(),
+      8,
+      'All 8 curated projects must remain intact when GitHub API is rate-limited',
+    );
+    assert.equal(
+      await touchPage.locator('.github-sync-bar.is-fallback').isVisible(),
       true,
-      'GitHubRepos must render graceful fallback card under API rate limiting',
+      'Work tab must display graceful fallback status bar under API rate limiting',
     );
   } finally {
     await touchContext.close();

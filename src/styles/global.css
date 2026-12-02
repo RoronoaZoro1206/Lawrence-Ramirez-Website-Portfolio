@@ -1037,6 +1037,23 @@ h2,
   font-weight: 600;
 }
 
+.project-live-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent-subtle);
+  background: var(--color-accent-wash);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .project-media {
   border-radius: var(--radius-card);
   position: relative;
@@ -1290,13 +1307,77 @@ h2,
 }
 
 .content-note {
-  margin-top: 28px;
+  margin-top: 20px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--color-muted);
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.github-sync-bar {
+  margin-top: 32px;
+  padding: 14px 18px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.github-sync-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--color-muted);
+  min-width: 0;
+  flex: 1;
+}
+
+.github-sync-info strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.github-sync-info code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text);
+  background: var(--color-surface-subtle);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+.github-sync-info .icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.github-sync-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.github-sync-profile-link {
+  min-height: 34px;
+  padding-inline: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.github-sync-profile-link:hover {
+  color: var(--color-accent);
 }
 
 .note-dot {
@@ -1598,7 +1679,7 @@ h2,
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Fallback CSS Artwork */
+/* Fallback Architectural CSS Artwork (for auto-synced GitHub repos without static screenshots) */
 .interface-art,
 .structure-art,
 .systems-art {
@@ -1606,6 +1687,226 @@ h2,
   inset: 0;
   display: grid;
   place-items: center;
+  padding: 24px;
+  background-color: var(--color-surface-subtle);
+  background-image:
+    linear-gradient(to right, var(--color-border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.mock-window {
+  width: min(82%, 310px);
+  height: 76%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mock-top {
+  height: 24px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mock-top span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.mock-top span:first-child {
+  background: var(--color-accent);
+}
+
+.mock-top i {
+  margin-left: auto;
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.mock-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  min-height: 0;
+}
+
+.mock-sidebar {
+  padding: 10px 8px;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mock-sidebar b {
+  height: 8px;
+  width: 78%;
+  border-radius: 3px;
+  background: var(--color-accent-subtle);
+}
+
+.mock-sidebar i {
+  height: 6px;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--color-surface-subtle);
+}
+
+.mock-content {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mock-title {
+  height: 9px;
+  width: 56%;
+  border-radius: 3px;
+  background: var(--color-text);
+  opacity: 0.78;
+}
+
+.mock-subtitle {
+  height: 6px;
+  width: 82%;
+  border-radius: 3px;
+  background: var(--color-border-strong);
+}
+
+.mock-panels {
+  margin-top: auto;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
+}
+
+.mock-chart {
+  height: 36px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 6px;
+}
+
+.mock-chart span {
+  border-radius: 2px 2px 0 0;
+  background: var(--color-accent);
+  opacity: 0.75;
+}
+
+.mock-chart span:nth-child(1) {
+  height: 45%;
+}
+.mock-chart span:nth-child(2) {
+  height: 72%;
+}
+.mock-chart span:nth-child(3) {
+  height: 58%;
+}
+.mock-chart span:nth-child(4) {
+  height: 92%;
+  opacity: 1;
+}
+.mock-chart span:nth-child(5) {
+  height: 68%;
+}
+
+.structure-grid {
+  position: absolute;
+  inset: 16px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.stacked-sheet {
+  position: absolute;
+  width: min(68%, 240px);
+  height: 58%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.sheet-back {
+  transform: translate(-12px, -10px);
+  opacity: 0.55;
+}
+
+.sheet-middle {
+  transform: translate(0, -2px);
+  opacity: 0.8;
+}
+
+.sheet-front {
+  transform: translate(12px, 8px);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+}
+
+.sheet-front span {
+  height: 7px;
+  border-radius: 3px;
+  background: var(--color-border-strong);
+}
+
+.sheet-front span:first-child {
+  width: 62%;
+  background: var(--color-accent);
+}
+
+.sheet-front span:last-child {
+  width: 78%;
+}
+
+.system-track {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--color-border-strong);
+}
+
+.track-one {
+  width: 148px;
+  height: 148px;
+}
+
+.track-two {
+  width: 98px;
+  height: 98px;
+  border-style: solid;
+  border-color: var(--color-accent-subtle);
+}
+
+.system-center {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ==========================================================================
@@ -2184,6 +2485,48 @@ h2,
   letter-spacing: -0.02em;
   font-weight: 600;
   color: var(--color-text);
+}
+
+.education-map-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: inherit;
+  transition: color 180ms var(--ease-out-expo);
+}
+
+.education-map-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.education-map-arrow {
+  color: var(--color-muted);
+  flex-shrink: 0;
+  align-self: center;
+  transition:
+    transform 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo);
+}
+
+.education-map-link:hover .education-map-arrow {
+  color: var(--color-accent);
+  transform: translate(2px, -2px);
+}
+
+.education-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-muted);
+  transition: color 180ms var(--ease-out-expo);
+}
+
+.education-location-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .education-institution {

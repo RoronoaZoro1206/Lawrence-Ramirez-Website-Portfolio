@@ -9,8 +9,8 @@ import {
 
 /**
  * Subtle, theme-adaptive hollow circular cursor follower ring.
- * Keeps the native browser cursor visible, runs solely on fine-pointer devices when
- * reduced motion is off, and mutates GPU-composited transforms without React re-renders.
+ * Tracks pointer coordinates 1:1 with zero trailing lag via GPU-composited `translate3d(...)`
+ * while keeping the native browser cursor visible inside the circle.
  */
 export function CursorFollower() {
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -25,7 +25,6 @@ export function CursorFollower() {
 
     let rafId = 0;
     let isVisible = false;
-    let lastTimestamp = 0;
     const current: CursorPoint = { x: 0, y: 0 };
     const target: CursorPoint = { x: 0, y: 0 };
 
@@ -33,21 +32,12 @@ export function CursorFollower() {
       el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     };
 
-    const tick = (now: number) => {
-      const dt = lastTimestamp > 0 ? now - lastTimestamp : 16.667;
-      lastTimestamp = now;
-
-      const { point, settled } = stepCursorPosition(current, target, dt);
+    const syncFrame = () => {
+      rafId = 0;
+      const { point } = stepCursorPosition(current, target);
       current.x = point.x;
       current.y = point.y;
       applyTransform(current.x, current.y);
-
-      if (!settled && isVisible) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-        lastTimestamp = 0;
-      }
     };
 
     const hideRing = () => {
@@ -56,7 +46,6 @@ export function CursorFollower() {
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
-        lastTimestamp = 0;
       }
     };
 
@@ -68,20 +57,21 @@ export function CursorFollower() {
 
       target.x = e.clientX;
       target.y = e.clientY;
+      current.x = target.x;
+      current.y = target.y;
+
+      // Apply GPU-composited transform immediately so the native pointer stays centered with zero lag,
+      // and coalesce any sub-frame pointer bursts cleanly on the animation frame.
+      applyTransform(current.x, current.y);
       el.classList.toggle('is-interactive', isInteractiveCursorTarget(e.target));
 
       if (!isVisible) {
-        current.x = target.x;
-        current.y = target.y;
-        applyTransform(current.x, current.y);
         isVisible = true;
         el.classList.add('is-visible');
-        return;
       }
 
       if (!rafId) {
-        lastTimestamp = 0;
-        rafId = window.requestAnimationFrame(tick);
+        rafId = window.requestAnimationFrame(syncFrame);
       }
     };
 

@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-12-01) - CHALLENGE SHOWCASE UPGRADE COMPLETE (ANIMATIONS, LIVE GITHUB API & SUBMISSION README)
+CURRENT RESUME HERE (2026-12-03) - GITHUB AUTO-SYNC, EDUCATION GOOGLE MAPS LINKS & ZERO-DELAY CURSOR FOLLOWER VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -7,32 +7,32 @@ AUTHORIZED SCOPE
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
 DONE
-- 2026-12-01: Completed Mata Technologies Inc. Web Development Intern Skills Showcase Challenge upgrade (`src/components/Reveal.tsx`, `src/components/GitHubRepos.tsx`, `src/lib/github.ts`, `src/lib/contact.ts`, `src/components/{Hero,Work,About,Experience,Education,Contact,Icon}.tsx`, `src/styles/global.css`, `vercel.json`, `README.md`, `docs/screenshots/`, `tests/github.test.ts`, `scripts/verify-ui.mjs`):
-  - Added purposeful, WCAG-safe `motion/react` animations (`HeroReveal` staggered intro, `ScrollReveal` viewport card reveals) + CSS `@keyframes tab-stage-enter` tab transitions and tactile hover/press micro-interactions, strictly disabled under `prefers-reduced-motion: reduce`.
-  - Added Live GitHub Activity & Repositories subsection (`01.1 / LIVE GITHUB REST API`) in `Work.tsx` powered by `src/lib/github.ts` (`10`-minute memory + `sessionStorage` cache, `safeWebUrl` + `github.com` host validation, skeleton loader, and rate-limit/offline fallback) and added `https://api.github.com` to `connect-src` in `vercel.json`.
-  - Enhanced Contact submission (`Contact.tsx` + `src/lib/contact.ts`) with a clear `role="status"` confirmation alert/banner and fallback pre-filled email link.
-  - Upgraded `README.md` to satisfy the complete submission checklist (short description, prominent `https://lawrence-ramirez-website-portfolio.vercel.app/` link, categorized tech stack, key features, setup/verification commands, and light/dark desktop screenshots in `docs/screenshots/`).
-  - Synchronized Obsidian notes (`Architecture.md`, `Components and Layout.md`, `Development Decisions.md`), Graphify (`638 nodes, 959 edges, 78 communities`), and ICM (`01M8S4J4FXA7Z0V28QCN7JFCGW`).
+- 2026-12-03: Implemented automatic GitHub project syncing, Education Google Maps redirects, and zero-delay 1:1 cursor tracking (`src/lib/github.ts`, `src/lib/motion.ts`, `src/data/portfolio.ts`, `src/components/{Work,ProjectCard,Education,CursorFollower}.tsx`, `src/styles/global.css`, `tests/github.test.ts`, `tests/sections-and-contact.test.ts`, `scripts/verify-ui.mjs`):
+  - **GitHub Auto-Sync (`src/lib/github.ts`, `Work.tsx`, `ProjectCard.tsx`):** Fetches public repositories from `https://api.github.com/users/RoronoaZoro1206/repos?sort=updated&per_page=100&type=owner` (`10`-minute memory + `sessionStorage` cache, `vercel.json` `connect-src` permitting `https://api.github.com`), filters out forks, archived/disabled/private repos, and self-portfolio slugs/hosts, deduplicates against curated `projects` by both `owner/repo` and canonical repo slug (including cross-owner `BlackShark404/BananaVision`), and merges new public repos directly into the Portfolio ledger with vector `<ProjectArtwork />`, `GitHub Live Sync` badge, filter/search integration, and `.github-sync-bar` status/fallback.
+  - **Education Google Maps Links (`src/data/portfolio.ts`, `Education.tsx`, `global.css`):** Added `mapUrl?: string` to `EducationItem` with verified HTTPS Google Maps links for **Cebu Technological University - Main Campus** and **Don Vicente Rama Memorial National High School**, rendered via `safeWebUrl()` inside `<h2><a class="education-map-link">` and `a.education-location-link` (`target="_blank" rel="noopener noreferrer"`).
+  - **Zero-Delay 1:1 Cursor Ring (`src/lib/motion.ts`, `CursorFollower.tsx`):** Updated `BASE_LERP` from `0.22` to `1` and applied GPU-composited `translate3d(x, y, 0)` directly on `pointermove` with `requestAnimationFrame` coalescing so the native OS cursor stays centered inside the ring with zero sluggish lag.
+  - Synchronized Obsidian notes (`Components and Layout.md`, `Development Decisions.md`), Graphify (`651 nodes, 1009 edges, 80 communities`), and ICM (`01M8VX9SEEQYN9PW8AXF9CGJP2`).
 
-LATEST VERIFIED (2026-12-01)
-- npm test: PASS (121/121 across links, portfolio, github, CSP, contact, router, WebP assets, and cursor lerp).
+LATEST VERIFIED (2026-12-03)
+- npm test: PASS (123/123 across links, portfolio, github auto-sync & CSP, education mapUrl, contact, router, WebP assets, and 1:1 cursor tracking).
 - npm run typecheck: PASS (exit 0).
-- npm run build: PASS (`dist/index.html` 3.83 kB, `51.14 kB` CSS, `461.00 kB` JS / `143.40 kB` gzip).
+- npm run build: PASS (`dist/index.html` 3.83 kB, `56.51 kB` CSS, `463.77 kB` JS / `144.74 kB` gzip).
 - npm run format:check: PASS (All matched files use Prettier code style!).
-- npm run test:ui (production preview on port 4178, Chrome, Playwright + axe-core): PASS — verified Hero/tab/scroll animations, Live GitHub API cards + HTTP 403 rate-limit fallback card, Contact validation + `role="status"` success alert, Light <-> Dark persistence + cursor ring adaptation, 8/8 WebP project screenshots, 5 responsive widths (320px–1440px), 200% CSS zoom, reduced motion, 0 browser errors, and 0 Axe WCAG 2.1 AA / best-practice violations.
+- npm run test:ui (production preview on port 4179, Chrome, Playwright + axe-core): PASS — verified 1:1 zero-lag cursor tracking in Light & Dark modes, deduplicated GitHub auto-sync (`Campus Shuttle Tracker` added as card `09` while duplicates/forks/archived/self-repo were excluded) + HTTP 403 rate-limit fallback preserving all 8 curated projects, CTU & DVRMNHS Google Maps links, Contact `role="status"` success alert, 5 responsive widths (320px–1440px), 200% CSS zoom, reduced motion, 0 browser errors, and 0 Axe WCAG 2.1 AA / best-practice violations.
 
 CLEANUP / LIMITS
 - Formal Experience ledger (`experiences` in `src/data/portfolio.ts`) remains `[]` while pursuing BSIT (`2023 – 2027`); adding an `ExperienceItem` automatically switches `#experience` to the chronological ledger.
-- Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`) remain disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
+- Unused legacy decorative components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`, `GitHubRepos.tsx`) remain disconnected from `App.tsx` and tree-shaken from `dist/`, retained on disk to avoid deleting tracked files without explicit instruction.
 
 EXACT RESUME
 - All authorized changes in `Website Portfolio` are verified on `master` and unstaged per repository rules; ready for user review or explicit commit/push/deploy instruction.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
-- 2026-12-01 (`d7578f2`): Added theme-adaptive `32px` hollow circular `CursorFollower` ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `tokens.css`, `global.css`) with `rAF` lerp, fine-pointer & reduced-motion gating, and 116/116 unit + Playwright/Axe checks.
+- 2026-12-01 (`0dba0aa`): Challenge Showcase Upgrade — added `motion/react` `HeroReveal` & `ScrollReveal` + CSS tab transitions, initial GitHub REST API feed & `vercel.json` `connect-src`, Contact `role="status"` confirmation banner, and submission-ready `README.md` with light/dark screenshots.
+- 2026-12-01 (`d7578f2`): Added theme-adaptive `32px` hollow circular `CursorFollower` ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `tokens.css`, `global.css`) with fine-pointer & reduced-motion gating.
 - 2026-11-30 (`31557a4`): Removed unverified `SQLite`, `MySQL`, and standalone `SQL` stack tags/text while retaining `PostgreSQL`.
-- 2026-11-29 (`a36a34a` & `ce0c0ca`): Added and synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) with live `1552x873` (`16:9`) `Our Anniversary Key` keypad thumbnail (`31.6 KiB` WebP), `HTML5 Canvas` & `Web Crypto API (AES-GCM)` toolkit items, and `03/30/2027` anniversary readiness details (`8` featured projects).
+- 2026-11-29 (`a36a34a` & `ce0c0ca`): Added and synchronized `project-08` (**Monthsary — Encrypted Anniversary Keepsake, Lightbox & Procedural Bouquet**, `https://github.com/RoronoaZoro1206/monthsary`) (`8` featured projects).
 - 2026-11-28 (`278f11b`): Added CebuCare Medical Center (`project-06`) & PELEC2 Midterm Personal Portfolio (`project-07`) with live `1552x873` (`16:9`) WebP+PNG hero thumbnails.
 - 2026-11-26 (`5a7c016`): Experience tab updated for BSIT student status (`experiences: []` -> `.experience-empty-card`) and portfolio-wide consistency/SEO framing pass.
 - 2026-11-03 to 2026-11-13: High-Craft Editorial UI/UX redesign, Hero portrait edge decontamination, Cisco certification modal, CTU & DVRMNHS academic records, 6 isolated tab pages, security phase (86 link tests, Gitleaks CI, `vercel.json` CSP), and Dependabot updates.

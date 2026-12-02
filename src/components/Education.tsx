@@ -5,6 +5,7 @@ import {
   education,
   type EducationItem,
 } from '../data/portfolio';
+import { safeWebUrl } from '../lib/links';
 import { Icon } from './Icon';
 import { ScrollReveal } from './Reveal';
 import { SectionHeading } from './SectionHeading';
@@ -89,6 +90,7 @@ export function Education({ items = education, certs = certifications }: Educati
           const logoSrc = item.logo?.trim();
           const logoWebp = item.logoWebp?.trim();
           const logoAlt = item.logoAlt?.trim() || `${item.institution} Official Seal`;
+          const mapHref = safeWebUrl(item.mapUrl);
 
           return (
             <ScrollReveal key={item.id} delay={index * 0.05}>
@@ -146,14 +148,42 @@ export function Education({ items = education, certs = certifications }: Educati
                   )}
 
                   <div className="education-title-group">
-                    <h2 className="education-degree">{item.institution}</h2>
+                    <h2 className="education-degree">
+                      {mapHref ? (
+                        <a
+                          className="education-map-link"
+                          href={mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${item.institution} on Google Maps`}
+                        >
+                          <span>{item.institution}</span>
+                          <Icon name="arrow-up-right" size={16} className="education-map-arrow" />
+                        </a>
+                      ) : (
+                        item.institution
+                      )}
+                    </h2>
                     <p className="education-institution">
                       <Icon name="graduation-cap" size={15} />
                       <span>{item.degree}</span>
                       <span className="project-meta-sep" aria-hidden="true">
                         ·
                       </span>
-                      <span>{item.location}</span>
+                      {mapHref ? (
+                        <a
+                          className="education-location-link"
+                          href={mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View ${item.institution} (${item.location}) on Google Maps`}
+                        >
+                          <Icon name="location" size={13} />
+                          <span>{item.location}</span>
+                        </a>
+                      ) : (
+                        <span>{item.location}</span>
+                      )}
                     </p>
                   </div>
                 </div>

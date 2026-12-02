@@ -5,7 +5,7 @@ export const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 export const INTERACTIVE_CURSOR_SELECTOR =
   'a, button, input, textarea, select, summary, label[for], [role="button"], [role="tab"], [role="link"]';
 
-const BASE_LERP = 0.22;
+const BASE_LERP = 1;
 const SETTLE_EPSILON = 0.15;
 
 export interface CursorPoint {
@@ -14,8 +14,9 @@ export interface CursorPoint {
 }
 
 /**
- * Frame-rate-independent linear interpolation step toward the target pointer coordinates.
- * Snaps to exact target coordinates once within SETTLE_EPSILON so the rAF loop can park when idle.
+ * Computes the next cursor follower coordinate.
+ * Defaults to 1:1 zero-delay tracking (`baseLerp = 1`) so the native pointer always stays
+ * centered inside the ring without sluggish lag, while supporting optional custom smoothing.
  */
 export function stepCursorPosition(
   current: CursorPoint,
@@ -23,8 +24,12 @@ export function stepCursorPosition(
   deltaMs = 16.667,
   baseLerp = BASE_LERP,
 ): { point: CursorPoint; settled: boolean } {
+  if (baseLerp >= 1) {
+    return { point: { x: target.x, y: target.y }, settled: true };
+  }
+
   const clampedDelta = Math.max(1, Math.min(deltaMs, 64));
-  const alpha = 1 - Math.pow(1 - baseLerp, clampedDelta / 16.667);
+  const alpha = 1 - Math.pow(1 - Math.max(0.01, baseLerp), clampedDelta / 16.667);
   const nextX = current.x + (target.x - current.x) * alpha;
   const nextY = current.y + (target.y - current.y) * alpha;
 
