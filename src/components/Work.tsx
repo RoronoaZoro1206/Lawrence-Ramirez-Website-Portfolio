@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { type Project, projects } from '../data/portfolio';
-import {
-  fetchGitHubRepos,
-  GITHUB_PROFILE_URL,
-  GITHUB_USERNAME,
-  mapGitHubReposToProjects,
-} from '../lib/github';
+import { fetchSyncedGitHubProjects, GITHUB_PROFILE_URL, GITHUB_USERNAME } from '../lib/github';
 import { safeWebUrl } from '../lib/links';
 import { getPillar, type PillarCategory } from '../lib/pillars';
 import { Icon, type IconName } from './Icon';
@@ -45,13 +40,16 @@ const PILLAR_OPTIONS: { id: PillarFilter; label: string; icon: IconName }[] = [
 function matchesCategory(category: FilterCategory, projectCategory: string): boolean {
   if (category === 'all') return true;
   const lower = projectCategory.toLowerCase();
-  if (category === 'ai') return lower.includes('vision') || lower.includes('edge');
+  if (category === 'ai')
+    return lower.includes('vision') || lower.includes('edge') || lower.includes('ai');
   if (category === 'biometrics')
     return (
       lower.includes('biometric') ||
       lower.includes('resource') ||
       lower.includes('inventory') ||
-      lower.includes('hardware')
+      lower.includes('hardware') ||
+      lower.includes('database') ||
+      lower.includes('backend')
     );
   if (category === 'civic')
     return lower.includes('civic') || lower.includes('government') || lower.includes('public');
@@ -84,13 +82,12 @@ export function Work({
 
   const syncRepositories = useCallback(async (bypassCache = false, signal?: AbortSignal) => {
     setSyncStatus({ state: 'loading' });
-    const result = await fetchGitHubRepos({ bypassCache, signal });
+    const result = await fetchSyncedGitHubProjects(projects, { bypassCache, signal });
     if (signal?.aborted) return;
 
     if (result.ok) {
-      const discovered = mapGitHubReposToProjects(result.repos, projects);
-      setSyncedProjects(discovered);
-      setSyncStatus({ state: 'synced', addedCount: discovered.length });
+      setSyncedProjects(result.projects);
+      setSyncStatus({ state: 'synced', addedCount: result.projects.length });
     } else {
       setSyncStatus({ state: 'fallback', message: result.message });
     }

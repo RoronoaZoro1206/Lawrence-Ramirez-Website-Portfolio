@@ -1,3 +1,19 @@
+export type RepoLanguageShare = {
+  name: string;
+  bytes: number;
+  percentage: number;
+};
+
+export type RepoPreviewSpec = {
+  fullName: string;
+  defaultBranch: string;
+  updatedLabel: string;
+  sizeKb: number;
+  stars: number;
+  license?: string;
+  languages: RepoLanguageShare[];
+};
+
 export type Project = {
   id: string;
   title: string;
@@ -14,6 +30,7 @@ export type Project = {
   sourceUrl?: string;
   syncedFromGitHub?: boolean;
   updatedAtLabel?: string;
+  repoPreview?: RepoPreviewSpec;
 };
 
 export type ExperienceItem = {

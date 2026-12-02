@@ -15,13 +15,43 @@ const context = await browser.newContext({
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (error) => errors.push(error.message));
+const mockShuttleReadmeBase64 = Buffer.from(
+  [
+    '# Campus Shuttle Tracker',
+    '',
+    '[![CI](https://img.shields.io/badge/ci-pass-green)](https://github.com)',
+    '',
+    'Real-time campus shuttle route telemetry and student ETA web dashboard built with React, TypeScript, and FastAPI.',
+    '',
+    '## Key Features',
+    '- Live WebSocket shuttle GPS telemetry across campus stops',
+    '- Automated stop-by-stop arrival predictions backed by PostgreSQL',
+    '- Role-based dispatcher console for route schedule management',
+  ].join('\n'),
+  'utf8',
+).toString('base64');
+
 const mockGitHubRepos = [
+  {
+    id: 900,
+    name: 'RoronoaZoro1206',
+    description: 'Profile',
+    html_url: 'https://github.com/RoronoaZoro1206/RoronoaZoro1206',
+    language: null,
+    size: 29,
+    stargazers_count: 0,
+    forks_count: 0,
+    pushed_at: '2026-12-02T15:00:00Z',
+    fork: false,
+    archived: false,
+  },
   {
     id: 901,
     name: 'Website-Portfolio',
     description: 'Self-portfolio repo (must be excluded from auto-sync).',
     html_url: 'https://github.com/RoronoaZoro1206/Website-Portfolio',
     language: 'TypeScript',
+    size: 22222,
     stargazers_count: 2,
     forks_count: 0,
     pushed_at: '2026-12-01T10:00:00Z',
@@ -34,6 +64,7 @@ const mockGitHubRepos = [
     description: 'Curated project-08 (must be deduplicated).',
     html_url: 'https://github.com/RoronoaZoro1206/monthsary',
     language: 'TypeScript',
+    size: 1400,
     stargazers_count: 1,
     forks_count: 0,
     pushed_at: '2026-11-29T12:00:00Z',
@@ -46,6 +77,7 @@ const mockGitHubRepos = [
     description: 'Cross-owner match against BlackShark404/BananaVision (must be deduplicated).',
     html_url: 'https://github.com/RoronoaZoro1206/BananaVision-fork',
     language: 'Python',
+    size: 4800,
     stargazers_count: 1,
     forks_count: 0,
     pushed_at: '2026-11-28T09:00:00Z',
@@ -58,6 +90,7 @@ const mockGitHubRepos = [
     description: 'Forked repo (must be excluded).',
     html_url: 'https://github.com/RoronoaZoro1206/Forked-Demo',
     language: 'JavaScript',
+    size: 320,
     fork: true,
     archived: false,
   },
@@ -67,16 +100,36 @@ const mockGitHubRepos = [
     description: 'Archived repo (must be excluded).',
     html_url: 'https://github.com/RoronoaZoro1206/Archived-Prototype',
     language: 'JavaScript',
+    size: 210,
     fork: false,
     archived: true,
   },
   {
+    id: 908,
+    name: 'DBMS',
+    description: null,
+    html_url: 'https://github.com/RoronoaZoro1206/DBMS',
+    language: 'Python',
+    topics: [],
+    size: 497,
+    default_branch: 'main',
+    stargazers_count: 0,
+    forks_count: 0,
+    pushed_at: '2026-12-02T10:00:00Z',
+    fork: false,
+    archived: false,
+  },
+  {
     id: 909,
     name: 'campus-shuttle-tracker',
-    description: 'Real-time campus shuttle route telemetry and student ETA web dashboard.',
+    description: null,
     html_url: 'https://github.com/RoronoaZoro1206/campus-shuttle-tracker',
+    homepage: 'https://shuttle-demo.vercel.app',
     language: 'TypeScript',
-    topics: ['react', 'postgresql', 'gis'],
+    topics: ['gis'],
+    size: 840,
+    default_branch: 'main',
+    license: { spdx_id: 'MIT' },
     stargazers_count: 4,
     forks_count: 0,
     pushed_at: '2026-12-02T14:00:00Z',
@@ -89,6 +142,59 @@ await page.route('https://api.github.com/users/RoronoaZoro1206/repos*', async (r
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify(mockGitHubRepos),
+  });
+});
+await page.route('https://api.github.com/repos/**', async (route) => {
+  const url = route.request().url().toLowerCase();
+  if (url.endsWith('/dbms/languages')) {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ Python: 93830, PLpgSQL: 15658 }),
+    });
+    return;
+  }
+  if (url.endsWith('/dbms/contents')) {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([
+        { name: 'Phase-2-RBAC.sql' },
+        { name: 'helpdesk.py' },
+        { name: 'helpdesk_dump.sql' },
+        { name: 'update_student_procedure.txt' },
+      ]),
+    });
+    return;
+  }
+  if (url.endsWith('/campus-shuttle-tracker/languages')) {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ TypeScript: 64000, Python: 28000, CSS: 8000 }),
+    });
+    return;
+  }
+  if (url.endsWith('/campus-shuttle-tracker/contents')) {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ name: 'README.md' }, { name: 'src' }]),
+    });
+    return;
+  }
+  if (url.endsWith('/campus-shuttle-tracker/readme')) {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ encoding: 'base64', content: mockShuttleReadmeBase64 }),
+    });
+    return;
+  }
+  await route.fulfill({
+    status: 404,
+    contentType: 'application/json',
+    body: '{"message":"Not Found"}',
   });
 });
 const report = {
@@ -355,11 +461,14 @@ try {
     }
 
     if (sectionId === 'portfolio') {
-      await page.locator('article[aria-labelledby="github-repo-909-title"]').waitFor();
+      const shuttleCard = page.locator('article[aria-labelledby="github-repo-909-title"]');
+      const dbmsCard = page.locator('article[aria-labelledby="github-repo-908-title"]');
+      await shuttleCard.waitFor();
+      await dbmsCard.waitFor();
       assert.equal(
         await page.getByRole('article').count(),
-        9,
-        'Portfolio must render 8 curated projects + 1 deduplicated auto-synced GitHub project',
+        10,
+        'Portfolio must render 8 curated projects + 2 enriched auto-synced GitHub projects',
       );
       const portfolioText = await page.locator('section#portfolio').innerText();
       assert.ok(portfolioText.includes('CebuCare Medical Center'));
@@ -370,9 +479,41 @@ try {
       assert.equal(portfolioText.includes('Forked Demo'), false);
       assert.equal(portfolioText.includes('Archived Prototype'), false);
       assert.equal(
+        portfolioText.includes('Roronoa Zoro1206'),
+        false,
+        'Profile repo must be hidden',
+      );
+      assert.equal(portfolioText.includes('GitHub Repository'), false);
+      assert.equal(
+        portfolioText.includes('Public software repository maintained on GitHub'),
+        false,
+        'Synced cards must not use the generic placeholder description',
+      );
+      assert.equal(
         await page.locator('section#portfolio .project-live-sync-badge').count(),
+        2,
+        'Auto-synced GitHub projects must display the GitHub Live Sync badge',
+      );
+
+      // DBMS: README-less repo enriched from /languages + /contents, categorized correctly
+      const dbmsText = await dbmsCard.innerText();
+      assert.match(dbmsText, /Database Systems & Backend/i);
+      assert.equal(/Civic Tech/i.test(dbmsText), false, 'DBMS must never be Civic Tech');
+      assert.ok(dbmsText.includes('PostgreSQL'));
+      assert.ok(dbmsText.includes('PL/pgSQL'));
+      assert.equal(await dbmsCard.locator('.repo-spec-preview').count(), 1);
+      assert.equal(await dbmsCard.locator('.repo-spec-segment').count(), 2);
+      assert.equal(await dbmsCard.locator('.highlights-list li').count(), 3);
+
+      // Campus Shuttle Tracker: README-backed summary + highlights
+      const shuttleText = await shuttleCard.innerText();
+      assert.ok(shuttleText.includes('Real-time campus shuttle route telemetry'));
+      assert.ok(shuttleText.includes('Live WebSocket shuttle GPS telemetry'));
+      assert.equal(await shuttleCard.locator('.repo-spec-preview').count(), 1);
+      assert.equal(await shuttleCard.locator('.highlights-list li').count(), 3);
+      assert.equal(
+        await shuttleCard.getByRole('link', { name: /Open live deployment/ }).count(),
         1,
-        'Auto-synced GitHub project must display the GitHub Live Sync badge',
       );
 
       const projectImages = page.locator('section#portfolio img.project-image');
@@ -390,11 +531,25 @@ try {
       for (const src of sources) {
         assert.ok(src.endsWith('.webp'), `Project screenshot must load as WebP: ${src}`);
       }
-      // Capture visual proof of the auto-synced GitHub card (09 Campus Shuttle Tracker) + sync bar
-      await page
-        .locator('article[aria-labelledby="github-repo-909-title"]')
-        .scrollIntoViewIfNeeded();
-      await page.screenshot({ path: 'artifacts/github-autosync-light.png' });
+      // Capture visual proof of enriched auto-synced cards (desktop light + 375px mobile)
+      await dbmsCard.scrollIntoViewIfNeeded();
+      await dbmsCard.screenshot({ path: 'artifacts/github-enriched-light.png' });
+      await page.setViewportSize({ width: 375, height: 1000 });
+      await dbmsCard.scrollIntoViewIfNeeded();
+      const mobileGeometry = await page.evaluate(() => ({
+        client: document.documentElement.clientWidth,
+        scroll: document.documentElement.scrollWidth,
+      }));
+      assert.ok(
+        mobileGeometry.scroll <= mobileGeometry.client + 1,
+        `Synced cards overflow at 375px: ${JSON.stringify(mobileGeometry)}`,
+      );
+      const specClip = await dbmsCard
+        .locator('.repo-spec-preview')
+        .evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+      assert.equal(specClip, false, 'Repository Spec Preview must not clip at 375px');
+      await dbmsCard.screenshot({ path: 'artifacts/github-enriched-mobile.png' });
+      await page.setViewportSize({ width: 1440, height: 1000 });
       report.githubReposVerified = true;
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
@@ -624,6 +779,24 @@ try {
     clip: { x: 420, y: 160, width: 200, height: 200 },
   });
   await page.screenshot({ path: 'artifacts/education-dark.png', fullPage: true });
+
+  // Dark-mode enriched GitHub card proof + Axe audit of Portfolio in dark theme
+  await page.getByRole('navigation').getByRole('link', { name: 'Portfolio', exact: true }).click();
+  const darkDbmsCard = page.locator('article[aria-labelledby="github-repo-908-title"]');
+  await darkDbmsCard.waitFor();
+  await darkDbmsCard.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  await darkDbmsCard.screenshot({ path: 'artifacts/github-enriched-dark.png' });
+  const darkPortfolioAxe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
+    .analyze();
+  report.accessibility.push({
+    width: 1440,
+    tab: 'portfolio-dark',
+    violations: darkPortfolioAxe.violations,
+  });
+  await page.getByRole('navigation').getByRole('link', { name: 'Education', exact: true }).click();
+  await page.locator('section#education').waitFor();
   const darkEduAxe = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
     .analyze();

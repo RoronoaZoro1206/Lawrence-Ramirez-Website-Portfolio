@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Project } from '../data/portfolio';
+import type { Project, RepoPreviewSpec } from '../data/portfolio';
 import { safeWebUrl } from '../lib/links';
 import { getPillar } from '../lib/pillars';
 import { Icon } from './Icon';
@@ -63,6 +63,82 @@ function ProjectArtwork({ kind }: { kind: Project['artwork'] }) {
   );
 }
 
+function RepoSpecPreview({
+  spec,
+  title,
+  category,
+}: {
+  spec: RepoPreviewSpec;
+  title: string;
+  category: string;
+}) {
+  return (
+    <div className="repo-spec-preview" aria-hidden="true">
+      <div className="repo-spec-chrome">
+        <span className="repo-spec-slug">
+          <Icon name="github" size={12} />
+          <span>{spec.fullName}</span>
+        </span>
+        <span className="repo-spec-branch">
+          <span className="status-dot" />
+          <span>{spec.defaultBranch}</span>
+        </span>
+      </div>
+
+      <div className="repo-spec-body">
+        <div className="repo-spec-identity">
+          <span className="repo-spec-domain">{category}</span>
+          <strong className="repo-spec-title">{title}</strong>
+        </div>
+
+        {spec.languages.length > 0 && (
+          <div className="repo-spec-langs">
+            <div className="repo-spec-bar">
+              {spec.languages.map((lang, idx) => (
+                <span
+                  key={lang.name}
+                  className={`repo-spec-segment seg-${idx % 4}`}
+                  style={{ width: `${Math.max(4, lang.percentage)}%` }}
+                />
+              ))}
+            </div>
+            <div className="repo-spec-legend">
+              {spec.languages.map((lang, idx) => (
+                <span key={lang.name} className="repo-spec-legend-item">
+                  <i className={`repo-spec-dot seg-${idx % 4}`} />
+                  <b>{lang.name}</b>
+                  <em>{lang.percentage}%</em>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="repo-spec-footer">
+        <div className="repo-spec-cell">
+          <span>UPDATED</span>
+          <strong>{spec.updatedLabel}</strong>
+        </div>
+        <div className="repo-spec-cell">
+          <span>{spec.license ? 'LICENSE' : 'CODEBASE'}</span>
+          <strong>
+            {spec.license
+              ? spec.license
+              : spec.sizeKb >= 1024
+                ? `${(spec.sizeKb / 1024).toFixed(1)} MB`
+                : `${spec.sizeKb} KB`}
+          </strong>
+        </div>
+        <div className="repo-spec-cell">
+          <span>{spec.stars > 0 ? 'STARS' : 'SOURCE'}</span>
+          <strong>{spec.stars > 0 ? `${spec.stars} Starred` : 'GitHub API'}</strong>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectCard({
   project,
   index,
@@ -119,7 +195,9 @@ export function ProjectCard({
           )}
         </div>
 
-        <div className={`project-media media-${project.artwork}`}>
+        <div
+          className={`project-media media-${project.artwork}${!project.image && project.repoPreview ? ' has-repo-spec' : ''}`}
+        >
           {project.image ? (
             <picture>
               {project.imageWebp && <source srcSet={project.imageWebp} type="image/webp" />}
@@ -131,6 +209,12 @@ export function ProjectCard({
                 decoding="async"
               />
             </picture>
+          ) : project.repoPreview ? (
+            <RepoSpecPreview
+              spec={project.repoPreview}
+              title={project.title}
+              category={project.category}
+            />
           ) : (
             <ProjectArtwork kind={project.artwork} />
           )}
