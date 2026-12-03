@@ -29,7 +29,7 @@ A responsive, editorial software engineering portfolio built with **React 19, Ty
 - **Styling & Design System:** Authored Vanilla CSS3 with Custom Properties (`src/styles/tokens.css`, `src/styles/global.css`) and a zero-CDN local system font stack
 - **Animations & Micro-Interactions:** Motion (`motion/react`), `requestAnimationFrame` GPU-composited cursor follower & reading progress bar, CSS exponential ease-out transitions
 - **Icons:** Lucide React (`lucide-react`) vector icon system via `src/components/Icon.tsx`
-- **APIs & Integrations:** GitHub REST API (`https://api.github.com/users/RoronoaZoro1206/repos`) with in-memory + `sessionStorage` caching, plus configurable HTTPS JSON / `mailto:` contact dispatch
+- **APIs & Integrations:** GitHub REST API (`https://api.github.com/users/RoronoaZoro1206/repos`) with in-memory + `localStorage` caching, plus configurable HTTPS JSON / `mailto:` contact dispatch
 - **Hosting, Security & Telemetry:** Vercel (`vercel.json` SPA rewrites, Content-Security-Policy, and OWASP response headers), Vercel Analytics, Vercel Speed Insights
 - **Testing & Quality Assurance:** Node.js Native Test Runner (`node:test`), Playwright (`@playwright/test`), Axe-Core (`@axe-core/playwright`), Prettier, Gitleaks CI secret scanning
 
@@ -38,9 +38,9 @@ A responsive, editorial software engineering portfolio built with **React 19, Ty
 ## Key Features
 
 - **Home & Engineer Profile:** Introduces Lawrence Ramirez with a responsive high-resolution WebP/PNG studio portrait, short engineering bio, availability metadata, and staggered GPU-composited intro animations.
-- **Selected Work + Live GitHub API Feed (`Portfolio` Tab):**
+- **Selected Work + Live GitHub Auto-Sync (`Portfolio` Tab):**
   - **8 Curated Case Studies** spanning computer vision, biometric hardware integration, civic web portals, healthcare booking, and Web Crypto applications—complete with full-resolution WebP + PNG `<picture>` previews, domain/pillar/keyword filtering, and safe repository links.
-  - **Live GitHub Activity & Repositories** fetched dynamically from the GitHub REST API with 10-minute session caching, loading skeletons, and graceful offline/rate-limit fallback.
+  - **Enriched GitHub Auto-Sync** fetches public repositories from the GitHub REST API (`/repos`, `/languages`, `/contents`, and `/readme` when present) with deduplication, 45-minute caching, Repository Spec Preview panels, and graceful offline/rate-limit fallback.
 - **Smooth Isolated Tab Navigation:** Instant client-side routing across `Home`, `Portfolio`, `Experience`, `Skills`, `Education`, and `Contacts` synchronized with the browser History API (`#hash`, `?tab=`, pathname), per-tab document `<title>`, and keyboard skip-to-content support.
 - **Persistent Light & Dark Mode:** Accessible header theme toggle synced with system `prefers-color-scheme`, persisted in `localStorage`, and paired with a theme-adaptive fine-pointer cursor ring.
 - **Accessible Motion Hygiene:** All Hero reveals, tab transitions, scroll fade-ins, and pointer followers strictly honor `prefers-reduced-motion: reduce` and preserve WCAG 2.1 AA contrast (`>= 4.5:1`).
@@ -56,8 +56,8 @@ A responsive, editorial software engineering portfolio built with **React 19, Ty
 
 ### 1. Install Dependencies
 ```bash
-git clone https://github.com/RoronoaZoro1206/Website-Portfolio.git
-cd "Website-Portfolio"
+git clone https://github.com/RoronoaZoro1206/Lawrence-Ramirez-Website-Portfolio.git
+cd Lawrence-Ramirez-Website-Portfolio
 npm ci
 ```
 
@@ -88,17 +88,18 @@ npm run test:ui       # Playwright + Axe-Core E2E & WCAG 2.1 AA audit (against r
 
 ```text
 src/
-  components/         Header, Hero, Work, ProjectCard, GitHubRepos, Experience,
-                      About, Education, Contact, Footer, CursorFollower, Reveal,
-                      ScrollProgress, BackToTop, ErrorBoundary, Icon
+  components/         Header, Hero, Work, ProjectCard, Experience, About, Education,
+                      Contact, Footer, CursorFollower, Reveal, ScrollProgress,
+                      SectionHeading, BackToTop, ErrorBoundary, Icon
   data/portfolio.ts   Typed profile, 8 featured projects, toolkit, education & credentials
   lib/
-    github.ts         GitHub REST API client, payload sanitizer & session cache
+    github.ts         GitHub REST API client, enrichment, sanitizer & 45-min cache
     links.ts          Strict HTTPS URL and mailto sanitizer
     contact.ts        Contact form validation, CRLF stripping & submission transport
     router.ts         Isolated 6-tab router, history state & document titles
-    motion.ts         Reduced-motion, fine-pointer & cursor lerp utilities
+    motion.ts         Reduced-motion, fine-pointer & cursor utilities
     pillars.ts        4-pillar technology tag classifier
+    skills.ts         Grouped toolkit pill matching & Portfolio filter helpers
     social-meta.ts    Build-time Open Graph / canonical URL resolver
     theme.ts          Persistent light/dark theme hook
   styles/             CSS custom-property tokens (tokens.css) & layout rules (global.css)
