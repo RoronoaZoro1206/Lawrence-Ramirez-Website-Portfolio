@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-12-03) - ENRICHED GITHUB SYNC (FILTERING, CATEGORIES, README/LANGUAGE ENRICHMENT, REPO SPEC PREVIEW) VERIFIED
+CURRENT RESUME HERE (2026-12-03) - ENRICHED GITHUB SYNC & SKILLS TOOLKIT CLEANUP (4 GROUPS) VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -6,20 +6,24 @@ AUTHORIZED SCOPE
 - Reference repositories (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Fingerprint-Scanner-Attendance`, `Equipment-Borrowing-Tracker-System-for-SSG`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`, `CebuCare`, `PELEC2_Ramirez_Lawrence_Midterm`, `monthsary`) are strictly read-only unless explicitly targeted by user instruction.
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
-DONE (UNCOMMITTED, on top of 026f4e1)
-- 2026-12-03: Enriched GitHub sync (`src/lib/github.ts`, `src/data/portfolio.ts`, `src/components/{Work,ProjectCard}.tsx`, `src/styles/global.css`, `tests/github.test.ts`, `scripts/verify-ui.mjs`):
+DONE (Committed on master up to 53c9b1d; docs/knowledge & ICM synced on top)
+- 2026-12-03 (`53c9b1d`): Removed `Methodologies & Architecture` group from Skills tab (`src/data/portfolio.ts`, `src/components/About.tsx`, `tests/sections-and-contact.test.ts`, `tests/portfolio.test.ts`, `scripts/verify-ui.mjs`):
+  - Removed group `05 Methodologies & Architecture` from `skillGroups`, keeping `01 Programming Languages`, `02 Frameworks & Web Libraries`, `03 AI, Vision, Hardware & Tooling`, `04 Databases & Storage Engines`.
+  - Updated `About.tsx` `.skills-intro` copy and `String(idx + 1).padStart(2, '0')` dynamic group numbering.
+  - Updated unit & Playwright UI assertions to verify 4 skill groups, absence of `Methodologies & Architecture`, project-filter matches for every pill, and interactive skill-to-Portfolio filtering (`artifacts/skills-{light,dark}.png`, 0 Axe violations).
+- 2026-12-03 (`34ead8b`): Enriched GitHub sync (`src/lib/github.ts`, `src/data/portfolio.ts`, `src/components/{Work,ProjectCard}.tsx`, `src/styles/global.css`, `tests/github.test.ts`, `scripts/verify-ui.mjs`):
   - Excludes profile README repo (`RoronoaZoro1206/RoronoaZoro1206`), empty, dotfile/config-only, and tiny language-less repos (plus forks/archived/curated/self-portfolio).
   - Fixed `DBMS` -> `Civic Tech` misclassification (placeholder description matched `public`); `DBMS` now `Database Systems & Backend`; neutral fallback `Software Engineering`; acronym-preserving titles.
   - New repos enriched via `/languages`, root `/contents`, and `/readme` (only when a README exists) with 45-min cache; README/synthesized descriptions, 2-3 Engineering Contributions, 4-6 prioritized stack tags.
   - 16:9 `RepoSpecPreview` panel on synced cards (auto height < 520px); active category-count badge contrast fixed (WCAG AA in both themes).
-  - Obsidian (`Components and Layout.md`, `Development Decisions.md`), Graphify (680 nodes, 1079 edges, 80 communities), ICM (`01M8W21G03A07J9P3WNVGF8MBT`) synced.
+  - Obsidian (`Components and Layout.md`, `Development Decisions.md`), Graphify, and ICM synced.
 
 LATEST VERIFIED (2026-12-03)
-- npm test: PASS (126/126).
+- npm test: PASS (127/127).
 - npm run typecheck: PASS.
-- npm run build: PASS (`60.02 kB` CSS, `477.77 kB` JS / `149.73 kB` gzip).
+- npm run build: PASS (`dist/index.html` 3.83 kB, `60.03 kB` CSS, `477.24 kB` JS / `149.68 kB` gzip).
 - npm run format:check: PASS.
-- npm run test:ui (vite preview :4180, Chrome, Playwright + axe-core): PASS — profile/self/fork/archived/curated repos excluded, DBMS + Campus Shuttle Tracker enriched cards with RepoSpecPreview, 375px no clipping/overflow, light + dark Portfolio Axe 0 violations, 0 browser errors.
+- npm run test:ui (vite preview :4180, Chrome, Playwright + axe-core): PASS — 4 Skill groups verified (no Methodologies & Architecture) with interactive pill filtering, enriched DBMS + Campus Shuttle Tracker synced cards, 5 responsive widths, 200% CSS zoom, light/dark Axe 0 violations, 0 browser errors.
 
 CLEANUP / LIMITS
 - Formal Experience ledger (`experiences`) remains `[]` while pursuing BSIT (`2023 – 2027`).

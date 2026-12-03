@@ -283,3 +283,11 @@ Architectural, design, and technical decisions log for the Website Portfolio pro
   4. **`RepoSpecPreview` (`ProjectCard.tsx`, `global.css`):** 16:9 editorial panel replacing the generic wireframe on synced cards; theme-token based, auto-height below 520px to avoid clipping.
   5. **A11y fix:** Active category-tab count badge overlay changed from `rgba(255,255,255,0.2)` to `rgba(0,0,0,0.24)` so white text passes WCAG AA in both themes.
 - **Rationale:** Synced repos now match curated-card quality without manual edits. See [[Components and Layout]] and [[Testing and Accessibility]].
+
+## 2026-12-03: Removed `Methodologies & Architecture` Group from Skills Toolkit
+
+- **Decision:**
+  1. **Removed Group `05` (`src/data/portfolio.ts`):** Removed the 17-item `Methodologies & Architecture` entry from `skillGroups`, retaining only the 4 technical stack groups (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`).
+  2. **Updated `About.tsx`:** Aligned `.skills-intro` copy to cover languages, frameworks, AI/vision libraries, and databases without referencing methodologies, and padded dynamic group index labels via `String(idx + 1).padStart(2, '0')`.
+  3. **Test & UI Coverage (`tests/sections-and-contact.test.ts`, `tests/portfolio.test.ts`, `scripts/verify-ui.mjs`):** Updated `skillGroups.length` expectations from `5` to `4`, asserted exact remaining group order and exclusion of `Methodologies & Architecture`, verified every remaining pill matches at least one project, and verified Skills tab pill-to-Portfolio filtering end-to-end in Playwright + Axe-Core (`0` violations).
+- **Rationale:** Simplifies the Skills toolkit matrix to concrete technical tools, languages, frameworks, and database engines without duplicating conceptual labels. See [[Components and Layout]] and [[Testing and Accessibility]].

@@ -64,12 +64,7 @@ test('sections data: Home, Portfolio, Experience, Skills, Education, and Contact
   assert.equal(skillGroups.length, 4);
   assert.deepEqual(
     skillGroups.map((g) => g.label),
-    [
-      'Programming Languages',
-      'Frameworks & Web Libraries',
-      'AI, Vision, Hardware & Tooling',
-      'Databases & Storage Engines',
-    ],
+    ['Frontend', 'Backend & Databases', 'Mobile, AI & IoT', 'Tools & Practices'],
   );
   assert.equal(
     skillGroups.some((g) => g.label === 'Methodologies & Architecture'),

@@ -1,37 +1,8 @@
 import { profile, projects, skillGroups } from '../data/portfolio';
+import { canFilterProjectsBySkill } from '../lib/skills';
 import { Icon } from './Icon';
 import { ScrollReveal } from './Reveal';
-
-const ENGINEERING_LEDGER = [
-  {
-    code: '01 · EDGE AI & TELEMETRY',
-    role: 'Computer Vision & IoT Systems',
-    scope: 'Python · FastAPI · YOLO26 · PyTorch · OpenCV · C++ (Arduino)',
-    summary:
-      'Engineered dual-stage YOLO26/OpenCV defect detection and Scikit-Learn spoilage regression pipelines connected to Arduino DHT22 serial sensors and Windows GDI / macOS CUPS label printing.',
-  },
-  {
-    code: '02 · ENTERPRISE & BIOMETRICS',
-    role: 'Hardware SDK & Real-Time Operations',
-    scope: 'C# · ASP.NET Core (.NET 8/9) · ZKTeco SDK · SignalR · Npgsql',
-    summary:
-      'Built low-latency biometric fingerprint verification and campus asset lifecycle platforms using Repository & Service patterns, PostgreSQL stored procedures/triggers, and live SignalR hubs.',
-  },
-  {
-    code: '03 · CIVIC, GIS & RELATIONAL',
-    role: 'Public-Sector Web, Mapping & Persistence',
-    scope: 'PHP 8 · PostgreSQL · Leaflet.js · OAuth 2.0',
-    summary:
-      'Architected municipal citizen portals and regional Indigenous Peoples scholarship registries with parameterized PDO persistence, Leaflet.js geospatial heatmaps, and Google OAuth 2.0 authentication.',
-  },
-  {
-    code: '04 · FRONTEND & SECURITY',
-    role: 'Accessible Design Systems & Defense-in-Depth',
-    scope: 'React 19 · TypeScript · Tailwind CSS · WCAG 2.1 AA · OWASP',
-    summary:
-      'Implemented token-driven editorial and dashboard interfaces verified with Playwright and Axe-Core, hardened with CSRF/XSS defenses, BCrypt hashing, rate limiting, and strict URL sanitization.',
-  },
-];
+import { SectionHeading } from './SectionHeading';
 
 export function About({
   onSkillClick,
@@ -41,38 +12,70 @@ export function About({
   return (
     <section id="skills" className="about-section section container" aria-labelledby="skills-title">
       <span id="about" className="section-anchor" aria-hidden="true" />
-      <div className="about-copy">
-        <p className="eyebrow">
-          <span className="section-number">03</span> / SKILLS &amp; ARCHITECTURE
-        </p>
-        <h1 id="skills-title">
-          Disciplined engineering.
-          <br />
-          <span className="muted-heading">Built for real-world reliability.</span>
-        </h1>
-        <p>{profile.about}</p>
-        <p>{profile.approach}</p>
 
-        <div className="engineering-ledger" aria-label="Stack and methodologies across domains">
-          <div className="ledger-header">
-            <span>STACK &amp; METHODOLOGIES // ARCHITECTURAL DISCIPLINES</span>
-          </div>
-          {ENGINEERING_LEDGER.map((entry, index) => (
-            <ScrollReveal key={entry.code} delay={index * 0.04}>
-              <div className="ledger-row">
-                <div className="ledger-meta">
-                  <span className="ledger-code">{entry.code}</span>
-                  <span className="ledger-scope">{entry.scope}</span>
+      <SectionHeading
+        id="skills-title"
+        number="03"
+        label="SKILLS // THE TOOLKIT"
+        title="Technical skills."
+        description="Core technologies across web, mobile companion, edge AI, and hardware-integrated systems—aligned directly with my built repositories."
+      />
+
+      <ul className="skills-cards-grid" aria-label="Technical skill categories">
+        {skillGroups.map((group, idx) => (
+          <li key={group.label} className="skill-card-item">
+            <ScrollReveal delay={idx * 0.04} className="skill-card-reveal">
+              <div className="skill-card">
+                <div className="skill-card-icon-badge" aria-hidden="true">
+                  <Icon name={group.icon} size={20} />
                 </div>
-                <div className="ledger-body">
-                  <h2>{entry.role}</h2>
-                  <p>{entry.summary}</p>
-                </div>
+
+                <h2 className="skill-card-title">{group.label}</h2>
+
+                <ul className="skill-card-pills">
+                  {group.items.map((item) => {
+                    const isFilterable =
+                      Boolean(onSkillClick) && canFilterProjectsBySkill(projects, item);
+
+                    return (
+                      <li key={item} className="skill-pill-item">
+                        {isFilterable && onSkillClick ? (
+                          <button
+                            type="button"
+                            className="skill-pill is-interactive"
+                            onClick={() => onSkillClick(item)}
+                            title={`Filter Portfolio projects by ${item}`}
+                            aria-label={`Filter Portfolio projects by ${item}`}
+                          >
+                            {item}
+                          </button>
+                        ) : (
+                          <span
+                            className="skill-pill"
+                            title={
+                              item.includes('React Native')
+                                ? 'Mobile companion stack (BananaVision Mobile)'
+                                : item === 'Vercel'
+                                  ? 'Production deployment & edge hosting'
+                                  : item === 'Figma'
+                                    ? 'UI/UX wireframing & system mockups'
+                                    : item
+                            }
+                          >
+                            {item}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </ScrollReveal>
-          ))}
-        </div>
+          </li>
+        ))}
+      </ul>
 
+      <div className="skills-about-strip">
         <div className="about-signature">
           <div className="about-avatar-frame">
             <picture>
@@ -91,64 +94,18 @@ export function About({
             <span className="sig-name">{profile.name}</span>
             <span className="sig-role">
               <Icon name="location" size={13} /> Cebu, Philippines · BSIT Student &amp; Aspiring
-              Full-Stack Engineer
+              Full-Stack / AI Systems Engineer
             </span>
           </div>
         </div>
-      </div>
 
-      <div className="skills-panel">
-        <div className="skills-heading">
-          <div>
-            <span className="skills-eyebrow">SPECIFICATION MATRIX</span>
-            <h2>The toolkit</h2>
-          </div>
-          <Icon name="terminal" size={18} />
-        </div>
-        <p className="skills-intro">
-          Languages, frameworks, AI/vision libraries, and databases verified across{' '}
-          {projects.length} engineered repositories. Select any item to open and filter matching
-          projects in Portfolio.
-        </p>
-
-        <div className="skill-groups-table">
-          {skillGroups.map((group, idx) => (
-            <ScrollReveal key={group.label} delay={idx * 0.04}>
-              <div className="skill-group">
-                <div className="skill-group-header">
-                  <span className="skill-group-index">{String(idx + 1).padStart(2, '0')}</span>
-                  <h3>{group.label}</h3>
-                  <span className="skill-group-count">{group.items.length}</span>
-                </div>
-                <ul className="tags skill-tags">
-                  {group.items.map((item, i) => (
-                    <li key={`${item}-${i}`}>
-                      {onSkillClick ? (
-                        <button
-                          type="button"
-                          className="skill-tag-btn"
-                          onClick={() => onSkillClick(item)}
-                          title={`Filter work projects by ${item}`}
-                          aria-label={`View projects built with ${item}`}
-                        >
-                          {item}
-                        </button>
-                      ) : (
-                        item
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+        <p className="skills-approach-copy">{profile.approach}</p>
 
         <p className="skills-note">
-          <Icon name="check" size={13} />
+          <Icon name="check" size={14} />
           <span>
-            Grounded in empirical repository usage across edge inference, hardware SDKs, relational
-            persistence, and WCAG 2.1 AA web interfaces.
+            Select any highlighted project pill above to filter matching systems in{' '}
+            <strong>Portfolio</strong>.
           </span>
         </p>
       </div>
