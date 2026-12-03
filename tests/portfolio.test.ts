@@ -95,6 +95,23 @@ test('Stack & Methodologies and The toolkit exclude unverified or filler items',
   }
 });
 
+test('The toolkit contains the 4 remaining skill groups and excludes Methodologies & Architecture', () => {
+  assert.equal(skillGroups.length, 4);
+  assert.deepEqual(
+    skillGroups.map((g) => g.label),
+    [
+      'Programming Languages',
+      'Frameworks & Web Libraries',
+      'AI, Vision, Hardware & Tooling',
+      'Databases & Storage Engines',
+    ],
+  );
+  assert.equal(
+    skillGroups.some((g) => g.label === 'Methodologies & Architecture'),
+    false,
+  );
+});
+
 test('every item in The toolkit matches at least one featured project filter', () => {
   for (const group of skillGroups) {
     assert.ok(group.items.length > 0, `Skill group ${group.label} should not be empty`);

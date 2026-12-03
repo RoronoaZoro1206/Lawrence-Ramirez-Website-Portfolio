@@ -106,9 +106,9 @@ export function About({
           <Icon name="terminal" size={18} />
         </div>
         <p className="skills-intro">
-          Languages, frameworks, AI/vision libraries, databases, and engineering methodologies
-          verified across {projects.length} engineered repositories. Select any item to open and
-          filter matching projects in Portfolio.
+          Languages, frameworks, AI/vision libraries, and databases verified across{' '}
+          {projects.length} engineered repositories. Select any item to open and filter matching
+          projects in Portfolio.
         </p>
 
         <div className="skill-groups-table">
@@ -116,7 +116,7 @@ export function About({
             <ScrollReveal key={group.label} delay={idx * 0.04}>
               <div className="skill-group">
                 <div className="skill-group-header">
-                  <span className="skill-group-index">0{idx + 1}</span>
+                  <span className="skill-group-index">{String(idx + 1).padStart(2, '0')}</span>
                   <h3>{group.label}</h3>
                   <span className="skill-group-count">{group.items.length}</span>
                 </div>

@@ -451,28 +451,6 @@ export const skillGroups = [
     label: 'Databases & Storage Engines',
     items: ['PostgreSQL'],
   },
-  {
-    label: 'Methodologies & Architecture',
-    items: [
-      'Computer Vision',
-      'IoT & Hardware Telemetry',
-      'Biometric Identification',
-      'Factory & Singleton Patterns',
-      'REST API Architecture',
-      'Role-Based Access Control (RBAC)',
-      'Repository & Service Pattern',
-      'Stored Procedures & Triggers',
-      'Real-Time WebSockets',
-      'Geospatial Mapping (GIS)',
-      'OAuth 2.0 & Session Security',
-      'Web Crypto API (AES-GCM)',
-      'Content Security Policy (CSP)',
-      'Web Accessibility (WCAG 2.1 AA)',
-      'OWASP Security Hardening',
-      'Data Visualization',
-      'Design Systems',
-    ],
-  },
 ];
 
 export const experiences: ExperienceItem[] = [];

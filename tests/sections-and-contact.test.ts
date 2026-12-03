@@ -61,7 +61,21 @@ test('sections data: Home, Portfolio, Experience, Skills, Education, and Contact
     0,
     'Formal work experiences must remain empty while currently a full-time BSIT student',
   );
-  assert.equal(skillGroups.length, 5);
+  assert.equal(skillGroups.length, 4);
+  assert.deepEqual(
+    skillGroups.map((g) => g.label),
+    [
+      'Programming Languages',
+      'Frameworks & Web Libraries',
+      'AI, Vision, Hardware & Tooling',
+      'Databases & Storage Engines',
+    ],
+  );
+  assert.equal(
+    skillGroups.some((g) => g.label === 'Methodologies & Architecture'),
+    false,
+    'Methodologies & Architecture skill group must be removed',
+  );
   assert.ok(education.length >= 1);
   assert.equal(profile.email, 'lawrenceramirez626@gmail.com');
   assert.ok(profile.socialLinks.length >= 6);

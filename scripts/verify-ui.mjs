@@ -554,6 +554,30 @@ try {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     }
 
+    if (sectionId === 'skills') {
+      assert.equal(
+        await page.locator('section#skills .skill-group').count(),
+        4,
+        'Skills tab must display 4 skill groups (Methodologies & Architecture removed)',
+      );
+      const groupLabels = await page.locator('section#skills .skill-group h3').allInnerTexts();
+      assert.deepEqual(groupLabels, [
+        'Programming Languages',
+        'Frameworks & Web Libraries',
+        'AI, Vision, Hardware & Tooling',
+        'Databases & Storage Engines',
+      ]);
+      const groupIndices = await page.locator('section#skills .skill-group-index').allInnerTexts();
+      assert.deepEqual(groupIndices, ['01', '02', '03', '04']);
+      const skillsText = await page.locator('section#skills').innerText();
+      assert.equal(
+        skillsText.includes('Methodologies & Architecture'),
+        false,
+        'Methodologies & Architecture group must not appear in Skills tab',
+      );
+      await page.screenshot({ path: 'artifacts/skills-light.png', fullPage: true });
+    }
+
     if (sectionId === 'education') {
       assert.equal(
         await page.locator('section#education .placeholder-badge').count(),
@@ -822,7 +846,25 @@ try {
     await page.evaluate(() => document.documentElement.getAttribute('data-theme')),
     toggledTheme,
   );
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: 'artifacts/skills-dark.png', fullPage: true });
+  const darkSkillsAxe = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'])
+    .analyze();
+  report.accessibility.push({
+    width: 1440,
+    tab: 'skills-dark',
+    violations: darkSkillsAxe.violations,
+  });
   report.themePersistenceVerified = true;
+
+  // Clicking a remaining skill pill filters Portfolio cleanly
+  await page.getByRole('button', { name: 'View projects built with PostgreSQL' }).click();
+  await page.locator('section#portfolio').waitFor();
+  assert.equal(new URL(page.url()).hash, '#portfolio');
+  const filterBannerText = await page.locator('.active-filter-banner').innerText();
+  assert.ok(filterBannerText.includes('PostgreSQL'));
+  assert.ok((await page.getByRole('article').count()) >= 1);
 
   // 8b. Certificate modal at a 200%-zoom-sized viewport: the scrollable body is keyboard reachable
   await page.setViewportSize({ width: 640, height: 360 });
