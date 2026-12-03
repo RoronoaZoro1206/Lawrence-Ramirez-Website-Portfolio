@@ -1,4 +1,4 @@
-CURRENT RESUME HERE (2026-12-03) - ENRICHED GITHUB SYNC (FILTERING, CATEGORIES, README/LANGUAGE ENRICHMENT, REPO SPEC PREVIEW) VERIFIED
+CURRENT RESUME HERE (2026-12-03) - SUMMARIZED "THE TOOLKIT" IN #SKILLS & GROUPED PILL FILTERING VERIFIED
 
 AUTHORIZED SCOPE
 - Website Portfolio static Vite + React 19 + TypeScript site (`C:\Users\Roronoa Zoro\Documents\GitHub\Website Portfolio`).
@@ -6,31 +6,31 @@ AUTHORIZED SCOPE
 - Reference repositories (`BananaVision`, `Cebu-City-Government-Replica-Website`, `Fingerprint-Scanner-Attendance`, `Equipment-Borrowing-Tracker-System-for-SSG`, `NCIP-REGION7-Indigenous-People-Information-and-Tracker`, `CebuCare`, `PELEC2_Ramirez_Lawrence_Midterm`, `monthsary`) are strictly read-only unless explicitly targeted by user instruction.
 - Preserve warm editorial / architectural dark UI, security sanitization (`src/lib/links.ts`), local system fonts, no external CDNs, `lucide-react` icons via `src/components/Icon.tsx`.
 
-DONE (UNCOMMITTED, on top of 026f4e1)
-- 2026-12-03: Enriched GitHub sync (`src/lib/github.ts`, `src/data/portfolio.ts`, `src/components/{Work,ProjectCard}.tsx`, `src/styles/global.css`, `tests/github.test.ts`, `scripts/verify-ui.mjs`):
-  - Excludes profile README repo (`RoronoaZoro1206/RoronoaZoro1206`), empty, dotfile/config-only, and tiny language-less repos (plus forks/archived/curated/self-portfolio).
-  - Fixed `DBMS` -> `Civic Tech` misclassification (placeholder description matched `public`); `DBMS` now `Database Systems & Backend`; neutral fallback `Software Engineering`; acronym-preserving titles.
-  - New repos enriched via `/languages`, root `/contents`, and `/readme` (only when a README exists) with 45-min cache; README/synthesized descriptions, 2-3 Engineering Contributions, 4-6 prioritized stack tags.
-  - 16:9 `RepoSpecPreview` panel on synced cards (auto height < 520px); active category-count badge contrast fixed (WCAG AA in both themes).
-  - Obsidian (`Components and Layout.md`, `Development Decisions.md`), Graphify (680 nodes, 1079 edges, 80 communities), ICM (`01M8W21G03A07J9P3WNVGF8MBT`) synced.
+DONE (UNCOMMITTED, on top of a3c3c5b)
+- 2026-12-03: Summarized contents of `#skills` `.skills-panel` ("The toolkit") while keeping exact 2-column `#skills` layout untouched (`src/data/portfolio.ts`, `src/components/About.tsx`, `src/lib/skills.ts`, `src/lib/pillars.ts`, `src/components/Work.tsx`, `src/styles/global.css`, `tests/portfolio.test.ts`, `tests/sections-and-contact.test.ts`, `scripts/verify-ui.mjs`):
+  - Consolidated `skillGroups` into 4 high-level numbered groups with grouped pill tags: `01 Frontend` (`HTML5, CSS3, JavaScript, TypeScript`, `React, Tailwind CSS`, `Vite`), `02 Backend & Databases` (`Python, FastAPI`, `Node.js, Express`, `C#, ASP.NET Core`, `PHP`, `PostgreSQL, Firebase`), `03 Mobile, AI & IoT` (`React Native, Expo`, `YOLO26, PyTorch, OpenCV`, `Scikit-learn`, `C++ (Arduino)`), `04 Tools & Practices` (`Git, GitHub`, `Vercel`, `Figma`, `REST APIs & Biometric SDKs`).
+  - Omitted `Go` after cross-checking `portfolio.ts`, `github.ts`, and local/GitHub repos (`0` Go projects built); verified `React Native`, `Expo`, `Firebase` (`bananavision-mobile`) and `Figma` (`BananaVision` spec); removed 21 low-level/dev packages (`Radix UI`, `SQLAlchemy`, `Entity Framework Core`, `Npgsql`, `node-postgres (pg)`, `Helmet`, `Service Worker`, `HTML5 Canvas`, `Pydantic`, `Alembic`, `BCrypt.Net`, `PySerial`, `Leaflet.js`, `Recharts`, `Chart.js`, `PHPMailer`, `PhpSpreadsheet`, `EPPlus`, `Axe-Core`, `Pytest`, `Playwright`).
+  - Added `src/lib/skills.ts` (`matchesProjectQuery`, `canFilterProjectsBySkill`) with short-token word-boundary guards (`<= 4` chars) so interactive grouped pills filter `#portfolio` accurately and companion/platform pills (`React Native, Expo`, `Vercel`, `Figma`) never route to 0-match screens.
+  - Fixed Playwright reduced-motion teardown race in `scripts/verify-ui.mjs` (`waitFor({ state: 'detached' })`).
 
 LATEST VERIFIED (2026-12-03)
-- npm test: PASS (126/126).
+- npm test: PASS (127/127).
 - npm run typecheck: PASS.
-- npm run build: PASS (`60.02 kB` CSS, `477.77 kB` JS / `149.73 kB` gzip).
+- npm run build: PASS (`dist/index.html` `3.83 kB`, `60.15 kB` CSS, `478.31 kB` JS / `150.10 kB` gzip).
 - npm run format:check: PASS.
-- npm run test:ui (vite preview :4180, Chrome, Playwright + axe-core): PASS — profile/self/fork/archived/curated repos excluded, DBMS + Campus Shuttle Tracker enriched cards with RepoSpecPreview, 375px no clipping/overflow, light + dark Portfolio Axe 0 violations, 0 browser errors.
+- npm run test:ui (vite preview :4180, Chrome, Playwright + axe-core): PASS — verified untouched 2-column `#skills` left column + summarized 4-group `.skills-panel`, grouped pill filtering (`PostgreSQL, Firebase` -> `#portfolio`), dark/light screenshots, 5 responsive widths (`320px`–`1440px`), 200% CSS zoom, 0 Axe WCAG 2.1 AA violations, 0 browser errors.
 
 CLEANUP / LIMITS
 - Formal Experience ledger (`experiences`) remains `[]` while pursuing BSIT (`2023 – 2027`).
 - Unused legacy components (`FloatingParticles.tsx`, `FloatingGeometry.tsx`, `TechMarquee.tsx`, `StorylineRail.tsx`, `Magnetic.tsx`, `GitHubRepos.tsx`) remain on disk, disconnected and tree-shaken.
-- Live production depends on unauthenticated GitHub API (60 req/hr/IP); caching + 403 fallback preserve curated cards.
+- Live GitHub auto-sync depends on unauthenticated GitHub API (60 req/hr/IP); caching + 403 fallback preserve curated cards.
 
 EXACT RESUME
-- All changes verified and unstaged on `master`; awaiting user review or explicit commit/push/deploy instruction.
+- All changes verified and unstaged on `master`; ready for user review or commit/push instruction.
 
 ---
 HISTORICAL CHECKPOINTS (ARCHIVE)
+- 2026-12-03 (`34ead8b`, `53c9b1d`, `a3c3c5b`): Enriched GitHub sync (`RepoSpecPreview`, accurate categories, profile/empty repo filtering); temporarily removed `Methodologies & Architecture` group and reverted exploratory layout redesign back to original 2-column `#skills` frame.
 - 2026-12-03 (`026f4e1`): Initial GitHub auto-sync into Portfolio, CTU & DVRMNHS Google Maps links, zero-delay 1:1 cursor tracking (123/123 tests).
 - 2026-12-01 (`0dba0aa`): Challenge Showcase Upgrade — added `motion/react` `HeroReveal` & `ScrollReveal` + CSS tab transitions, initial GitHub REST API feed & `vercel.json` `connect-src`, Contact `role="status"` confirmation banner, and submission-ready `README.md` with light/dark screenshots.
 - 2026-12-01 (`d7578f2`): Added theme-adaptive `32px` hollow circular `CursorFollower` ring (`src/components/CursorFollower.tsx`, `src/lib/motion.ts`, `tokens.css`, `global.css`) with fine-pointer & reduced-motion gating.

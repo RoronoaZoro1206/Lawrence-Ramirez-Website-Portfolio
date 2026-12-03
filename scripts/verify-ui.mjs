@@ -556,25 +556,38 @@ try {
 
     if (sectionId === 'skills') {
       assert.equal(
-        await page.locator('section#skills .skill-group').count(),
-        4,
-        'Skills tab must display 4 skill groups (Methodologies & Architecture removed)',
+        await page.locator('section#skills .about-copy .engineering-ledger').count(),
+        1,
+        'Skills tab must keep the left column and STACK & METHODOLOGIES ledger intact',
       );
-      const groupLabels = await page.locator('section#skills .skill-group h3').allInnerTexts();
-      assert.deepEqual(groupLabels, [
-        'Programming Languages',
-        'Frameworks & Web Libraries',
-        'AI, Vision, Hardware & Tooling',
-        'Databases & Storage Engines',
-      ]);
-      const groupIndices = await page.locator('section#skills .skill-group-index').allInnerTexts();
-      assert.deepEqual(groupIndices, ['01', '02', '03', '04']);
-      const skillsText = await page.locator('section#skills').innerText();
       assert.equal(
-        skillsText.includes('Methodologies & Architecture'),
-        false,
-        'Methodologies & Architecture group must not appear in Skills tab',
+        await page.locator('section#skills .skills-panel .skill-group').count(),
+        4,
+        'The toolkit panel must display 4 summarized skill groups',
       );
+      const groupLabels = await page
+        .locator('section#skills .skills-panel .skill-group h3')
+        .allInnerTexts();
+      assert.deepEqual(groupLabels, [
+        'Frontend',
+        'Backend & Databases',
+        'Mobile, AI & IoT',
+        'Tools & Practices',
+      ]);
+      const groupIndices = await page
+        .locator('section#skills .skills-panel .skill-group-index')
+        .allInnerTexts();
+      assert.deepEqual(groupIndices, ['01', '02', '03', '04']);
+      const toolkitText = await page.locator('section#skills .skills-panel').innerText();
+      assert.equal(toolkitText.includes('Methodologies & Architecture'), false);
+      assert.equal(toolkitText.includes('Radix UI'), false);
+      assert.equal(toolkitText.includes('SQLAlchemy'), false);
+      assert.equal(toolkitText.includes('Entity Framework Core'), false);
+      assert.equal(toolkitText.includes('PHP, Go'), false);
+      assert.ok(toolkitText.includes('HTML5, CSS3, JavaScript, TypeScript'));
+      assert.ok(toolkitText.includes('Python, FastAPI'));
+      assert.ok(toolkitText.includes('React Native, Expo'));
+      assert.ok(toolkitText.includes('REST APIs & Biometric SDKs'));
       await page.screenshot({ path: 'artifacts/skills-light.png', fullPage: true });
     }
 
@@ -858,13 +871,13 @@ try {
   });
   report.themePersistenceVerified = true;
 
-  // Clicking a remaining skill pill filters Portfolio cleanly
-  await page.getByRole('button', { name: 'View projects built with PostgreSQL' }).click();
+  // Clicking a grouped skill pill filters Portfolio cleanly
+  await page.getByRole('button', { name: 'View projects built with PostgreSQL, Firebase' }).click();
   await page.locator('section#portfolio').waitFor();
   assert.equal(new URL(page.url()).hash, '#portfolio');
   const filterBannerText = await page.locator('.active-filter-banner').innerText();
-  assert.ok(filterBannerText.includes('PostgreSQL'));
-  assert.ok((await page.getByRole('article').count()) >= 1);
+  assert.ok(filterBannerText.includes('PostgreSQL, Firebase'));
+  assert.ok((await page.getByRole('article').count()) >= 6);
 
   // 8b. Certificate modal at a 200%-zoom-sized viewport: the scrollable body is keyboard reachable
   await page.setViewportSize({ width: 640, height: 360 });
@@ -900,6 +913,7 @@ try {
 
   // 9. Reduced motion, touch-device suppression & 200% CSS zoom reflow
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.cursor-follower').waitFor({ state: 'detached', timeout: 5000 });
   assert.equal(
     await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
     'auto',

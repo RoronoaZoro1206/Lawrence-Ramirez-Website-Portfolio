@@ -19,6 +19,40 @@ export const PILLAR_DEFINITIONS: Record<PillarCategory, { label: string; icon: I
 export function getPillar(tag: string): PillarInfo {
   const t = tag.toLowerCase().trim();
 
+  // Grouped multi-term toolkit pills
+  if (['html5, css3, javascript, typescript', 'php'].includes(t)) {
+    return {
+      category: 'language',
+      label: 'Programming Language',
+      shortLabel: 'Language',
+      icon: 'terminal',
+    };
+  }
+  if (['postgresql, firebase'].includes(t)) {
+    return {
+      category: 'database',
+      label: 'Database',
+      shortLabel: 'Database',
+      icon: 'database',
+    };
+  }
+  if (['yolo26, pytorch, opencv', 'scikit-learn', 'rest apis & biometric sdks'].includes(t)) {
+    return {
+      category: 'concept',
+      label: 'AI & Systems Architecture',
+      shortLabel: 'Systems',
+      icon: 'cpu',
+    };
+  }
+  if (['git, github'].includes(t)) {
+    return {
+      category: 'framework',
+      label: 'Version Control & Repositories',
+      shortLabel: 'Tooling',
+      icon: 'git',
+    };
+  }
+
   // 1. Programming Languages
   if (
     [

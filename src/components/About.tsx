@@ -1,4 +1,5 @@
 import { profile, projects, skillGroups } from '../data/portfolio';
+import { canFilterProjectsBySkill } from '../lib/skills';
 import { Icon } from './Icon';
 import { ScrollReveal } from './Reveal';
 
@@ -106,8 +107,8 @@ export function About({
           <Icon name="terminal" size={18} />
         </div>
         <p className="skills-intro">
-          Languages, frameworks, AI/vision libraries, and databases verified across{' '}
-          {projects.length} engineered repositories. Select any item to open and filter matching
+          Core web, mobile, AI, hardware, and backend technologies aligned with {projects.length}{' '}
+          engineered repositories and companion apps. Select a stack pill to filter matching
           projects in Portfolio.
         </p>
 
@@ -121,23 +122,41 @@ export function About({
                   <span className="skill-group-count">{group.items.length}</span>
                 </div>
                 <ul className="tags skill-tags">
-                  {group.items.map((item, i) => (
-                    <li key={`${item}-${i}`}>
-                      {onSkillClick ? (
-                        <button
-                          type="button"
-                          className="skill-tag-btn"
-                          onClick={() => onSkillClick(item)}
-                          title={`Filter work projects by ${item}`}
-                          aria-label={`View projects built with ${item}`}
-                        >
-                          {item}
-                        </button>
-                      ) : (
-                        item
-                      )}
-                    </li>
-                  ))}
+                  {group.items.map((item, i) => {
+                    const isFilterable =
+                      Boolean(onSkillClick) && canFilterProjectsBySkill(projects, item);
+
+                    return (
+                      <li key={`${item}-${i}`}>
+                        {isFilterable && onSkillClick ? (
+                          <button
+                            type="button"
+                            className="skill-tag-btn"
+                            onClick={() => onSkillClick(item)}
+                            title={`Filter work projects by ${item}`}
+                            aria-label={`View projects built with ${item}`}
+                          >
+                            {item}
+                          </button>
+                        ) : (
+                          <span
+                            className="skill-tag-static"
+                            title={
+                              item.includes('React Native')
+                                ? 'Companion mobile application stack (BananaVision Mobile)'
+                                : item === 'Vercel'
+                                  ? 'Production deployment & hosting platform'
+                                  : item === 'Figma'
+                                    ? 'UI mockups & interface design workflow'
+                                    : item
+                            }
+                          >
+                            {item}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             </ScrollReveal>
@@ -147,8 +166,8 @@ export function About({
         <p className="skills-note">
           <Icon name="check" size={13} />
           <span>
-            Grounded in empirical repository usage across edge inference, hardware SDKs, relational
-            persistence, and WCAG 2.1 AA web interfaces.
+            Grounded in real systems spanning BananaVision, Fingerprint Attendance, SupremeShare,
+            CebuCare, Cebu City Replica, and companion apps.
           </span>
         </p>
       </div>
