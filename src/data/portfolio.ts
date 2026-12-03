@@ -397,40 +397,59 @@ export const projects: Project[] = [
   },
 ];
 
-export type SkillGroupIcon = 'code' | 'server' | 'smartphone' | 'wrench';
-
-export type SkillGroup = {
-  label: string;
-  icon: SkillGroupIcon;
-  items: string[];
-};
-
-export const skillGroups: SkillGroup[] = [
+export const skillGroups = [
   {
-    label: 'Frontend',
-    icon: 'code',
-    items: ['HTML5, CSS3, JavaScript, TypeScript', 'React, Tailwind CSS', 'Vite'],
+    label: 'Programming Languages',
+    items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'PHP', 'C++ (Arduino)', 'HTML5', 'CSS3'],
   },
   {
-    label: 'Backend & Databases',
-    icon: 'server',
+    label: 'Frameworks & Web Libraries',
     items: [
-      'Python, FastAPI',
-      'Node.js, Express',
-      'C#, ASP.NET Core',
-      'PHP',
-      'PostgreSQL, Firebase',
+      'React 19',
+      'Node.js',
+      'Express',
+      'FastAPI',
+      'ASP.NET Core',
+      'Tailwind CSS',
+      'Bootstrap 5',
+      'Radix UI',
+      'SignalR',
+      'SQLAlchemy',
+      'Entity Framework Core',
+      'Npgsql',
+      'node-postgres (pg)',
+      'Helmet',
+      'Service Worker',
+      'HTML5 Canvas',
+      'Pydantic',
+      'Alembic',
+      'BCrypt.Net',
     ],
   },
   {
-    label: 'Mobile, AI & IoT',
-    icon: 'smartphone',
-    items: ['React Native, Expo', 'YOLO26, PyTorch, OpenCV', 'Scikit-learn', 'C++ (Arduino)'],
+    label: 'AI, Vision, Hardware & Tooling',
+    items: [
+      'YOLO26',
+      'PyTorch',
+      'OpenCV',
+      'Scikit-Learn',
+      'ZKTeco SDK',
+      'PySerial',
+      'Leaflet.js',
+      'Recharts',
+      'Chart.js',
+      'PHPMailer',
+      'PhpSpreadsheet',
+      'EPPlus',
+      'Vite',
+      'Playwright',
+      'Axe-Core',
+      'Pytest',
+    ],
   },
   {
-    label: 'Tools & Practices',
-    icon: 'wrench',
-    items: ['Git, GitHub', 'Vercel', 'Figma', 'REST APIs & Biometric SDKs'],
+    label: 'Databases & Storage Engines',
+    items: ['PostgreSQL'],
   },
 ];
 

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { projects, skillGroups } from '../src/data/portfolio.ts';
 import { safeWebUrl } from '../src/lib/links.ts';
-import { canFilterProjectsBySkill, matchesProjectQuery } from '../src/lib/skills.ts';
 
 test('portfolio no longer includes self-referential Light Editorial Developer Portfolio', () => {
   assert.equal(
@@ -67,10 +66,11 @@ test('SupremeShare project references the correct image asset', () => {
 });
 
 test('Stack & Methodologies and The toolkit exclude unverified or filler items', () => {
-  const removedFromProjectsAndToolkit = [
+  const removedItems = [
     'SQL',
     'SQLite',
     'MySQL',
+    'Firebase',
     'TimescaleDB',
     'Tri-Tool AI Knowledge System',
     'Hardware Integration',
@@ -81,7 +81,7 @@ test('Stack & Methodologies and The toolkit exclude unverified or filler items',
   const allToolkitItems = skillGroups.flatMap((g) => g.items);
   const allProjectTech = projects.flatMap((p) => p.technologies);
 
-  for (const removed of removedFromProjectsAndToolkit) {
+  for (const removed of removedItems) {
     assert.equal(
       allToolkitItems.includes(removed),
       false,
@@ -93,55 +93,18 @@ test('Stack & Methodologies and The toolkit exclude unverified or filler items',
       `Project Stack & Methodologies should not include unverified/filler item: ${removed}`,
     );
   }
-
-  // Low-level granular packages, drivers, and unverified languages must be excluded from #skills toolkit
-  const excludedToolkitBloat = [
-    'Go',
-    'Radix UI',
-    'SQLAlchemy',
-    'Entity Framework Core',
-    'Npgsql',
-    'node-postgres (pg)',
-    'Helmet',
-    'Service Worker',
-    'HTML5 Canvas',
-    'Pydantic',
-    'Alembic',
-    'BCrypt.Net',
-    'PySerial',
-    'Leaflet.js',
-    'Recharts',
-    'Chart.js',
-    'PHPMailer',
-    'PhpSpreadsheet',
-    'EPPlus',
-    'Axe-Core',
-    'Pytest',
-    'Playwright',
-  ];
-  const combinedToolkitText = allToolkitItems.join(' | ');
-  for (const bloat of excludedToolkitBloat) {
-    const matcher = new RegExp(
-      `(^|[,&\\s|])${bloat.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[,&\\s|])`,
-      'i',
-    );
-    assert.equal(
-      matcher.test(combinedToolkitText),
-      false,
-      `Skills toolkit must exclude low-level or unverified item: ${bloat}`,
-    );
-  }
 });
 
-test('The toolkit organizes verified skills into 4 high-level cards without Methodologies & Architecture', () => {
+test('The toolkit contains the 4 remaining skill groups and excludes Methodologies & Architecture', () => {
   assert.equal(skillGroups.length, 4);
   assert.deepEqual(
     skillGroups.map((g) => g.label),
-    ['Frontend', 'Backend & Databases', 'Mobile, AI & IoT', 'Tools & Practices'],
-  );
-  assert.deepEqual(
-    skillGroups.map((g) => g.icon),
-    ['code', 'server', 'smartphone', 'wrench'],
+    [
+      'Programming Languages',
+      'Frameworks & Web Libraries',
+      'AI, Vision, Hardware & Tooling',
+      'Databases & Storage Engines',
+    ],
   );
   assert.equal(
     skillGroups.some((g) => g.label === 'Methodologies & Architecture'),
@@ -149,7 +112,7 @@ test('The toolkit organizes verified skills into 4 high-level cards without Meth
   );
 });
 
-test('grouped toolkit pills and filterable items match featured projects cleanly via matchesProjectQuery', () => {
+test('every item in The toolkit matches at least one featured project filter', () => {
   for (const group of skillGroups) {
     assert.ok(group.items.length > 0, `Skill group ${group.label} should not be empty`);
     assert.equal(
@@ -158,41 +121,21 @@ test('grouped toolkit pills and filterable items match featured projects cleanly
       `Skill group ${group.label} should not contain duplicate items`,
     );
 
-    const filterableInGroup = group.items.filter((item) => canFilterProjectsBySkill(projects, item));
-    assert.ok(
-      filterableInGroup.length >= 1,
-      `Skill card "${group.label}" should have at least one filterable pill`,
-    );
-
-    for (const item of filterableInGroup) {
-      const matchingProjects = projects.filter((p) => matchesProjectQuery(p, item));
-      assert.ok(
-        matchingProjects.length >= 1,
-        `Interactive pill "${item}" in "${group.label}" must match at least one project`,
+    for (const item of group.items) {
+      const q = item.toLowerCase().trim();
+      const matchesProject = projects.some((project) => {
+        const inTitle = project.title.toLowerCase().includes(q);
+        const inDesc = project.description.toLowerCase().includes(q);
+        const inCategory = project.category.toLowerCase().includes(q);
+        const inTech = project.technologies.some((t) => t.toLowerCase().includes(q));
+        const inHighlights = project.highlights?.some((h) => h.toLowerCase().includes(q)) ?? false;
+        return inTitle || inDesc || inCategory || inTech || inHighlights;
+      });
+      assert.equal(
+        matchesProject,
+        true,
+        `Toolkit item "${item}" in "${group.label}" must match at least one project when clicked`,
       );
     }
   }
-
-  // Verify grouped multi-term pill matching behavior explicitly
-  assert.equal(
-    projects.filter((p) => matchesProjectQuery(p, 'HTML5, CSS3, JavaScript, TypeScript')).length,
-    8,
-  );
-  assert.equal(
-    projects.filter((p) => matchesProjectQuery(p, 'React, Tailwind CSS')).length,
-    2,
-  );
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'Python, FastAPI')).length, 1);
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'C#, ASP.NET Core')).length, 2);
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'PHP')).length, 2);
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'PostgreSQL, Firebase')).length, 6);
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'Scikit-learn')).length, 1);
-  assert.equal(projects.filter((p) => matchesProjectQuery(p, 'Git, GitHub')).length, 8);
-  assert.equal(
-    projects.filter((p) => matchesProjectQuery(p, 'REST APIs & Biometric SDKs')).length,
-    2,
-  );
-  assert.equal(canFilterProjectsBySkill(projects, 'React Native, Expo'), false);
-  assert.equal(canFilterProjectsBySkill(projects, 'Vercel'), false);
-  assert.equal(canFilterProjectsBySkill(projects, 'Figma'), false);
 });

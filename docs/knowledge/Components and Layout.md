@@ -67,7 +67,7 @@ App (div#top.app-shell — Isolated Tab-Based Page Router via src/lib/router.ts)
 
 - Two-column editorial layout (`1.15fr 0.95fr` on desktop) under `03 / SKILLS & ARCHITECTURE`:
   - **Left Column (`.about-copy`)**: Heading (`Disciplined engineering. Built for real-world reliability.`), biographical narrative, a structured 4-row **Stack & Methodologies // Architectural Disciplines Ledger** (`.engineering-ledger`), and a signature block with avatar, Cebu, Philippines location, and `BSIT Student & Aspiring Full-Stack Engineer` framing.
-  - **Right Column (`.skills-panel`)**: Structured **The toolkit** specification matrix organizing `skillGroups` (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`) verified across the 8 engineered repositories into dynamically padded numbered hairline rows (`01`–`04`) with item counts and interactive monospace tags that filter `#portfolio` on click.
+  - **Right Column (`.skills-panel`)**: Structured **The toolkit** specification matrix organizing `skillGroups` (`Programming Languages`, `Frameworks & Web Libraries`, `AI, Vision, Hardware & Tooling`, `Databases & Storage Engines`, `Methodologies & Architecture`) verified across the 8 engineered repositories into numbered hairline rows (`01`–`05`) with item counts and interactive monospace tags that filter `#portfolio` on click.
 
 ### `Education.tsx` (`#education`)
 

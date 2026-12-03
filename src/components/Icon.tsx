@@ -25,15 +25,12 @@ import {
   Moon,
   RefreshCw,
   Send,
-  Server,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   Star,
   SunMedium,
   Terminal,
   Search,
-  Wrench,
   X,
 } from 'lucide-react';
 
@@ -69,9 +66,6 @@ export type IconName =
   | 'star'
   | 'refresh'
   | 'search'
-  | 'server'
-  | 'smartphone'
-  | 'wrench'
   | 'menu'
   | 'x';
 
@@ -192,12 +186,6 @@ export function Icon({
       return <RefreshCw {...commonProps} />;
     case 'search':
       return <Search {...commonProps} />;
-    case 'server':
-      return <Server {...commonProps} />;
-    case 'smartphone':
-      return <Smartphone {...commonProps} />;
-    case 'wrench':
-      return <Wrench {...commonProps} />;
     case 'menu':
       return <Menu {...commonProps} />;
     case 'x':
@@ -233,12 +221,9 @@ export {
   Moon,
   Search,
   Send,
-  Server,
   ShieldCheck,
-  Smartphone,
   Sparkles,
   SunMedium,
   Terminal,
-  Wrench,
   X,
 };

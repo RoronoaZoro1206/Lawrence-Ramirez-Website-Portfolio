@@ -3,7 +3,6 @@ import { type Project, projects } from '../data/portfolio';
 import { fetchSyncedGitHubProjects, GITHUB_PROFILE_URL, GITHUB_USERNAME } from '../lib/github';
 import { safeWebUrl } from '../lib/links';
 import { getPillar, type PillarCategory } from '../lib/pillars';
-import { matchesProjectQuery } from '../lib/skills';
 import { Icon, type IconName } from './Icon';
 import { ProjectCard } from './ProjectCard';
 import { ScrollReveal } from './Reveal';
@@ -110,7 +109,15 @@ export function Work({
       const matchPil = matchesPillar(selectedPillar, project.technologies);
       if (!matchPil) return false;
 
-      return matchesProjectQuery(project, searchQuery);
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase().trim();
+      const inTitle = project.title.toLowerCase().includes(q);
+      const inDesc = project.description.toLowerCase().includes(q);
+      const inCategory = project.category.toLowerCase().includes(q);
+      const inTech = project.technologies.some((t) => t.toLowerCase().includes(q));
+      const inHighlights = project.highlights?.some((h) => h.toLowerCase().includes(q)) ?? false;
+
+      return inTitle || inDesc || inCategory || inTech || inHighlights;
     });
   }, [allProjects, selectedCategory, selectedPillar, searchQuery]);
 
